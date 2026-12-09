@@ -422,6 +422,96 @@ table.asis-reg th.dia b.sin { color: var(--peligro); font-size: 10px; }
 .sexo-btn.auto { border-style: dashed; }
 .mover-btn { min-width: 44px; font-size: 16px; }
 .mover-btn[disabled] { opacity: .35; cursor: default; }
+.diag-tit { font-size: 17px; margin: 12px 0 4px; }
+.diag-tit:first-child { margin-top: 0; }
+.diag-fila { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--linea); font-size: 15px; line-height: 1.4; }
+.diag-ico { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; background: var(--sup2); color: var(--tenue); align-self: center; }
+.diag-ico.d-ok { background: var(--a); color: var(--a-t); } .diag-ico.d-aviso { background: var(--b); color: var(--b-t); } .diag-ico.d-mal { background: var(--c); color: var(--c-t); }
+.diag-et { flex: 0 0 38%; font-weight: 700; color: var(--suave); }
+.diag-v { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .diag-fila { flex-wrap: wrap; } .diag-et { flex: 1 1 calc(100% - 40px); } .diag-v { flex: 1 1 100%; padding-left: 32px; } }
+/* ---------- 2.7.5 · Franja con criterios, espacio al final, grupos y vista del estudiante ---------- */
+html:not(.modo-tarjetas) .ficha-lista .frow { padding-right: calc(16px + var(--extraX, 0px)); }
+.frow.cab-row.con-crit { align-items: end; padding-top: 7px; padding-bottom: 7px; }
+.cab-row .fn-cab { display: block; line-height: 15px; }
+.cab-row .crit-tog { position: relative; display: inline-block; vertical-align: top; margin-left: 8px; padding: 1px 9px; border: 0; border-radius: 999px; background: var(--acento-sv); color: var(--tinta); font: 700 11px/13px var(--fuente); text-transform: none; letter-spacing: 0; cursor: pointer; white-space: nowrap; }
+.cab-row .crit-tog::after { content: ''; position: absolute; inset: -8px -6px -3px; }
+.cab-row .fn-cuenta { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+.cab-row .ccab { border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+.cab-row .ccab b { font-weight: 700; color: var(--tinta); }
+.cab-row .ccab-t { font-size: 11.5px; line-height: 1.25; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--suave); text-align: center; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fn-acc { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.fn-acc .todo-btn { margin-top: 0; }
+.ver-est { flex-shrink: 0; width: 36px; height: 26px; border: 1px solid var(--linea2); border-radius: 8px; background: var(--sup); color: var(--acento); display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+.ver-est:hover { border-color: var(--acento); }
+.grp-fila { padding: 9px 16px; background: var(--acento-sv); border-top: 2px solid var(--acento); border-bottom: 1px solid var(--linea); }
+.grp-fila.suelto { background: var(--sup2); border-top-color: var(--linea2); }
+.grp-nom { position: sticky; left: 16px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+.grp-nom b { font-family: var(--titulo); font-size: 16px; }
+.grp-nom small { color: var(--suave); font-weight: 700; font-size: 12px; }
+html.modo-tarjetas .grp-fila { margin: 4px 12px 10px; border-radius: 12px; border: 0; border-left: 5px solid var(--acento); }
+html.modo-tarjetas .grp-fila.suelto { border-left-color: var(--linea2); }
+.ficha-fin { height: 0; }
+.grp-acc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.grp-et { font-weight: 700; font-size: 14px; color: var(--suave); margin-right: 2px; }
+.grp-n-btn { min-width: 48px; justify-content: center; }
+.grp-ayuda { margin: 0; font-size: 14px; line-height: 1.5; color: var(--suave); }
+.grp-conf { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.grp-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.grp-tarj { border: 2px solid var(--linea); border-radius: 14px; padding: 10px 12px; background: var(--sup); display: flex; flex-direction: column; gap: 8px; cursor: pointer; }
+.grp-tarj.activo { border-color: var(--acento); box-shadow: 0 0 0 3px var(--acento-sv); }
+.grp-tarj.sin { cursor: default; background: var(--sup2); border-style: dashed; grid-column: 1 / -1; }
+.grp-tit { display: flex; align-items: center; gap: 8px; color: var(--acento); }
+.grp-tit b { color: var(--tinta); font-size: 15px; }
+.grp-inp { flex: 1; min-width: 0; border: 0; border-bottom: 1px dashed var(--linea2); background: transparent; font: 800 16px var(--titulo); color: var(--tinta); padding: 4px 2px; }
+.grp-inp:focus { outline: none; border-bottom: 2px solid var(--acento); }
+.grp-cant { min-width: 26px; height: 24px; border-radius: 12px; background: var(--acento-sv); color: var(--tinta); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; padding: 0 7px; }
+.grp-x { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--suave); display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+.grp-x svg { width: 18px; height: 18px; }
+.grp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.grp-chip { border: 1px solid var(--linea2); background: var(--sup2); color: var(--tinta); border-radius: 999px; padding: 7px 12px 7px 7px; font: 600 14px var(--fuente); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; min-height: 38px; }
+.grp-chip .grp-num { min-width: 24px; height: 24px; border-radius: 12px; background: var(--sup); border: 1px solid var(--linea2); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; color: var(--suave); }
+.grp-tarj.activo .grp-chip { border-color: var(--acento); }
+.grp-chip.falto { opacity: .6; }
+.grp-chip small { font-size: 11px; font-weight: 700; color: var(--peligro); }
+.vest:focus { outline: none; }
+.vest { position: fixed; inset: 0; z-index: 300; background: var(--fondo); color: var(--tinta); overflow-y: auto; overscroll-behavior: contain; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; animation: vestEntra .25s ease-out; }
+html.con-vest, html.con-vest body { overflow: hidden; }
+.vest-caja { max-width: 760px; margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
+.vest-cab { display: flex; align-items: center; gap: 14px; }
+.vest-ini { width: 58px; height: 58px; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); display: flex; align-items: center; justify-content: center; font: 800 22px var(--titulo); flex-shrink: 0; }
+.vest-cab h1 { margin: 0; font: 800 30px/1.15 var(--titulo); overflow-wrap: anywhere; }
+.vest-cab p { margin: 3px 0 0; color: var(--suave); font-size: 17px; }
+.vest-cab .logo { width: 46px; height: 46px; }
+.vest-meta { background: var(--sup); border: 1px solid var(--linea); border-radius: var(--r); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
+.vest-meta p { margin: 0; font-size: 16px; line-height: 1.5; }
+.vest-sec { background: var(--sup); border: 1px solid var(--linea); border-left: 6px solid var(--linea2); border-radius: var(--r); padding: 14px 18px; }
+.vest-sec.ok { border-left-color: var(--a); } .vest-sec.mej { border-left-color: var(--b); }
+.vest-sec h2 { margin: 0 0 10px; font: 800 20px var(--titulo); display: flex; align-items: center; gap: 8px; }
+.vest-sec.ok h2 { color: var(--a); } .vest-sec.ok h2 svg { width: 22px; height: 22px; }
+.vest-flecha { font-size: 22px; line-height: 1; }
+.vest-sec ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.vest-sec li { font-size: 18px; line-height: 1.4; }
+.vest-sec.ok li::before { content: '✓'; color: var(--a); font-weight: 800; margin-right: 8px; }
+.vest-sec.pend li { font-size: 16px; color: var(--suave); }
+.vest-nota { margin: 12px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--suave); font-style: italic; }
+.vest-crit { font-weight: 700; }
+.vest-tag { display: inline-block; margin-left: 8px; font-size: 13px; font-weight: 800; padding: 2px 10px; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
+.vest-tag.dest { background: var(--ad); color: var(--ad-t); } .vest-tag.casi { background: var(--b-sv); color: var(--b-svt); }
+.vest-tip { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: var(--suave); padding-left: 12px; border-left: 3px solid var(--b-sv); }
+.vest-tip b { color: var(--tinta); }
+.vest-part { margin: 0; font-size: 17px; line-height: 1.5; }
+.vest-final { margin: 0; font: 800 20px/1.4 var(--titulo); }
+.vest-pensar { margin: 0; font-size: 16px; line-height: 1.5; color: var(--suave); }
+.vest-pensar b { color: var(--tinta); }
+.vest-cerrar { position: relative; overflow: hidden; margin-top: 6px; min-height: 58px; border-radius: 14px; border: 2px dashed var(--linea2); background: var(--sup); color: var(--suave); font: 700 16px var(--fuente); cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.vest-cerrar::before { content: ''; position: absolute; inset: 0; background: var(--acento-sv); transform: scaleX(0); transform-origin: left center; }
+.vest-cerrar.cargando::before { animation: vestLlena .9s linear forwards; }
+.vest-cerrar span { position: relative; }
+@keyframes vestLlena { to { transform: scaleX(1); } }
+@keyframes vestEntra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vest { animation: none; } }
+@media (max-width: 560px) { .vest-cab h1 { font-size: 25px; } .vest-sec li { font-size: 17px; } .vest-cab .logo { display: none; } }
 
 </style>
 </head>
@@ -450,7 +540,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
    Núcleo: datos sin conexión, cálculos y sincronización con Google Drive
    ===================================================================== */
 
-const APP_VERSION = '2.7.3';
+const APP_VERSION = '2.7.5';
 
 /* ---------- Currículo: competencias y capacidades del CNEB (Inglés) ---------- */
 const COMPETENCIAS = [
@@ -602,14 +692,17 @@ function ahora() { const t = Date.now() + (Number(DB.meta && DB.meta.desfase) ||
 
 function dbGet(tipo, id) { const m = DB.porTipo.get(tipo); const r = m && m.get(id); return r ? r.v : null; }
 function dbList(tipo) { const m = DB.porTipo.get(tipo); if (!m) return []; return Array.from(m.entries()).map(([id, r]) => Object.assign({ id }, r.v)); }
+/* Hora de un cambio hecho aquí: siempre posterior a la versión de ese dato que este equipo ya tenía.
+   Así una corrección hecha después gana aunque el reloj del equipo se haya atrasado (antes quedaba solo en este equipo). */
+function marcaTiempo(k) { const t = ahora(); const cur = DB.recs.get(k); return cur && cur.t >= t ? cur.t + 1 : t; }
 function dbPut(tipo, id, v) {
-  const k = tipo + ':' + id; const r = { t: ahora(), dev: DB.meta.dev, v: v, d: false };
+  const k = tipo + ':' + id; const r = { t: marcaTiempo(k), dev: DB.meta.dev, v: v, d: false };
   DB.recs.set(k, r); indexar(k, r); DB.sucios.add(k); _colaEscritura.set(k, r); idbProgramar(); avisarCambio();
   return v;
 }
 function dbDel(tipo, id) {
   const k = tipo + ':' + id; if (!DB.recs.has(k)) return;
-  const r = { t: ahora(), dev: DB.meta.dev, v: null, d: true };
+  const r = { t: marcaTiempo(k), dev: DB.meta.dev, v: null, d: true };
   DB.recs.set(k, r); indexar(k, r); DB.sucios.add(k); _colaEscritura.set(k, r); idbProgramar(); avisarCambio();
 }
 /* Restaurar un respaldo: suma lo del archivo y revive lo que se había borrado; no borra nada */
@@ -646,6 +739,25 @@ async function dbBorrarTodo(conservarTipos) {
   _colaEscritura = new Map();
   dbFusionar(guardar, false);
   await idbVaciar();
+}
+/* Deja este equipo como recién instalado (no toca Drive). Conserva el identificador del equipo y la apariencia. */
+async function limpiarEquipoLocal() {
+  await dbBorrarTodo([]);
+  ['sync', 'since', 'epoca', 'demo', 'colaCorreo', 'colaPapelera', 'colaCompartir', 'ultimaSync', 'gsVersion', 'ultimoUsuario', 'fallos', 'bloqueoHasta', 'desfase', 'patron'].forEach(k => { delete DB.meta[k]; });
+  SYNC.error = null; guardarMeta(); await idbVaciar();
+}
+/* Equipos donde se cargaron los datos de ejemplo con una versión anterior (sin la marca DB.meta.demo) */
+async function equipoConDemoAntiguo() {
+  const m = DB.porTipo.get('aula');
+  if (!m || !Array.from(m.keys()).some(id => id.startsWith('demo'))) return false;
+  const a = dbGet('cfg', 'auth');
+  return !!(a && a.usuario === 'docente' && await verificarCredenciales('docente', 'demo1234'));
+}
+/* Compara versiones como números: '2.10.0' es mayor que '2.6.1' (como texto parecía menor) */
+function versionAlMenos(v, min) {
+  const a = String(v || '').split('.').map(n => parseInt(n, 10) || 0), b = String(min || '').split('.').map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) { if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0); }
+  return true;
 }
 function exportarTodo() {
   const recs = []; DB.recs.forEach((r, k) => recs.push({ k, t: r.t, dev: r.dev, v: r.v, d: r.d }));
@@ -688,10 +800,12 @@ function ordenAlfa(a, b) { return norm(a.ap + ' ' + a.no).localeCompare(norm(b.a
 function estudiantes(aulaId, opts) {
   opts = opts || {};
   let l = dbList('est').filter(e => e.aulaId === aulaId);
-  if (!opts.incluirRetirados) l = l.filter(e => !e.retiro);
+  if (!opts.incluirRetirados) l = l.filter(estActivoHoy);
   return l.sort(ordenAlfa);
 }
 function estMatriculado(e, fecha) { return (!e.ingreso || e.ingreso <= fecha) && (!e.retiro || e.retiro > fecha); }
+/* Un traslado o retiro con fecha futura sigue en las listas hasta esa fecha */
+function estActivoHoy(e) { return !e.retiro || e.retiro > hoy(); }
 function numeroLista(e) { const l = estudiantes(e.aulaId); return l.findIndex(x => x.id === e.id) + 1; }
 
 /* ---------- Asistencia y conducta ---------- */
@@ -729,9 +843,11 @@ function sincronizarCitacion(a) {
   }
 }
 function siguienteNumeroCitacion(aulaId, fecha) {
+  // El que sigue al número más alto del año (contar las citaciones repetía números cuando se quitaba una)
   const anio = fecha.slice(0, 4);
-  const n = dbList('cit').filter(c => c.aulaId === aulaId && c.fecha.slice(0, 4) === anio).length + 1;
-  return anio + '-' + aulaCodigo(aulaId) + '-' + String(n).padStart(3, '0');
+  const del = dbList('cit').filter(c => c.aulaId === aulaId && String(c.fecha || '').slice(0, 4) === anio);
+  const max = del.reduce((m, c) => { const x = /(\d+)\s*$/.exec(String(c.numero || '')); return Math.max(m, x ? Number(x[1]) : 0); }, del.length);
+  return anio + '-' + aulaCodigo(aulaId) + '-' + String(max + 1).padStart(3, '0');
 }
 function citaciones(filtro) { return dbList('cit').filter(filtro || (() => true)).sort((a, b) => a.fecha.localeCompare(b.fecha)); }
 
@@ -804,6 +920,26 @@ function fechaCalificada(sesId) {
   return Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b))[0] || null;
 }
 /* Cambiar la fecha de una ficha (solo cuando el docente lo pide): toma la asistencia de la nueva fecha */
+/* ---------- Grupos de una clase (sección + fecha): solo ordenan la lista; las notas son individuales ---------- */
+function grupoClaveDe(aulaId, fecha) { return aulaId + '|' + fecha; }
+function gruposClase(aulaId, fecha) { const g = dbGet('grp', grupoClaveDe(aulaId, fecha)); return g && Array.isArray(g.grupos) ? g.grupos : []; }
+function guardarGruposClase(aulaId, fecha, grupos) {
+  const k = grupoClaveDe(aulaId, fecha);
+  if (!grupos.length) { if (dbGet('grp', k)) dbDel('grp', k); }
+  else dbPut('grp', k, { aulaId, fecha, grupos });
+  programarSync();
+}
+/* Los grupos de la última clase anterior que tuvo grupos */
+function gruposAnteriores(aulaId, fecha) {
+  return dbList('grp').filter(g => g.aulaId === aulaId && g.fecha < fecha && (g.grupos || []).some(x => (x.est || []).length)).sort((a, b) => b.fecha.localeCompare(a.fecha))[0] || null;
+}
+/* Al azar: grupos de «tam» como máximo, con tamaños parejos (difieren a lo más en 1) */
+function armarGruposAzar(ids, tam) {
+  const a = ids.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; }
+  const n = Math.max(1, Math.ceil(a.length / tam)); const g = Array.from({ length: n }, (_, i) => ({ id: uid(), nombre: 'Grupo ' + (i + 1), est: [] }));
+  a.forEach((id, i) => g[i % n].est.push(id));
+  return g;
+}
 function moverFicha(sesId, fecha) {
   const s = dbGet('ses', sesId); if (!s) return 'Ficha no encontrada.';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha || '')) return 'Elige una fecha.';
@@ -812,6 +948,8 @@ function moverFicha(sesId, fecha) {
   const mismas = sesiones(x => x.aulaId === s.aulaId && x.tipo === s.tipo && x.fecha === fecha);
   if (mismas.length >= 2) return 'Ese día ya tiene dos ' + (s.tipo === 'cotejo' ? 'fichas de cotejo' : 'rúbricas') + '.';
   dbPut('ses', sesId, Object.assign({}, s, { fecha, bim: bimestreDe(fecha), n: mismas.length + 1, movida: { de: s.fecha, el: Date.now() } }));
+  // los grupos de esa clase acompañan a la ficha si la nueva fecha aún no tiene grupos
+  const gViejos = gruposClase(s.aulaId, s.fecha); if (gViejos.length && !gruposClase(s.aulaId, fecha).length) guardarGruposClase(s.aulaId, fecha, gViejos.map(g => Object.assign({}, g, { est: (g.est || []).slice() })));
   // la que quedó sola en el día anterior vuelve a ser la n.° 1
   sesiones(x => x.aulaId === s.aulaId && x.tipo === s.tipo && x.fecha === s.fecha && x.id !== sesId).forEach((x, i) => { if ((x.n || 1) !== i + 1) dbPut('ses', x.id, Object.assign({}, dbGet('ses', x.id), { n: i + 1 })); });
   programarSync(); return null;
@@ -990,12 +1128,18 @@ const NOMBRES_F = new Set(('yasmin jazmin yazmin lesly lesli leslie ruth karen n
   'mercedes isabel raquel carmen beatriz esther edith rocio sol abigail sharon madeleine kimberly ashley evelyn milagros dolores consuelo pilar soledad ' +
   'flor maribel mabel judith miriam nohemi dayanne jasmin yuliet juliet lisseth maryori marjorie astrid fiorela keyla nayely sheyla mayli yaneth janeth ' +
   'yudith lucero mishel michel sarai abril estrella iris jhoselyn joselyn jocelyn rubi ruby kiara noelia ximena valery valeri doris gladys luzmila ' +
-  'emely emily nahomi naomi zoe scarlet scarleth britney brittany heidy heydi yeni yenny jenny jennifer leidy lady meliza nayade').split(' '));
+  'emely emily nahomi naomi zoe scarlet scarleth britney brittany heidy heydi yeni yenny jenny jennifer leidy lady meliza nayade ' +
+  'rosario amparo socorro guadalupe cielo maricielo ayelen aylin ailin anahi itzel lourdes nieves mariel muriel anabel janet yanet jhanet lisset lizbeth ' +
+  'jackeline jaqueline yaquelin jhoselin joselin yoselin yoselyn nicoll nicolle karin deysi daysi deisy leydi mily milly carol caroline arleth danae maite').split(' '));
 const NOMBRES_M = new Set(('luca joshua bautista nicola elias jesus jose luis angel daniel gabriel manuel samuel miguel rafael ismael joel abel adrian ' +
   'william frank jhon john jhonatan jonathan anthony antony brayan bryan kevin cristian christian franklin jhefer jefferson jeferson sahir neymar edwin ' +
   'edgar oscar cesar victor hector david isaac jhair yair saul raul percy ronald roger wilmer elmer nilton milton dilan dylan alexis alex max felix ' +
   'ruben julian sebastian fabian adan jordan jean juan carlos marcos andres matias tobias lucas thiago santiago diego josue noe moises ezequiel ' +
-  'axel leonel abraham aaron yeferson jhosep joseph jairo gael ian piero mauricio marcelo gonzalo rodrigo renzo enzo lenin jorge elvis wilson nelson').split(' '));
+  'axel leonel abraham aaron yeferson jhosep joseph jairo gael ian piero mauricio marcelo gonzalo rodrigo renzo enzo lenin jorge elvis wilson nelson ' +
+  'nicolas isaias jeremias misael jonas tomas thomas benjamin efrain joaquin martin agustin alan allan aldair bastian brandon brian darwin deyvis derek ' +
+  'emanuel emmanuel erick eric esteban ever gerson harold henry ivan jack jeremy jhordan maycol michael maicol noel noah omar owen paul pool robert roy ' +
+  'said samir simon steven stiven valentin yerson yordi abdiel adriel uriel nathan natan ethan caleb kaleb edson elder wilder fredy freddy jhony jimmy ' +
+  'kenji kenyi jhoshua josua jeshua').split(' '));
 function sexoAuto(e) {
   const ps = norm(e && e.no).split(/\s+/).filter(Boolean);
   for (const w of ps) { if (NOMBRES_F.has(w)) return 'F'; if (NOMBRES_M.has(w)) return 'M'; if (w === 'maria' && ps[0] === 'maria') return 'F'; }
@@ -1054,8 +1198,10 @@ function conclusionSugerida(cons, estId, compId) {
   const intentos = [[2, 2, 2, 3, 2], [2, 2, 1, 3, 2], [1, 2, 1, 3, 2], [1, 1, 1, 3, 2], [1, 1, 1, 2, 2], [1, 1, 1, 3, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 0]];
   let t = '';
   for (const x of intentos) { t = armar.apply(null, x); if (t.length <= 500) return t; }
-  return t.slice(0, 497).replace(/\s+\S*$/, '') + '…';
+  return recortar500(t);
 }
+/* Las conclusiones del SIAGIE admiten hasta 500 caracteres: si se pasa, se corta en la última palabra completa */
+function recortar500(t) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length <= 500 ? t : t.slice(0, 497).replace(/\s+\S*$/, '') + '…'; }
 
 /* =====================================================================
    SEGURIDAD: contraseña (PBKDF2) y patrón de la tableta (bloqueo de pantalla)
@@ -1102,7 +1248,7 @@ async function verificarPatron() {
 /* =====================================================================
    SINCRONIZACIÓN CON GOOGLE DRIVE (Apps Script)
    ===================================================================== */
-const SYNC = { enCurso: false, ultimo: null, error: null, timer: null };
+const SYNC = { enCurso: false, ultimo: null, error: null, timer: null, limite: 90000, limiteGrande: 300000 };   // límites en ms para esperar a Drive
 function syncConfig() { return DB.meta.sync || null; }
 /* Código de conexión: enlace + clave en un solo texto, para pasarlos a otro equipo sin escribirlos */
 function codigoConexion() { const c = syncConfig(); if (!c) return ''; return 'RA-' + btoa(unescape(encodeURIComponent(JSON.stringify({ u: c.url, c: c.clave })))); }
@@ -1117,6 +1263,7 @@ function limpiarEnlace(t) {
   return m ? m[0] : t.split(/\s+/).find(x => /^https:\/\//.test(x)) || t;
 }
 function syncEstado() {
+  if (DB.meta.demo) return { tipo: 'local', texto: 'Datos de ejemplo · no se guardan en Drive', corto: 'Ejemplo' };
   const c = syncConfig();
   const pend = DB.sucios.size + (DB.meta.colaCorreo || []).length + (typeof subidasPendientes === 'function' ? subidasPendientes() : 0);
   if (!c) return { tipo: 'local', texto: pend ? 'Guardado en este equipo · respaldo sin configurar' : 'Guardado en este equipo', corto: 'Solo aquí' };
@@ -1135,6 +1282,7 @@ async function sincronizar(opts) {
   opts = opts || {};
   const c = syncConfig();
   if (!c || !c.url || SYNC.enCurso) return { ok: false, motivo: 'sin-config' };
+  if (DB.meta.demo) return { ok: false, motivo: 'este equipo tiene los datos de ejemplo' };   // nunca se suben a un respaldo real
   if (!navigator.onLine) { avisarCambio(); return { ok: false, motivo: 'offline' }; }
   SYNC.enCurso = true; avisarCambio();
   await idbVaciar();
@@ -1142,10 +1290,17 @@ async function sincronizar(opts) {
   const cambios = claves.map(k => { const r = DB.recs.get(k); return { k, t: r.t, dev: r.dev, v: r.v, d: r.d }; });
   const correo = (DB.meta.colaCorreo || []).slice(0, 10);
   const cuerpo = { accion: opts.accion || 'sync', clave: c.clave, since: DB.meta.since || 0, epoca: DB.meta.epoca || null, dev: DB.meta.dev, cambios, correo, para: cfg().correo, extra: opts.extra || null, papelera: (DB.meta.colaPapelera || []).slice(0, 20), compartir: (DB.meta.colaCompartir || []).slice(0, 20) };
+  let tLimite = null;
   try {
     const t0 = Date.now();
-    const r = await fetch(c.url, { method: 'POST', body: JSON.stringify(cuerpo), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' });
+    // Tiempo límite: si Drive o el internet se quedan «pensando», se corta y se vuelve a intentar después (antes se trababa)
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const grande = !DB.meta.since || cambios.length > 300 || opts.accion === 'copia' || opts.accion === 'reiniciar';
+    if (ctl) tLimite = setTimeout(() => ctl.abort(), grande ? SYNC.limiteGrande : SYNC.limite);
+    const r = await fetch(c.url, { method: 'POST', body: JSON.stringify(cuerpo), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', signal: ctl ? ctl.signal : undefined });
+    if (!r.ok) throw new Error('Drive respondió con un error (' + r.status + ')');
     const j = await r.json();
+    clearTimeout(tLimite);
     const t1 = Date.now();
     if (j.ok && j.ahora && t1 - t0 < 20000) { const d = Math.round(j.ahora - (t0 + t1) / 2); DB.meta.desfase = Math.abs(d) < 1500 ? 0 : d; }
     if (!j.ok) throw new Error(j.error || 'Error del respaldo');
@@ -1171,7 +1326,9 @@ async function sincronizar(opts) {
     if (typeof procesarSubidas === 'function') procesarSubidas();
     return { ok: true, respuesta: j };
   } catch (e) {
-    SYNC.error = e.message || String(e); SYNC.enCurso = false; avisarCambio();
+    clearTimeout(tLimite);
+    SYNC.error = e && e.name === 'AbortError' ? 'Drive no respondió a tiempo; se volverá a intentar' : e && e.name === 'SyntaxError' ? 'Drive envió una respuesta que no se entiende (revisa el enlace del respaldo)' : (e.message || String(e));
+    SYNC.enCurso = false; avisarCambio();
     return { ok: false, motivo: SYNC.error };
   }
 }
@@ -1202,7 +1359,9 @@ function libNoDisponible(lib) {
 }
 
 /* ---------- Word (.docx) sin internet, armado aquí mismo ---------- */
-function xmlEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+/* Caracteres que no se permiten dentro de un Excel o un Word (p. ej., el salto de línea manual que llega al pegar desde Word): se cambian por un espacio */
+function xmlLimpio(s) { return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, ' '); }
+function xmlEsc(s) { return xmlLimpio(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function wRun(t, o) {
   o = o || {};
   const pr = (o.b ? '<w:b/>' : '') + (o.sz ? '<w:sz w:val="' + o.sz + '"/><w:szCs w:val="' + o.sz + '"/>' : '');
@@ -1539,7 +1698,7 @@ function hojasSiagie(aulaId, bim) {
       const lv = nivelSiagie(aulaId, bim, e.id, co.id, cons).lv || '';
       const rc = dbGet('concl', aulaId + '|' + bim + '|' + e.id + '|' + co.id);
       let t = rc ? rc.texto : ((lv === 'B' || lv === 'C') ? conclusionSugerida(cons, e.id, co.id) : '');
-      t = String(t || '').replace(/\s+/g, ' ').trim().slice(0, 500);
+      t = recortar500(t);
       if (t.length < 10) t = '';
       largo = Math.max(largo, t.length);
       h(XL.col(3 + j * 2) + r, lv, 7); h(XL.col(4 + j * 2) + r, t, 8);
@@ -1606,6 +1765,7 @@ function siagieCeldas(doc, xml) {
   return m;
 }
 function siagieTexto(doc, txt) {
+  txt = xmlLimpio(txt);
   let i = doc.sst.indexOf(txt);
   if (i >= 0) return i;
   if (!doc.sstDoc) throw new Error('la plantilla no tiene textos compartidos (¿se guardó con otro programa?)');
@@ -1706,7 +1866,7 @@ function siagieEmparejar(aulaId, filas) {
     const l = ests.filter(x => { if (usados.has(x.id)) return false; const tx = SIAGIE.tokens(x.ap + ' ' + x.no); const com = tx.filter(t => ts.has(t)).length; return com >= Math.min(3, tx.length, ts.size) && (com === tx.length || com === ts.size); });
     if (l.length === 1) tomar(f, l[0]);
   });
-  return { res, sobran: ests.filter(e => !usados.has(e.id) && !e.retiro) };
+  return { res, sobran: ests.filter(e => !usados.has(e.id) && estActivoHoy(e)) };
 }
 async function llenarPlantillaSiagie(file, aulaElegida) {
   const buf = await file.arrayBuffer();
@@ -1738,7 +1898,7 @@ async function llenarPlantillaSiagie(file, aulaElegida) {
       let txt = r ? r.texto : '';
       if (!txt && (lv === 'B' || lv === 'C') && !f.previo[c.comp].conc) txt = conclusionSugerida(cons, e.id, c.comp);
       txt = String(txt || '').replace(/\s+/g, ' ').trim();
-      if (txt.length > 500) txt = txt.slice(0, 497).replace(/\s+\S*$/, '') + '…';
+      txt = recortar500(txt);
       if (txt.length >= 10) { siagieEscribir(doc, xml, XL.col(c.colConc) + f.r, txt); out.conclusiones++; }
     });
     if (alguno) out.llenos++; else out.sinNota.push(nombreEst(e));
@@ -1816,7 +1976,7 @@ function abrirModal(o) {
   const f = v.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 30);
   UI.modal = o; return v;
 }
-function cerrarModal() { const v = document.getElementById('velo'); if (v) v.remove(); UI.modal = null; }
+function cerrarModal() { const v = document.getElementById('velo'); if (v) v.remove(); const o = UI.modal; UI.modal = null; if (v && o && typeof o.alCerrar === 'function') setTimeout(o.alCerrar, 0); }
 ACC.cerrarModal = cerrarModal;
 function confirmar(titulo, texto, siTxt, fn, peligro) {
   UI._confirmFn = fn;
@@ -1826,9 +1986,11 @@ ACC.confirmarSi = () => { const f = UI._confirmFn; cerrarModal(); if (f) f(); };
 function pedirTexto(titulo, etiqueta, valor, fn, opts) {
   opts = opts || {};
   UI._textoFn = fn;
-  abrirModal({ titulo, cuerpo: '<div class="campo"><label for="mtexto">' + esc(etiqueta) + '</label>' + (opts.linea ? '<input id="mtexto" class="inp" autofocus value="' + esc(valor || '') + '">' : '<textarea id="mtexto" class="inp" autofocus>' + esc(valor || '') + '</textarea>') + '</div>' + (opts.ayuda ? '<p class="muted peq" style="margin:0">' + opts.ayuda + '</p>' : ''),
+  abrirModal({ titulo, cuerpo: '<div class="campo"><label for="mtexto">' + esc(etiqueta) + '</label>' + (opts.linea ? '<input id="mtexto" class="inp" autofocus value="' + esc(valor || '') + '">' : '<textarea id="mtexto" class="inp" autofocus' + (opts.max ? ' maxlength="' + opts.max + '" data-escribe="cuentaTexto" data-max="' + opts.max + '"' : '') + '>' + esc(valor || '') + '</textarea>') +
+      (opts.max ? '<div id="mcuenta" class="peq" style="text-align:right;margin-top:4px;color:' + (String(valor || '').length > opts.max ? 'var(--peligro)' : 'var(--suave)') + '">' + String(valor || '').length + ' / ' + opts.max + ' caracteres</div>' : '') + '</div>' + (opts.ayuda ? '<p class="muted peq" style="margin:0">' + opts.ayuda + '</p>' : ''),
     pie: (opts.borrar ? '<button class="btn peligro" data-act="textoBorrar">Borrar</button><span style="flex:1"></span>' : '') + '<button class="btn" data-act="cerrarModal">Cancelar</button><button class="btn prim" data-act="textoOk">' + esc(opts.ok || 'Guardar') + '</button>' });
 }
+CAMBIO.cuentaTexto = (v, d) => { const s = document.getElementById('mcuenta'); if (!s) return; const max = Number(d.max) || 0; s.textContent = v.length + ' / ' + max + ' caracteres'; s.style.color = v.length > max ? 'var(--peligro)' : 'var(--suave)'; };
 ACC.textoOk = () => { const v = document.getElementById('mtexto').value; const f = UI._textoFn; cerrarModal(); if (f) f(v); };
 ACC.textoBorrar = () => { const f = UI._textoFn; cerrarModal(); if (f) f(''); };
 
@@ -1893,7 +2055,9 @@ function render(opts) {
     try { html = v(partes, params); } catch (e) { console.error(e); html = cabecera({ atras: '#/' }) + '<main class="pag"><div class="aviso rojo">Ocurrió un error al mostrar esta pantalla: ' + esc(e.message) + '</div></main>'; }
   }
   if (nueva && !opts.mantener) { UI.fichaX = 0; UI.asisX = 0; }
+  if (nueva && document.getElementById('vistaEst')) cerrarVistaEstudiante(true);
   app.innerHTML = html;
+  ajustarEspaciosFicha(app);   // espacio al final de la ficha (antes de recuperar la posición)
   const fc = app.querySelector('.ficha-cuerpo');
   if (fc && UI.fichaX) { fc.scrollLeft = UI.fichaX; const cab = app.querySelector('.ficha-cab'); if (cab) cab.scrollLeft = fc.scrollLeft; }
   const ac = app.querySelector('.asis-caja'); if (ac && UI.asisX) ac.scrollLeft = UI.asisX;
@@ -2032,12 +2196,21 @@ ACC.usarPatron = async () => {
   } catch (e) { ING.error = 'No se confirmó el patrón. Toca el botón para intentar de nuevo.'; }
   render();
 };
-function abrirSesion() { UI.sesionAbierta = true; UI.bloqueada = false; UI.ultimaActividad = Date.now(); ING.paso = 'clave'; ING.error = ''; render(); programarSync(500); }
+function abrirSesion() { UI.sesionAbierta = true; UI.bloqueada = false; UI.ultimaActividad = Date.now(); ING.paso = 'clave'; ING.error = ''; render(); restaurarModalBloqueo(); programarSync(500); }
+/* La ventana que estaba abierta al bloquearse (p. ej., una observación a medio escribir) vuelve tal como quedó */
+function restaurarModalBloqueo() {
+  const v = document.getElementById('velo-bloqueo'); if (!v) return;
+  if (document.getElementById('velo')) { v.remove(); return; }
+  v.id = 'velo'; v.style.display = ''; UI.modal = UI._modalBloqueo || {}; UI._modalBloqueo = null;
+  const f = v.querySelector('textarea, input:not([type=hidden])'); if (f) setTimeout(() => f.focus(), 30);
+}
 /* ---------- Bloqueo automático por inactividad (en cada equipo) ---------- */
 function segundosBloqueo() { const v = Number(DB.meta.bloqueoSeg); return v >= 30 ? v : 30; }
 function bloquearPorInactividad() {
   if (!UI.sesionAbierta) return;
-  try { cerrarModal(); } catch (e) { }
+  // Si había una ventana abierta, se oculta (no se cierra): al desbloquear vuelve con lo que se estaba escribiendo
+  try { const v = document.getElementById('velo'); if (v) { const vieja = document.getElementById('velo-bloqueo'); if (vieja) vieja.remove(); v.id = 'velo-bloqueo'; v.style.display = 'none'; UI._modalBloqueo = UI.modal; UI.modal = null; } } catch (e) { }
+  try { cerrarVistaEstudiante(); } catch (e) { }   // la vista del estudiante no queda a la vista al bloquearse
   idbVaciar(); UI.sesionAbierta = false; UI.bloqueada = true; ING.paso = 'clave'; ING.error = '';
   render();
   if (DB.meta.patron && patronDisponible()) setTimeout(() => { if (UI.bloqueada && !UI.sesionAbierta) ACC.usarPatron(); }, 300);
@@ -2047,7 +2220,7 @@ setInterval(() => {
   if (!UI.sesionAbierta || document.hidden) return;
   if (Date.now() - (UI.ultimaActividad || Date.now()) > segundosBloqueo() * 1000) bloquearPorInactividad();
 }, 2000);
-ACC.salir = () => { UI.sesionAbierta = false; location.hash = '#/'; render(); };
+ACC.salir = () => { const v = document.getElementById('velo-bloqueo'); if (v) v.remove(); cerrarModal(); UI.sesionAbierta = false; location.hash = '#/'; render(); };
 
 ACC.olvide = () => {
   abrirModal({ titulo: 'Nueva contraseña', cuerpo: '<p class="muted" style="margin:0;line-height:1.5">Escribe la clave del respaldo (la de Code.gs) para poner una contraseña nueva.</p><div class="campo"><label for="oclave">Clave del respaldo</label><input id="oclave" type="password" class="inp" autofocus></div><div class="campo"><label for="ou">Usuario</label><input id="ou" class="inp" value="' + esc((dbGet('cfg', 'auth') || {}).usuario || '') + '"></div><div class="campo"><label for="onp">Nueva contraseña (mínimo 8)</label><input id="onp" type="password" class="inp" minlength="8"></div>',
@@ -2084,7 +2257,8 @@ VISTAS.inicio = () => {
   const bims = bimestres();
   const aviso = (!lista.length ? '<div class="aviso">Aún no tienes secciones. Agrégalas en <a href="#/ajustes/secciones">Ajustes › Grados y secciones</a>.</div>' : '') +
     (bims.some(b => b.sugerido) ? '<div class="aviso">Revisa las <a href="#/ajustes/bimestres">fechas de los bimestres</a>: están puestas de forma aproximada.</div>' : '') +
-    (!syncConfig() ? '<div class="aviso">Tus datos se guardan solo en este equipo. Configura el <a href="#/ajustes/respaldo">respaldo en Google Drive</a> para no perder nada y verlo en la laptop.</div>' : '');
+    (DB.meta.demo ? '<div class="aviso">Estás viendo los <b>datos de ejemplo</b>: no se guardan en Drive. Para usar tu registro real, conecta tu <a href="#/ajustes/respaldo">respaldo en Google Drive</a> (los ejemplos se quitan antes) o <a href="#" data-act="quitarDemo">quita los datos de ejemplo</a> y crea tu registro.</div>' :
+    !syncConfig() ? '<div class="aviso">Tus datos se guardan solo en este equipo. Configura el <a href="#/ajustes/respaldo">respaldo en Google Drive</a> para no perder nada y verlo en la laptop.</div>' : '');
   return cabecera({ der: '<button class="btn-borde" data-act="salir">Salir</button>' }) +
     '<main class="pag"><div><div class="muted" style="font-size:17px">' + esc(fechaLarga(f).replace(/^./, m => m.toUpperCase())) + ' · ' + romano(bim) + ' Bimestre</div><h1 class="titulo-pag" style="margin-top:6px">¿Con qué sección trabajas hoy?</h1></div>' +
     aviso + '<div class="grid-aulas">' + aulasHtml + '</div>' +
@@ -2214,7 +2388,7 @@ VISTAS.citaciones = (p, q) => {
 };
 ACC.quitarCitacion = d => {
   const c = dbGet('cit', d.id); if (!c) return; const e = dbGet('est', c.estId);
-  confirmar('Quitar citación', 'Se borrará la citación de ' + (e ? nombreEst(e) : 'este estudiante') + ' del ' + fechaMedia(c.fecha) + ' y su conducta de ese día volverá a la normalidad, así que su nota ya no bajará por conducta.', 'Quitar', () => {
+  confirmar('Quitar citación', 'Se borrará la citación de ' + (e ? esc(nombreEst(e)) : 'este estudiante') + ' del ' + fechaMedia(c.fecha) + ' y su conducta de ese día volverá a la normalidad, así que su nota ya no bajará por conducta.', 'Quitar', () => {
     const a = dbGet('asis', d.id); if (a && a.cond === 'C') dbPut('asis', d.id, Object.assign({}, a, { cond: null, desc: '' }));
     dbDel('cit', d.id); programarSync(); toast('Citación quitada.'); render({ mantener: true });
   }, true);
@@ -2247,10 +2421,13 @@ function vistaBotonesFecha(aulaId, tipo) {
 }
 ACC.nuevaSesion = async d => {
   if (!estudiantes(d.aula).length) { toast('Primero agrega estudiantes a esta sección en Ajustes.', 'error'); return; }
-  // Antes de crear, trae lo hecho en otros equipos: así no se crean dos fichas del mismo día
+  // Antes de crear, trae lo hecho en otros equipos: si llega una ficha de hoy creada en otro equipo, se abre esa en vez de crear otra.
+  // (Antes también abría la primera ficha cuando se pedía la segunda y la primera aún no tenía criterios.)
+  const delDia = () => sesionesAula(d.aula, bimestreDe(hoy()), d.tipo).filter(s => s.fecha === hoy());
+  const antes = new Set(delDia().map(s => s.id));
   if (syncConfig() && navigator.onLine) await sincronizar();
-  const yaHay = sesionesAula(d.aula, bimestreDe(hoy()), d.tipo).filter(s => s.fecha === hoy());
-  if (yaHay.length === 1 && !(yaHay[0].crit || []).length) { toast('Ya había una ficha de hoy (creada en otro equipo): se abre esa.'); ir('#/ses/' + yaHay[0].id); return; }
+  const llegaron = delDia().filter(s => !antes.has(s.id));
+  if (llegaron.length) { toast('Ya había una ficha de hoy creada en otro equipo: se abre esa.'); ir('#/ses/' + llegaron[llegaron.length - 1].id); return; }
   const id = crearSesion(d.aula, d.tipo);
   if (!id) { toast('Ya usaste las dos fichas de hoy.', 'error'); return; }
   programarSync(); ir('#/ses/' + id);
@@ -2262,6 +2439,7 @@ VISTAS.ses = (p) => {
   if (!s.aulaId) return cabecera({ atras: '#/' }) + '<main class="pag"><div class="aviso">Ficha no encontrada.</div></main>';
   const tema = s.temaId ? dbGet('tema', s.temaId) : null;
   const esCot = s.tipo === 'cotejo';
+  const gruposF = gruposClase(s.aulaId, s.fecha).filter(g => (g.est || []).length);   // solo los que tienen integrantes
   const fld = (act, etq, val, vacio, req) => '<button class="fld' + (val ? '' : ' vacio') + (req && !val ? ' req' : '') + '" data-act="' + act + '" data-ses="' + s.id + '"><span class="fl">' + etq + ' ▾</span><span class="fv">' + esc(val || vacio) + '</span></button>';
   const cabF = '<section class="cabficha"><div class="g">' +
     '<div class="fld"><span class="fl">Clase</span><span class="fv" style="font-weight:700">' + numeroClase(s) + '</span></div>' +
@@ -2273,7 +2451,7 @@ VISTAS.ses = (p) => {
     fld('elegirCap', capsDe(s).length > 1 ? 'Capacidades' : 'Capacidad', capsDe(s).length > 1 ? capsDe(s).map(k => CAP[k].nombre).join(' · ') : (s.cap ? CAP[s.cap].nombre : ''), 'Elegir capacidad…', true) + '</div>' +
     '<div class="chips"><span class="fld" style="min-height:0;border:0;background:none;padding:0"><span class="fl">Criterios</span></span>' +
     (s.crit || []).map((c, i) => '<span class="chip" title="' + esc(CAP[capDe(s, i)] ? CAP[capDe(s, i)].nombre : '') + '"><b>C' + (i + 1) + '</b> ' + esc(c) + (capsDe(s).length > 1 && CAP[capDe(s, i)] ? ' <span class="muted">· ' + esc(CAP[capDe(s, i)].corto) + '</span>' : '') + '</span>').join('') +
-    '<button class="btn chico punteado" data-act="elegirCrit" data-ses="' + s.id + '">' + ((s.crit || []).length ? 'Cambiar criterios' : '+ Elegir o escribir criterios') + '</button><span style="flex:1"></span><button class="btn chico peligro" data-act="borrarFicha" data-ses="' + s.id + '">Eliminar esta ficha</button></div>' + materialesDeFicha(s, tema) + '</section>';
+    '<button class="btn chico punteado" data-act="elegirCrit" data-ses="' + s.id + '">' + ((s.crit || []).length ? 'Cambiar criterios' : '+ Elegir o escribir criterios') + '</button>' + botonesGrupos(s, gruposF) + '<span style="flex:1"></span><button class="btn chico peligro" data-act="borrarFicha" data-ses="' + s.id + '">Eliminar esta ficha</button></div>' + materialesDeFicha(s, tema) + '</section>';
   let cuerpo = '';
   if (!s.comp || !s.cap || !(s.crit || []).length) {
     cuerpo = '<div class="pag" style="padding-top:20px"><div class="aviso">Elige el tema (carga propósito, producto, competencia, capacidad y criterios) o complétalos para empezar a evaluar.</div></div>';
@@ -2283,9 +2461,14 @@ VISTAS.ses = (p) => {
     const ocultos = ests.length - vis.length;
     const anchoCrit = esCot ? 104 : 170;
     const c = cfg();
-    const cabRow = '<div class="frow cab-row"><span class="fnum">N.°</span><span class="fn">Estudiante · ' + vis.length + ' de ' + ests.length + (ocultos ? ' (' + ocultos + ' falta' + (ocultos > 1 ? 's' : '') + ' oculta' + (ocultos > 1 ? 's' : '') + ')' : '') + '</span>' +
-      '<span class="fcrits">' + s.crit.map((t, i) => '<span style="width:' + anchoCrit + 'px;text-align:center" title="' + esc(t) + '">C' + (i + 1) + '</span>').join('') + '</span><span>Participación</span><span>Nivel</span><span>Obs.</span></div>';
-    const filas = vis.map(e => {
+    // Franja de títulos: debajo de C1, C2… va el criterio (hasta 6 palabras y 2 renglones); al tocarlo se ve completo
+    const verCrit = verCriteriosCab();
+    const cabRow = '<div class="frow cab-row' + (verCrit ? ' con-crit' : '') + '"><span class="fnum">N.°</span><span class="fn"><span class="fn-cab">Estudiante<button class="crit-tog" data-act="alternarCritCab" aria-pressed="' + verCrit + '">' + (verCrit ? 'Ocultar criterios' : 'Ver criterios') + '</button><br><span class="fn-cuenta">' +
+      vis.length + ' de ' + ests.length + (ocultos ? ' (' + ocultos + ' falta' + (ocultos > 1 ? 's' : '') + ' oculta' + (ocultos > 1 ? 's' : '') + ')' : '') + '</span></span></span>' +
+      '<span class="fcrits">' + s.crit.map((t, i) => '<button class="ccab" style="width:' + anchoCrit + 'px" data-act="verCriterio" data-ses="' + s.id + '" data-i="' + i + '" title="' + esc(t) + '"><b>C' + (i + 1) + '</b>' + (verCrit ? '<span class="ccab-t" data-a="' + anchoCrit + '" data-c="' + esc(t) + '">' + esc(textoCritCab(t, anchoCrit)) + '</span>' : '') + '</button>').join('') + '</span><span>Participación</span><span>Nivel</span><span>Obs.</span></div>';
+    const nombreFila = e => '<b>' + esc(nombreEst(e)) + '</b>';
+    const accionesFila = (e, todo) => '<span class="fn-acc"><button class="ver-est" data-act="verEstudiante" data-ses="' + s.id + '" data-est="' + e.id + '" title="Mostrar al estudiante su clase" aria-label="Mostrar a ' + esc(nombreEst(e)) + ' su clase">' + ICO.ojo + '</button>' + (todo || '') + '</span>';
+    const filaEst = e => {
       const a = asistencia(s.aulaId, s.fecha, e.id); const n = nota(s.id, e.id);
       const res = calcularNivelClase(s, e.id, { est: e, nota: n });
       const bloqueado = a.e === 'J' && !n.rec;
@@ -2305,13 +2488,15 @@ VISTAS.ses = (p) => {
       const resH = '<span class="fres" title="' + esc((res.motivos || []).join(', ')) + '">' + nivelesClaseHtml(s, res) + (cambio ? '<small class="motivo ' + (sube ? 'sube' : 'baja') + '">' + res.base + (sube ? ' ↑ ' : ' ↓ ') + (a.cond === 'C' && !sube ? 'conducta' : 'partic.') + '</small>' : '') + '</span>';
       const obs = '<button class="obs-btn' + (n.obs ? ' tiene' : '') + '" data-act="obsNota" data-ses="' + s.id + '" data-est="' + e.id + '" aria-label="Observación">' + ICO.globo + '</button>';
       const cls = 'frow' + (a.e === 'J' ? ' just' : '') + (a.cond === 'C' ? ' cond' : '');
-      if (bloqueado) return '<div class="' + cls + '"><span class="fnum muted">' + numeroLista(e) + '</span><span class="fn"><b>' + esc(nombreEst(e)) + '</b>' + tag + tagC + '</span><span class="bloqueo">Falta justificada: no se califica para no equivocarse. <button class="btn chico" data-act="recuperar" data-ses="' + s.id + '" data-est="' + e.id + '">Recuperar nota</button></span><span></span>' + resH + '<span></span></div>';
+      if (bloqueado) return '<div class="' + cls + '"><span class="fnum muted">' + numeroLista(e) + '</span><span class="fn">' + nombreFila(e) + tag + tagC + accionesFila(e) + '</span><span class="bloqueo">Falta justificada: no se califica para no equivocarse. <button class="btn chico" data-act="recuperar" data-ses="' + s.id + '" data-est="' + e.id + '">Recuperar nota</button></span><span></span>' + resH + '<span></span></div>';
       const faltan = s.crit.some((_, i) => !n.c[i]);
       const todo = faltan ? '<button class="todo-btn" data-act="todoSi" data-ses="' + s.id + '" data-est="' + e.id + '">' + (esCot ? 'Sí en los vacíos' : 'A en los vacíos') + '</button>' : '';
-      return '<div class="' + cls + '"><span class="fnum muted">' + numeroLista(e) + '</span><span class="fn"><b>' + esc(nombreEst(e)) + '</b>' + tag + tagC + todo + '</span><span class="fcrits">' + crits + '</span>' + part + resH + obs + '</div>';
-    }).join('');
-    cuerpo = '<div class="ficha-lista"><div class="ficha-cab"><div class="ficha-filas">' + cabRow + '</div></div><div class="ficha-cuerpo"><div class="ficha-filas">' + filas + '</div></div></div>' +
-      '<div class="pag"><div class="leyenda">' + (esCot ? '<span>Sí = A · No = C</span>' : '<span>AD=4 · A=3 · B=2 · C=1, se promedia</span>') + '<span>Participó bastante: desde ' + c.bastante + ' participaciones</span><span>Falta = C</span></div></div>';
+      return '<div class="' + cls + '"><span class="fnum muted">' + numeroLista(e) + '</span><span class="fn">' + nombreFila(e) + tag + tagC + accionesFila(e, todo) + '</span><span class="fcrits">' + crits + '</span>' + part + resH + obs + '</div>';
+    };
+    // Con grupos en esta clase, la lista se ordena por grupo (las notas siguen siendo individuales)
+    const filas = gruposF.length && DB.meta.fichaOrden !== 'numero' ? filasPorGrupos(gruposF, ests, vis, filaEst) : vis.map(filaEst).join('');
+    cuerpo = '<div class="ficha-lista" style="--extraX:' + MEDIDAS.extraX + 'px"><div class="ficha-cab"><div class="ficha-filas">' + cabRow + '</div></div><div class="ficha-cuerpo"><div class="ficha-filas">' + filas + '</div></div></div>' +
+      '<div class="pag"><div class="leyenda">' + (esCot ? '<span>Sí = A · No = C</span>' : '<span>AD=4 · A=3 · B=2 · C=1, se promedia</span>') + '<span>Participó bastante: desde ' + c.bastante + ' participaciones</span><span>Falta = C</span></div></div><div class="ficha-fin" aria-hidden="true" style="height:' + MEDIDAS.fin + 'px"></div>';
   }
   const cerrar = '<button class="btn-claro" data-act="cerrarClase" data-aula="' + s.aulaId + '" data-f="' + s.fecha + '" data-ses="' + s.id + '">Cerrar clase</button>';
   return cabecera({ atras: '#/aula/' + s.aulaId + '/fichas/' + s.tipo + '?bim=' + bimSes(s), titulo: aulaNombre(s.aulaId) + ' · ' + (esCot ? 'Ficha de cotejo' : 'Rúbrica'), der: cerrar }) + cabF + avisoFechaFicha(s) + cuerpo;
@@ -2460,6 +2645,511 @@ ACC.todoSi = d => {
   const s = sesActual(d.ses); const n = nota(d.ses, d.est); const v = s.tipo === 'cotejo' ? 'S' : 'A';
   setNota(d.ses, d.est, { c: s.crit.map((_, i) => n.c[i] || v) }); render({ mantener: true }); programarSync();
 };
+
+/* =====================================================================
+   CLASE (2.7.5): criterios en la franja de títulos, espacio al final de la ficha,
+   grupos de la clase y vista solo para el estudiante (con consejos)
+   ===================================================================== */
+ICO.ojo = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+ICO.grupo = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.1c2.6.3 4.5 2.6 4.5 5.4"/></svg>';
+
+/* ---------- Criterios en la franja de títulos (C1, C2…) ---------- */
+/* Si las 6 palabras no caben en 2 renglones, se quitan palabras del final para que siempre cierre con «…)».
+   Lo medido se guarda (por ancho de columna y texto) y se usa al dibujar, para no medir en cada toque. */
+const AJUSTE_CRIT = new Map();
+function textoCorte(pal, k) { return '(' + pal.slice(0, k).join(' ').replace(/[\s,;:.]+$/, '') + (k < pal.length ? '…' : '') + ')'; }
+function textoCritCab(t, ancho) {
+  const pal = String(t || '').trim().split(/\s+/).filter(Boolean); const n = AJUSTE_CRIT.get(ancho + '|' + t);
+  return textoCorte(pal, n == null ? Math.min(6, pal.length) : n);
+}
+function ajustarCriteriosCab(raiz) {
+  raiz.querySelectorAll('.ccab-t[data-c]').forEach(el => {
+    const t = el.dataset.c, clave = el.dataset.a + '|' + t;
+    if (AJUSTE_CRIT.has(clave) || !el.clientWidth) return;
+    const pal = String(t).trim().split(/\s+/).filter(Boolean); let n = Math.min(6, pal.length);
+    el.textContent = textoCorte(pal, n);
+    while (n > 1 && el.scrollHeight > el.clientHeight + 1) { n--; el.textContent = textoCorte(pal, n); }
+    AJUSTE_CRIT.set(clave, n);
+  });
+}
+function verCriteriosCab() { return DB.meta.critCab !== false; }
+ACC.alternarCritCab = () => { DB.meta.critCab = !verCriteriosCab(); guardarMeta(); render({ mantener: true }); };
+ACC.verCriterio = d => {
+  const s = sesActual(d.ses); const i = Number(d.i); const t = (s.crit || [])[i]; if (t == null) return;
+  const cap = CAP[capDe(s, i)];
+  abrirModal({ titulo: 'Criterio C' + (i + 1), cuerpo: '<p style="margin:0;font-size:19px;line-height:1.5;font-weight:700">' + esc(t) + '</p>' +
+    (cap ? '<p class="muted" style="margin:0;line-height:1.5">Capacidad: ' + esc(cap.nombre) + '</p>' : ''),
+    pie: '<span style="flex:1"></span><button class="btn prim" data-act="cerrarModal">Listo</button>' });
+};
+
+/* ---------- Espacio al final de la ficha ----------
+   Hacia arriba: el último estudiante puede subir hasta quedar tapado por la franja fija.
+   De lado (diseño tabla, solo si la tabla no cabe): la columna «Obs.» puede llegar hasta los nombres.
+   La ficha se dibuja con las últimas medidas; aquí solo se mide y se corrige si algo cambió
+   (así cada toque de Sí/No no obliga a recalcular el diseño dos veces). */
+const MEDIDAS = { extraX: 0, fin: 0 };
+function ajustarEspaciosFicha(app) {
+  app = app || document.getElementById('app'); if (!app) return;
+  const lista = app.querySelector('.ficha-lista'); if (!lista) return;
+  ajustarCriteriosCab(lista);
+  const fc = lista.querySelector('.ficha-cuerpo'), cab = lista.querySelector('.ficha-cab');
+  const actual = parseFloat(lista.style.getPropertyValue('--extraX')) || 0; let extra = 0;
+  if (fc && !document.documentElement.classList.contains('modo-tarjetas')) {
+    const ob = fc.querySelector('.obs-btn');
+    if (ob && fc.scrollWidth - actual > fc.clientWidth + 1) {
+      const fn = ob.closest('.frow').querySelector('.fn');
+      const finNombres = fn.getBoundingClientRect().right - fc.getBoundingClientRect().left;
+      extra = Math.max(0, Math.round(fc.clientWidth - finNombres - 8 - ob.getBoundingClientRect().width - 16));
+    }
+  }
+  if (extra !== actual) lista.style.setProperty('--extraX', extra + 'px');
+  MEDIDAS.extraX = extra;
+  const fin = app.querySelector('.ficha-fin'); if (!fin) return;
+  const filas = lista.querySelectorAll('.ficha-cuerpo .frow'); const ult = filas[filas.length - 1];
+  if (!ult) { if (fin.offsetHeight) fin.style.height = '0px'; return; }
+  const barra = document.querySelector('.cab');
+  const arriba = Math.max(barra ? barra.offsetHeight : 64, cab ? (parseFloat(getComputedStyle(cab).top) || 0) + cab.offsetHeight : 0);
+  // Con la página más alta que la ventana la cuenta es exacta; si la lista es corta, la 2.ª vuelta la corrige
+  for (let k = 0; k < 3; k++) {
+    const actualFin = fin.offsetHeight;
+    const debajo = document.documentElement.scrollHeight - (ult.getBoundingClientRect().bottom + window.scrollY) - actualFin;
+    const alto = Math.max(0, Math.round(window.innerHeight - arriba - debajo));
+    MEDIDAS.fin = alto;
+    if (Math.abs(alto - actualFin) <= 1) break;
+    fin.style.height = alto + 'px';
+  }
+}
+// Cuando terminan de cargar las letras (Atkinson), se vuelve a medir: cambian los anchos
+function remedirFicha() { AJUSTE_CRIT.clear(); ajustarEspaciosFicha(); }
+if (document.fonts) {
+  if (document.fonts.ready) document.fonts.ready.then(remedirFicha);
+  if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', remedirFicha);
+}
+
+/* ---------- Grupos de la clase ----------
+   Solo ordenan la lista para que se ayuden entre pares: las notas siguen siendo individuales.
+   Son de cada clase (sección y fecha) y sirven para la ficha y la rúbrica de ese día. */
+const GRP = { aulaId: null, fecha: null, activo: null, pendiente: null };
+const PARTICULAS = /^(de|del|la|las|los|san|santa|da|di|van|von|mc|y)$/i;
+function etiquetaCorta(e) {
+  const p = String(e.ap || '').trim().split(/\s+/).filter(Boolean); let i = 0; const pri = [];
+  while (i < p.length && PARTICULAS.test(p[i])) pri.push(p[i++]);
+  if (i < p.length) pri.push(p[i++]);
+  const no = String(e.no || '').trim().split(/\s+/)[0] || '';
+  return pri.join(' ') + (p[i] ? ' ' + p[i][0] + '.' : '') + (no ? ', ' + no : '');
+}
+function cabGrupoHtml(nombre, n, faltan, suelto) {
+  return '<div class="grp-fila' + (suelto ? ' suelto' : '') + '"><span class="grp-nom">' + (suelto ? '' : ICO.grupo) + '<b>' + esc(nombre) + '</b><small>' + n + ' estudiante' + (n === 1 ? '' : 's') +
+    (faltan ? ' · ' + faltan + (faltan === 1 ? ' falta' : ' faltan') : '') + '</small></span></div>';
+}
+/* Filas de la ficha ordenadas por grupo (cada grupo con sus integrantes por número de lista; al final, «Sin grupo») */
+function filasPorGrupos(grupos, ests, vis, filaEst) {
+  const visibles = new Set(vis.map(e => e.id)); const usados = new Set(); let html = '';
+  grupos.forEach(g => {
+    const miembros = ests.filter(e => (g.est || []).includes(e.id) && !usados.has(e.id));
+    if (!miembros.length) return;
+    miembros.forEach(e => usados.add(e.id));
+    const pres = miembros.filter(e => visibles.has(e.id));
+    html += cabGrupoHtml(g.nombre, pres.length, miembros.length - pres.length) + pres.map(filaEst).join('');
+  });
+  const sueltos = vis.filter(e => !usados.has(e.id));
+  if (sueltos.length) html += cabGrupoHtml('Sin grupo', sueltos.length, 0, true) + sueltos.map(filaEst).join('');
+  return html;
+}
+function botonesGrupos(s, grupos) {
+  return '<button class="btn chico" data-act="armarGrupos" data-ses="' + s.id + '">' + ICO.grupo + (grupos.length ? 'Grupos (' + grupos.length + ')' : 'Grupos') + '</button>' +
+    (grupos.length ? '<button class="btn chico" data-act="ordenFicha">' + (DB.meta.fichaOrden === 'numero' ? 'Ver por grupos' : 'Ver por número') + '</button>' : '');
+}
+ACC.ordenFicha = () => { DB.meta.fichaOrden = DB.meta.fichaOrden === 'numero' ? 'grupos' : 'numero'; guardarMeta(); render({ mantener: true }); };
+function copiaGrupos() { return gruposClase(GRP.aulaId, GRP.fecha).map(g => ({ id: g.id, nombre: g.nombre, est: (g.est || []).slice() })); }
+function guardarGrupos(grupos) {
+  guardarGruposClase(GRP.aulaId, GRP.fecha, grupos);
+  if (grupos.length) { DB.meta.fichaOrden = 'grupos'; guardarMeta(); }
+}
+function faltoClase(e) { const a = asistencia(GRP.aulaId, GRP.fecha, e.id).e; return a === 'F' || a === 'J'; }
+function estsDeClase() { return estudiantes(GRP.aulaId).filter(e => estMatriculado(e, GRP.fecha)); }
+function abrirModalGrupos() {
+  abrirModal({ titulo: 'Grupos de esta clase', ancho: true, cuerpo: '<div id="grpCaja">' + htmlGrupos() + '</div>',
+    pie: '<button class="btn peligro" data-act="grpQuitarTodos">Quitar grupos</button><span style="flex:1"></span><button class="btn prim" data-act="grpListo">Listo</button>',
+    alCerrar: () => {
+      GRP.pendiente = null;
+      const g = gruposClase(GRP.aulaId, GRP.fecha); const llenos = g.filter(x => (x.est || []).length);
+      if (llenos.length !== g.length) guardarGruposClase(GRP.aulaId, GRP.fecha, llenos.map(x => Object.assign({}, x, { est: x.est.slice() })));
+      render({ mantener: true });
+    } });
+}
+ACC.armarGrupos = d => {
+  const s = sesActual(d.ses); GRP.aulaId = s.aulaId; GRP.fecha = s.fecha; GRP.activo = null; GRP.pendiente = null;
+  abrirModalGrupos();
+};
+function textoAyudaGrupos() {
+  const grupos = gruposClase(GRP.aulaId, GRP.fecha); const act = grupos.find(g => g.id === GRP.activo);
+  if (act) return 'Toca los nombres que van en <b>' + esc(act.nombre) + '</b>. Si tocas uno que ya está ahí, vuelve a «Sin grupo».';
+  if (grupos.length) return 'Toca un grupo para elegirlo y luego toca los nombres que van en él.';
+  return 'Elige «Al azar» o toca «+ Nuevo grupo» y luego los nombres que van en él. Hay ' + estsDeClase().filter(e => !faltoClase(e)).length + ' presentes.';
+}
+function htmlGrupos() {
+  const grupos = gruposClase(GRP.aulaId, GRP.fecha); const ests = estsDeClase();
+  const enGrupo = new Map(); grupos.forEach(g => (g.est || []).forEach(id => { if (!enGrupo.has(id)) enGrupo.set(id, g.id); }));
+  const chip = e => '<button class="grp-chip' + (faltoClase(e) ? ' falto' : '') + '" data-act="grpTocar" data-e="' + e.id + '"><span class="grp-num">' + numeroLista(e) + '</span>' + esc(etiquetaCorta(e)) + (faltoClase(e) ? '<small>faltó</small>' : '') + '</button>';
+  const ant = gruposAnteriores(GRP.aulaId, GRP.fecha); const p = GRP.pendiente;
+  let h = '<p class="muted" style="margin:0;line-height:1.5">Sirven para que se ayuden entre pares; <b>las notas siguen siendo individuales</b>. Son solo de la clase del ' + esc(fechaSinAnio(GRP.fecha)) + '.</p>';
+  if (p) h += '<div class="aviso grp-conf"><span>' + (p.accion === 'todos' ? 'Se quitarán todos los grupos de esta clase. Las notas no cambian.' : 'Se reemplazarán los grupos que ya armaste para esta clase.') + '</span><span class="fila" style="gap:8px;flex-wrap:nowrap"><button class="btn chico" data-act="grpCancelar">Cancelar</button><button class="btn chico prim" data-act="grpConfirmar">' + (p.accion === 'todos' ? 'Quitar grupos' : 'Reemplazar') + '</button></span></div>';
+  h += '<div class="grp-acc"><span class="grp-et">Al azar, de</span>' + [4, 5, 6, 7].map(n => '<button class="btn chico grp-n-btn" data-act="grpAzar" data-n="' + n + '" aria-label="Grupos al azar de ' + n + '">' + n + '</button>').join('') +
+    (ant ? '<button class="btn chico" data-act="grpAnterior">Como la clase del ' + esc(fechaCorta(ant.fecha)) + '</button>' : '') + '<button class="btn chico punteado" data-act="grpNuevo">+ Nuevo grupo</button></div>';
+  h += '<p class="grp-ayuda" id="grpAyuda">' + textoAyudaGrupos() + '</p><div class="grp-lista">';
+  h += grupos.map(g => {
+    const m = ests.filter(e => enGrupo.get(e.id) === g.id);
+    return '<div class="grp-tarj' + (g.id === GRP.activo ? ' activo' : '') + '" data-act="grpActivar" data-g="' + g.id + '"><div class="grp-tit">' + ICO.grupo +
+      '<input class="grp-inp" value="' + esc(g.nombre) + '" maxlength="40" data-cambio="grpNombre" data-g="' + g.id + '" aria-label="Nombre del grupo" enterkeyhint="done"><span class="grp-cant">' + m.length + '</span>' +
+      '<button class="grp-x" data-act="grpQuitar" data-g="' + g.id + '" aria-label="Quitar ' + esc(g.nombre) + '">' + ICO.cerrar + '</button></div>' +
+      '<div class="grp-chips">' + (m.length ? m.map(chip).join('') : '<span class="muted peq">Sin integrantes todavía</span>') + '</div></div>';
+  }).join('');
+  const sueltos = ests.filter(e => !enGrupo.has(e.id));
+  h += '<div class="grp-tarj sin"><div class="grp-tit"><b>Sin grupo</b><span class="grp-cant">' + sueltos.length + '</span></div><div class="grp-chips">' +
+    (sueltos.length ? sueltos.map(chip).join('') : '<span class="muted peq">Todos tienen grupo.</span>') + '</div></div></div>';
+  return h;
+}
+function repintarGrupos() {
+  const c = document.getElementById('grpCaja'); if (!c) { abrirModalGrupos(); return; }
+  const cu = c.closest('.modal-cuerpo'); const y = cu ? cu.scrollTop : 0;
+  c.innerHTML = htmlGrupos(); if (cu) cu.scrollTop = y;
+}
+ACC.grpActivar = (d, el, ev) => {
+  GRP.activo = d.g;
+  document.querySelectorAll('#grpCaja .grp-tarj').forEach(t => t.classList.toggle('activo', t.dataset.g === d.g));
+  const a = document.getElementById('grpAyuda'); if (a) a.innerHTML = textoAyudaGrupos();
+};
+ACC.grpTocar = d => {
+  const grupos = copiaGrupos(); const act = grupos.find(g => g.id === GRP.activo);
+  if (!act) { toast(grupos.length ? 'Primero toca el grupo al que va.' : 'Primero arma los grupos: «Al azar» o «+ Nuevo grupo».'); return; }
+  const yaEsta = act.est.includes(d.e);
+  grupos.forEach(g => { g.est = g.est.filter(id => id !== d.e); });
+  if (!yaEsta) act.est.push(d.e);
+  guardarGrupos(grupos); repintarGrupos();
+};
+ACC.grpNuevo = () => {
+  const grupos = copiaGrupos(); const usados = new Set(grupos.map(g => g.nombre)); let n = grupos.length + 1;
+  while (usados.has('Grupo ' + n)) n++;
+  const g = { id: uid(), nombre: 'Grupo ' + n, est: [] }; grupos.push(g); GRP.activo = g.id; GRP.pendiente = null;
+  guardarGrupos(grupos); repintarGrupos();
+};
+ACC.grpQuitar = d => {
+  const grupos = copiaGrupos().filter(g => g.id !== d.g); if (GRP.activo === d.g) GRP.activo = null;
+  guardarGrupos(grupos); repintarGrupos();
+};
+CAMBIO.grpNombre = (v, d, el) => {
+  const grupos = copiaGrupos(); const g = grupos.find(x => x.id === d.g); if (!g) return;
+  const nombre = String(v || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  g.nombre = nombre || g.nombre; if (el) el.value = g.nombre;
+  guardarGrupos(grupos);
+  const a = document.getElementById('grpAyuda'); if (a) a.innerHTML = textoAyudaGrupos();
+};
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('grp-inp')) { e.preventDefault(); e.target.blur(); } });
+function hacerGruposAzar(n) {
+  const pres = estsDeClase().filter(e => !faltoClase(e)).map(e => e.id);
+  if (!pres.length) { toast('No hay estudiantes presentes para repartir.', 'error'); return; }
+  GRP.activo = null; const g = armarGruposAzar(pres, n); guardarGrupos(g);
+  toast((g.length === 1 ? '1 grupo' : g.length + ' grupos') + ' al azar de ' + n + ' como máximo (' + pres.length + (pres.length === 1 ? ' presente).' : ' presentes).'));
+}
+function hacerGruposAnterior() {
+  const ant = gruposAnteriores(GRP.aulaId, GRP.fecha); if (!ant) return;
+  const validos = new Set(estsDeClase().map(e => e.id));
+  const g = ant.grupos.map(x => ({ id: uid(), nombre: x.nombre, est: (x.est || []).filter(id => validos.has(id)) })).filter(x => x.est.length);
+  GRP.activo = null; guardarGrupos(g); toast('Grupos copiados de la clase del ' + fechaCorta(ant.fecha) + '. Revisa a los que faltaron hoy.');
+}
+const conGrupos = () => gruposClase(GRP.aulaId, GRP.fecha).some(g => (g.est || []).length);
+ACC.grpAzar = d => { if (conGrupos()) { GRP.pendiente = { accion: 'azar', n: Number(d.n) }; repintarGrupos(); irArribaGrupos(); return; } hacerGruposAzar(Number(d.n)); repintarGrupos(); };
+ACC.grpAnterior = () => { if (conGrupos()) { GRP.pendiente = { accion: 'anterior' }; repintarGrupos(); irArribaGrupos(); return; } hacerGruposAnterior(); repintarGrupos(); };
+ACC.grpQuitarTodos = () => { if (!gruposClase(GRP.aulaId, GRP.fecha).length) { toast('Esta clase no tiene grupos.'); return; } GRP.pendiente = { accion: 'todos' }; repintarGrupos(); irArribaGrupos(); };
+ACC.grpCancelar = () => { GRP.pendiente = null; repintarGrupos(); };
+ACC.grpConfirmar = () => {
+  const p = GRP.pendiente; GRP.pendiente = null; if (!p) return;
+  if (p.accion === 'azar') hacerGruposAzar(p.n);
+  else if (p.accion === 'anterior') hacerGruposAnterior();
+  else if (p.accion === 'todos') { GRP.activo = null; guardarGrupos([]); toast('Grupos quitados. La lista vuelve al orden por número.'); }
+  repintarGrupos();
+};
+ACC.grpListo = () => cerrarModal();
+function irArribaGrupos() { const c = document.getElementById('grpCaja'); const cu = c && c.closest('.modal-cuerpo'); if (cu) cu.scrollTop = 0; }
+
+/* ---------- Vista solo para el estudiante ----------
+   Muestra únicamente su clase del día: lo que logró y lo que puede mejorar, con un consejo para cada mejora.
+   Sin letras ni nivel (para orientar, no para desanimar). No aparece ningún otro nombre ni las observaciones.
+   Se cierra manteniendo presionado el botón: un toque del estudiante no lo devuelve a la lista. */
+const CONSEJOS_TEMA = [
+  { re: /\ba tiempo\b|puntual|plazo|fecha (de entrega|indicada|establecida|programada|acordada)|dentro del tiempo|oportunamente|on time|deadline/, l: [
+    'Anota la fecha de entrega en tu cuaderno y divide el trabajo en pasos pequeños. Avanzar un poco cada día cansa menos a tu cerebro que hacerlo todo la última noche.',
+    'Ponte una mini meta para cada día, por ejemplo, terminar una parte. Cumplir metas pequeñas te da energía y confianza para la siguiente.',
+    'Empieza por la parte más sencilla: lo más difícil es comenzar. Cuando ya diste el primer paso, tu mente sigue con más ganas.',
+    'Arma un horario sencillo: qué harás, cuándo y por cuánto tiempo. Tener un plan quita preocupaciones y te deja concentrarte en aprender.',
+    'Trabaja 20 minutos con toda tu atención y descansa 5. Tu cerebro rinde más en bloques cortos que en horas seguidas con distracciones.',
+    'Deja el celular lejos mientras avanzas tu tarea. Cada distracción obliga a tu mente a volver a empezar, y eso te roba tiempo.'] },
+  { re: /borrador|revis|corrig|correcc|edita|\bdrafts?\b|\bedits?\b/, l: [
+    'Escribe tu borrador sin miedo a equivocarte; después léelo en voz alta y corrige lo que no suene bien. Un borrador existe justamente para mejorarlo.',
+    'Pide a un compañero que lea tu borrador y te diga algo que le gustó y algo que cambiaría. Dos miradas encuentran más que una.',
+    'Deja descansar tu borrador unos minutos y vuelve a leerlo con ojos frescos. Así descubrirás detalles que antes no veías.',
+    'Revisa con una pregunta a la vez: ¿se entiende?, ¿está ordenado?, ¿está bien escrito? Tu atención funciona mejor cuando tiene una sola misión.',
+    'Guarda tus borradores y compáralos con tu versión final. Ver cuánto mejoraste es una de las mejores motivaciones para seguir.'] },
+  { re: /conector|organiza|ordena(?!d)|coheren|cohesi|secuencia|parrafo|estructura (de|del) (texto|parrafo)|introduccion|conclusion|connector|linking words|organi[sz]|paragraph/, l: [
+    'Antes de escribir o hablar, haz una lista rápida de tus ideas y numéralas en orden. Luego únelas con conectores como first, then, also y finally.',
+    'Imagina tu texto como una escalera: cada idea es un escalón que lleva a la siguiente. Los conectores (and, but, because, so) unen los escalones.',
+    'Dibuja un pequeño mapa con tu idea principal al centro y tus ideas de apoyo alrededor. Ver tus ideas ordenadas ayuda a tu cerebro a expresarlas mejor.',
+    'Haz tu propia lista de conectores con un ejemplo de cada uno y tenla a la mano. Usarlos una y otra vez los vuelve automáticos.',
+    'Usa la fórmula inicio, desarrollo y cierre: di de qué hablarás, explícalo y termina con una idea final. Una estructura clara da seguridad a quien escribe y a quien lee.'] },
+  { re: /gramatic|grammar|verbo|\bverbs?\b|tiempos? verbal|\bpasado|\bfuturo|presente (simple|continuo|progresivo|perfecto)|\btenses?\b|\bpast\b|\bfuture\b|simple present|present (simple|continuous|perfect)|plural|pronombre|pronoun|preposici|preposition|adjetiv|adjective|adverbi|adverb|comparativ|superlativ|oracion|sentence|\bmodal|afirmativ|interrogativ|there (is|are)|going to|formula preguntas|wh-? ?questions?/, l: [
+    'Aprende los verbos irregulares en familias que suenan parecido: sing–sang, drink–drank; buy–bought, think–thought. Tu cerebro guarda mejor los patrones que las listas sueltas.',
+    'Escribe tres oraciones sobre tu propia vida usando la estructura de la clase. La gramática que usas para hablar de ti se queda contigo.',
+    'Antes de entregar, subraya los verbos de tu texto y revisa si están en el tiempo correcto. Revisar con un propósito claro hace tu trabajo más preciso.',
+    'Compara una oración correcta con una incorrecta y explica la diferencia con tus palabras. Descubrir la regla por tu cuenta la fija mejor que solo memorizarla.',
+    'Repasa la estructura de la clase pocos minutos, pero en varios días: hoy, mañana y el fin de semana. Repasar espaciado convierte una regla en un hábito.',
+    'Ten a la vista una tarjeta con la estructura y un ejemplo tuyo, como «I + verbo en pasado + complemento». Un buen modelo da seguridad para crear tus propias oraciones.'] },
+  { re: /ortograf|puntuaci|mayuscul|spelling|deletre|escribe correctamente|punctuation|capital letters/, l: [
+    'Revisa tu texto en tres vueltas: primero mayúsculas y puntos, luego los verbos y al final el spelling. Revisar una cosa a la vez es más efectivo.',
+    'Arma tu propia lista de palabras difíciles y repásala unos minutos, tres veces por semana. Repasar en días distintos fija mejor la memoria.',
+    'Cuando dudes cómo se escribe una palabra, búscala y escríbela tres veces diciéndola en voz alta. Así tu mano, tu oído y tu memoria aprenden juntos.',
+    'Juega a deletrear con alguien de tu casa: uno dice la palabra y el otro la deletrea en inglés. Aprender jugando baja la tensión y mejora la memoria.',
+    'Marca con color las letras que no suenan como se escriben, como la k de know. Tu cerebro recuerda mejor lo que resalta.'] },
+  { re: /limpio|limpieza|pulcr|prolij|caligraf|legible|neat|handwriting/, l: [
+    'Antes de pasar a limpio, asegúrate de que tu borrador esté corregido. Luego escribe con calma: una letra clara hace que tus ideas luzcan.',
+    'Prepara tu espacio antes de empezar: hoja, lápiz, borrador y colores. Un lugar ordenado ayuda a que tu mente también se ordene.',
+    'Trabaja por partes y revisa cada parte al terminarla. Es más fácil cuidar los detalles poco a poco que todo al final.',
+    'Deja márgenes y espacios entre las partes de tu trabajo. Un trabajo que respira se lee con más gusto.'] },
+  { re: /escrib|redact|writing|\bwrites?\b|por escrito|produce (un|una|textos?)/, l: [
+    'Antes de escribir, piensa en tres preguntas: ¿qué quiero decir?, ¿a quién se lo digo? y ¿para qué? Con esas respuestas, las palabras llegan más fácil.',
+    'Escribe en tres pasos: planifica tus ideas, escribe el borrador y revísalo. Separar los pasos hace que cada uno te salga mejor.',
+    'Lee textos parecidos al que vas a escribir y fíjate cómo empiezan y cómo terminan. Tu cerebro aprende mucho imitando buenos modelos.',
+    'Escribe un poquito en inglés cada día, aunque sean dos oraciones sobre tu día. La constancia hace más que el talento.',
+    'Si no sabes cómo empezar, escribe primero lo que sí sabes decir y luego lo mejoras. La primera versión no tiene que ser perfecta: solo tiene que existir.'] },
+  { re: /pronunc|entonac|acento|sonido|fonetic|intonation|\bsounds?\b/, l: [
+    'Escucha una frase en inglés, haz una pausa y repítela imitando el sonido, como un eco. Hacerlo unos minutos al día entrena los músculos de tu boca.',
+    'Grábate leyendo un párrafo corto y compáralo con el audio original. Escucharte te ayuda a descubrir qué sonidos ajustar.',
+    'Canta canciones en inglés siguiendo la letra. La música ayuda a tu cerebro a recordar sonidos y ritmos con menos esfuerzo.',
+    'Practica frente a un espejo y observa cómo se mueven tu boca y tu lengua. Ver el sonido también ayuda a producirlo.',
+    'Exagera un poco los sonidos al practicar; en clase te saldrán naturales. Tu boca aprende sonidos nuevos como un músculo que se entrena.'] },
+  { re: /infiere|inferenc|deduc|por el contexto|significado|infers?\b|guess(es)? the meaning/, l: [
+    'Cuando no conozcas una palabra, busca pistas: las imágenes, las palabras cercanas y lo que ya sabes del tema. Deducir es como resolver un misterio.',
+    'Fíjate en las palabras que se parecen al español, como family o important. Son puentes que te ayudan a entender lo nuevo.',
+    'Después de adivinar el significado, compruébalo en el diccionario. Comparar tu idea con la respuesta afina tu intuición para la próxima vez.',
+    'Pregúntate qué quiere decir la persona y por qué lo dice. Pensar más allá de las palabras mejora mucho tu comprensión.'] },
+  { re: /vocabul|vocabulary|palabra|\bwords?\b|termino|expresion|lexico/, l: [
+    'Haz tarjetas con la palabra en inglés de un lado y un dibujo del otro. Repasarlas unos minutos cada día funciona mejor que estudiar mucho de golpe.',
+    'Usa cada palabra nueva en una oración sobre tu vida, por ejemplo, sobre tu familia o tus gustos. Lo que conectas contigo se recuerda mucho más.',
+    'Pega papelitos con palabras en inglés en objetos de tu casa: door, window, table. Verlas todos los días las guarda en tu memoria casi sin esfuerzo.',
+    'Antes de dormir, repasa cinco palabras nuevas. Mientras duermes, tu cerebro ordena y guarda lo que aprendiste durante el día.',
+    'Ponte a prueba: tapa la traducción e intenta recordar la palabra antes de mirar. Esforzarte por recordar fortalece la memoria mucho más que releer.',
+    'Agrupa las palabras por temas, como comida, lugares o emociones. Tu cerebro guarda mejor la información cuando está organizada en familias.'] },
+  { re: /dialog|conversa|interact|pareja|role ?play|entrevista|interview|\bpairs?\b/, l: [
+    'Practica el diálogo con un compañero y cambien de papel: primero preguntas tú y luego respondes. Hablar con otros es la mejor forma de aprender un idioma.',
+    'Aprende de memoria tres frases útiles: How are you?, Can you repeat, please? y What does it mean? Tenerlas listas te da seguridad para conversar.',
+    'Si no entiendes algo, pide que lo repitan: Can you repeat, please? Preguntar también es hablar inglés y demuestra que estás escuchando.',
+    'Mira a tu compañero mientras conversan y reacciona a lo que dice: Really?, Me too!, That’s great! Una conversación se construye entre dos.',
+    'Antes del diálogo, imagina las preguntas que te podrían hacer y prepara respuestas cortas. Anticiparte baja los nervios y libera tu mente para hablar.'] },
+  { re: /respet|convivenc|normas|turno|cortes|amabl|tolera|respect|polite/, l: [
+    'Cuando alguien hable, mira a quien habla y espera tu turno para responder. Escuchar con atención es una forma de respeto y también de aprender.',
+    'Antes de opinar sobre la idea de otra persona, di algo que te pareció bueno de ella. El respeto hace que todos se animen a participar.',
+    'Si no estás de acuerdo con alguien, dilo con calma y con razones. Las diferencias bien conversadas nos hacen crecer.',
+    'Trata a tus compañeros como te gustaría que te traten cuando te equivocas. Un aula amable es un lugar donde todos aprenden más.'] },
+  { re: /escucha|audio|listening|\blistens?\b|cancion|\bsongs?\b|video|textos? oral(es)?|comprension oral/, l: [
+    'Escucha el audio dos veces: la primera para la idea general y la segunda para los detalles. Tu cerebro comprende mejor por partes.',
+    'Antes de escuchar, lee las preguntas e imagina qué podrías oír. Así tu atención sabe exactamente qué buscar.',
+    'Mira videos cortos en inglés con subtítulos en inglés. Ver y oír al mismo tiempo une el sonido de cada palabra con su escritura.',
+    'No te detengas en una palabra que no entendiste: sigue escuchando, porque lo que viene te dará pistas. Entender la idea general vale más que cada palabra.',
+    'Escucha un poco de inglés cada día, aunque sea una canción en el camino. Tu oído se acostumbra con la práctica frecuente.'] },
+  { re: /expon|exposici|habla|oral|fluid|\bvoz\b|volumen|gesto|publico|speaking|\bspeaks?\b|fluen|\bvoice|gesture|expresa/, l: [
+    'Ensaya frente a un espejo o con alguien de tu casa. Cada ensayo baja los nervios, porque tu cerebro empieza a sentirlo como algo conocido.',
+    'Antes de hablar, respira lento tres veces. Respirar con calma relaja tu cuerpo y te ayuda a pensar con claridad.',
+    'Prepara una tarjeta con tres palabras clave en lugar de todo el texto. Así hablas con tus propias palabras y puedes mirar a tu público.',
+    'Si sientes nervios, es tu cuerpo preparándose para dar lo mejor de ti. Míralo como energía, no como miedo.',
+    'Habla un poco más lento de lo normal y haz pausas cortas entre ideas. Las pausas te dan tiempo para pensar y ayudan a que te entiendan.',
+    'Practica tu presentación en voz alta al menos tres veces antes de la clase. Lo que ensayas en voz alta sale con más naturalidad.'] },
+  { re: /\blee\b|\bleer\b|lectura|reading|\breads?\b|comprend|comprehen|subraya|texto|\btexts?\b/, l: [
+    'Lee el texto una vez completo sin detenerte; luego vuelve a leerlo y subraya las palabras clave. Leer en dos pasadas mejora mucho la comprensión.',
+    'Si encuentras una palabra que no conoces, mira las palabras de alrededor y adivina su significado antes de buscarla. Así entrenas tu mente para deducir.',
+    'Al terminar de leer, cuenta con tus palabras de qué trata el texto, aunque sea en una sola oración. Explicar algo es la mejor prueba de que lo entendiste.',
+    'Antes de leer, mira el título y las imágenes y adivina de qué tratará. Anticipar despierta lo que ya sabes y hace más fácil comprender.',
+    'Lee un texto corto en inglés por día, como un mensaje, una receta o una noticia sencilla. La lectura frecuente amplía tu vocabulario sin que lo notes.'] },
+  { re: /instruccion|indicacion|consigna|instruction|follows?\b/, l: [
+    'Antes de empezar, lee la indicación dos veces y subraya lo que te piden hacer: escribe, dibuja, completa. Saber exactamente qué te piden es la mitad del trabajo.',
+    'Si tienes dudas sobre lo que hay que hacer, pregunta antes de empezar. Una buena pregunta a tiempo ahorra mucho esfuerzo.',
+    'Al terminar, vuelve a leer la indicación y revisa si cumpliste cada parte. Esa revisión final es un hábito de quienes más aprenden.'] },
+  { re: /pregunta|respond|particip|levanta la mano|\banswers?\b|\basks?\b|questions?/, l: [
+    'Prepara una pregunta sobre el tema antes de la clase. La curiosidad enciende la atención y ayuda a tu cerebro a aprender.',
+    'Levanta la mano aunque tengas dudas: equivocarse en clase es una forma valiente y rápida de aprender.',
+    'Empieza participando con respuestas cortas, de una o dos palabras. Cada vez que participas, ganas confianza para la siguiente.',
+    'Antes de responder, piensa tu respuesta en silencio y repásala en tu mente. Ensayar por dentro hace que te salga con más seguridad.',
+    'Ponte una meta pequeña: participar al menos una vez en cada clase. Las metas pequeñas y alcanzables construyen grandes hábitos.'] },
+  { re: /equipo|grupo|colabor|companer|pares|ayuda|coopera|\bteams?\b|groups?\b|\bhelps?\b/, l: [
+    'Ofrece ayuda a tu equipo y pide ayuda cuando la necesites. Explicarle algo a otra persona te ayuda a entenderlo mejor.',
+    'Elige un rol en tu grupo, como anotar, revisar o presentar, y cúmplelo. Cuando todos aportan, el trabajo sale mejor y más rápido.',
+    'Escucha las ideas de tus compañeros antes de dar la tuya. Aprender en equipo multiplica lo que cada uno sabe.',
+    'Si alguien de tu equipo no entiende, explícale con un ejemplo. Enseñar es una de las formas más poderosas de aprender.',
+    'Aporta al menos una idea en cada trabajo de grupo, aunque te parezca pequeña. Tu voz también cuenta y tu equipo te necesita.'] },
+  { re: /esfuerz|persever|responsab|actitud|compromiso|dedicaci|constan|empeno|effort|responsib|attitude/, l: [
+    'Cuando algo te cueste, divídelo en pasos pequeños y celebra cada uno. La perseverancia se construye un paso a la vez.',
+    'Recuerda una vez en que lograste algo difícil: esa misma fuerza está en ti ahora. Confía en tu proceso.',
+    'Compárate con quien eras la semana pasada, no con los demás. Tu progreso es la mejor medida de tu esfuerzo.'] },
+  { re: /dibuj|ilustr|creativ|disen|decora|colore|imagen|original|\bdraws?\b|design|illustrat/, l: [
+    'Acompaña tus palabras con dibujos sencillos. Tu cerebro recuerda mejor cuando une una palabra con una imagen.',
+    'Antes de decorar, piensa qué quieres que sienta quien vea tu trabajo. La creatividad también se planifica.',
+    'Mira ejemplos de otros trabajos para inspirarte y luego dale tu toque personal. Lo que creas con tu propio estilo es único.',
+    'Haz primero un boceto rápido en una hoja aparte. Equivocarte en el boceto te ahorra errores en el trabajo final.'] },
+  { re: /base de datos|material|cuaderno|portafolio|minibook|producto|\btrae\b|tarea|notebook|portfolio|homework|\bbrings?\b/, l: [
+    'Prepara tus materiales la noche anterior y revisa que no falte nada. Llegar con todo listo te permite concentrarte en aprender.',
+    'Guarda tus palabras y apuntes en un solo lugar, ordenados por fecha o por tema. Tener tu información a la mano te ahorra tiempo y estrés.',
+    'Haz una lista de lo que necesitas y marca cada cosa cuando la tengas lista. Ver tu avance te motiva a terminar.',
+    'Revisa tu horario cada noche y alista lo de la clase siguiente. Un pequeño hábito diario evita grandes apuros.',
+    'Pon una alarma o una nota en tu celular para recordar lo que debes traer. Tu memoria funciona mejor cuando la ayudas.'] }
+];
+const CONSEJOS_CAP = {
+  O1: ['Escucha audios cortos en inglés y anota solo las palabras clave que reconozcas. Con práctica, tu oído atrapa cada vez más información.',
+    'Antes de escuchar, pregúntate: ¿quién habla?, ¿dónde están?, ¿de qué hablarán? Anticipar prepara a tu cerebro para comprender.',
+    'Mientras escuchas, anota palabras sueltas en lugar de oraciones completas. Tomar notas cortas mantiene tu atención activa.'],
+  O2: ['Mientras escuchas, fíjate en el tono de voz y en las palabras que se repiten: son pistas de lo que no se dice directamente.',
+    'Después de escuchar, pregúntate cómo se siente la persona y por qué lo dice. Así entrenas tu mente para leer entre líneas.',
+    'Usa lo que ya sabes del tema para adivinar lo que no entendiste. Tu experiencia es una gran pista para comprender.'],
+  O3: ['Antes de hablar, piensa qué quieres decir y en qué orden: inicio, ideas y cierre. Con un plan sencillo, tus palabras fluyen mejor.',
+    'Une tus ideas con conectores como and, but, because y then. Así quien te escucha entiende mejor tu mensaje.',
+    'Ensaya tu mensaje con alguien de confianza y pregúntale si te entendió. Saber cómo llega tu mensaje te ayuda a mejorarlo.'],
+  O4: ['Acompaña tus palabras con gestos y mira a quien te escucha. Tu cuerpo también comunica y ayuda a que te entiendan.',
+    'Practica cambiando el volumen y la entonación: una voz clara y con emoción mantiene la atención de tu público.',
+    'Di una misma frase con distintas emociones: alegría, sorpresa, enojo. Jugar con tu voz te ayuda a comunicar mejor.'],
+  O5: ['Practica diálogos en pareja haciendo y respondiendo preguntas. Conversar de verdad, aunque sea poco a poco, es como mejor se aprende un idioma.',
+    'Cuando converses, escucha con atención y responde a lo que dijo la otra persona. Una buena conversación se construye entre dos.',
+    'Si te quedas sin palabras, usa gestos o explícalo con otras palabras que sí conoces. Comunicarte con lo que tienes también es saber inglés.'],
+  O6: ['Grábate hablando en inglés y escúchate después: notarás qué mejorar y también cuánto has avanzado.',
+    'Al terminar de hablar, pregúntate: ¿se entendió mi mensaje?, ¿qué haría diferente? Pensar en cómo aprendes te hace aprender mejor.',
+    'Después de hablar, piensa en una cosa que hiciste bien y una que puedes mejorar. Evaluarte con calma te hace avanzar más rápido.'],
+  L1: ['Antes de leer, mira el título y las imágenes y adivina de qué tratará el texto. Luego busca la información que necesitas como un detective.',
+    'Subraya con un color las respuestas a quién, qué, dónde y cuándo. Ordenar la información la vuelve más fácil de recordar.',
+    'Lee primero las preguntas y luego busca en el texto solo lo que necesitas. Leer con un objetivo hace tu lectura más rápida y precisa.'],
+  L2: ['Si no conoces una palabra, deduce su significado por las palabras de alrededor. Tu mente es más capaz de lo que crees.',
+    'Pregúntate qué quiso decir el autor y por qué. Leer entre líneas convierte la lectura en un reto interesante.',
+    'Fíjate en las imágenes, los títulos y las palabras que se parecen al español. Son pistas que te ayudan a entender más de lo que crees.'],
+  L3: ['Al terminar de leer, pregúntate qué opinas y si te pasó algo parecido. Conectar el texto con tu vida lo vuelve inolvidable.',
+    'Compara lo que leíste con lo que ya sabías: ¿qué fue nuevo para ti? Darte cuenta de lo que aprendes fortalece tu memoria.',
+    'Al final de cada lectura, escribe en una oración lo que aprendiste. Resumir te obliga a pensar y eso fija lo aprendido.'],
+  E1: ['Antes de escribir, responde dos preguntas: ¿para quién escribo? y ¿para qué? Así eliges las palabras adecuadas.',
+    'Lee un ejemplo del tipo de texto que vas a escribir, como una carta, un correo o una descripción, y úsalo como modelo.',
+    'Piensa en quién leerá tu texto y escribe como si se lo contaras a esa persona. Tener un lector en mente hace tu texto más claro.'],
+  E2: ['Planifica antes de escribir: haz una lista de ideas y ordénalas. Luego conéctalas con first, then, also y finally.',
+    'Escribe una idea principal por párrafo y apóyala con un ejemplo. Un texto ordenado es más fácil de entender y de disfrutar.',
+    'Usa palabras de transición para pasar de una idea a otra: first, next, after that, finally. Son como señales de tránsito para tu lector.'],
+  E3: ['Revisa mayúsculas, puntos y spelling en tres vueltas distintas. Revisar una cosa a la vez es más efectivo.',
+    'Arma tu lista de errores frecuentes y revísala antes de entregar. Conocer tus propios errores es el primer paso para superarlos.',
+    'Lee tu texto en voz alta y fíjate en los puntos: donde haces una pausa, quizá falta un signo. Tu oído es un gran corrector.'],
+  E4: ['Relee tu texto en voz alta antes de entregarlo: el oído encuentra errores que los ojos no ven.',
+    'Pregúntate al final: ¿mi texto dice lo que quería decir? Revisar con calma es lo que hacen los buenos escritores.',
+    'Compara tu texto con el ejemplo de la clase y marca lo que podrías mejorar. Mirar un buen modelo te ayuda a ver tu propio avance.']
+};
+const CONSEJOS_GENERALES = [
+  'Elige una sola cosa para mejorar esta semana y practícala unos minutos cada día. Los pasos pequeños y constantes cambian tu cerebro más que un gran esfuerzo aislado.',
+  'Repasa lo aprendido al día siguiente y otra vez a los pocos días. Volver a recordar es lo que hace que el aprendizaje dure.',
+  'Pide ayuda cuando la necesites: preguntar es una señal de inteligencia, no de debilidad.',
+  'Explícale a alguien de tu casa lo que aprendiste hoy, aunque sea en español. Enseñar algo es la mejor prueba de que lo entendiste.',
+  'Duerme bien la noche antes de clase: mientras duermes, tu cerebro guarda lo que aprendiste.',
+  'Cuando algo no te salga, di «todavía no me sale» en lugar de «no puedo». Esa pequeña palabra mantiene abierta la puerta del aprendizaje.'
+];
+/* Para «Lo que lograste»: elogio al proceso (esfuerzo y estrategia), no a «ser inteligente» */
+const VEST_LOGRO = [
+  'Esto lo lograste con tu esfuerzo y tu atención. Recuerda cómo lo hiciste: esa estrategia te servirá otra vez.',
+  'Cada logro deja una huella en tu cerebro que hace más fácil el siguiente paso.',
+  'Reconoce lo que hiciste bien: tus logros son la prueba de que puedes aprender cosas nuevas.',
+  'Date un momento para valorar lo que conseguiste: te lo ganaste con tu trabajo.'
+];
+const VEST_PART = {
+  si: ['Cada vez que participas, tu inglés y tu confianza crecen.', 'Tu participación ayuda a que toda la clase aprenda contigo.', 'Animarte a hablar en inglés frente a otros es valioso: sigue así.'],
+  no: ['La próxima clase, anímate a participar: tu voz enriquece a todo el grupo.', 'Te reto a participar al menos una vez en la próxima clase: equivocarte también es aprender.', 'Tus ideas son valiosas: en la próxima clase, anímate a compartir al menos una.']
+};
+const VEST_FINAL = {
+  todo: ['Lograste todo lo de esta clase. Tu esfuerzo y tu constancia se notan: sigue así.',
+    '¡Excelente trabajo! Lo que lograste es fruto de tu dedicación. Sigue retándote a aprender más.',
+    'Lo hiciste muy bien. Cada vez que practicas, tu cerebro se fortalece: sigue así.',
+    '¡Felicitaciones! Ahora que dominas esto, anímate a ayudar a un compañero: enseñar te hará aprender todavía más.',
+    'Hoy diste lo mejor de ti y se nota. El próximo reto también es tuyo: sigue creciendo.'],
+  bien: ['Vas por buen camino. Elige una de las mejoras y practícala esta semana: con práctica, tu cerebro crea nuevas conexiones.',
+    'Ya lograste mucho. Lo que falta es solo un paso más, y puedes darlo: confío en ti.',
+    'Buen trabajo. Mejorar es parte de aprender: enfócate en una cosa a la vez y verás tu avance.',
+    'Tienes una buena base. Con un poco de práctica en lo que falta, vas a dar un gran salto.'],
+  camino: ['Aprender algo nuevo toma tiempo, y cada quien avanza a su ritmo. Elige una mejora, practícala y pide ayuda cuando la necesites: cuentas conmigo.',
+    'Equivocarse no dice quién eres: dice lo que estás aprendiendo. Paso a paso lo vas a lograr, y aquí estoy para ayudarte.',
+    'Todavía no lo logras, y «todavía» es la palabra clave: con práctica y apoyo, lo vas a conseguir.',
+    'Todo gran aprendizaje empieza con un primer paso. Hoy ya sabes qué mejorar, y eso es un buen comienzo: cuentas conmigo.'],
+  nada: 'Aún estoy revisando tu trabajo de esta clase. Pronto podrás ver cómo te fue.',
+  pendiente: 'Faltaste a esta clase con justificación, así que tu nota está pendiente. Acércate para ver cómo ponerte al día: cuentas conmigo.'
+};
+const VEST_PENSAR = ['¿Qué fue lo que mejor te salió y por qué crees que te salió bien?', '¿Qué vas a hacer diferente en la próxima clase?',
+  '¿A quién podrías pedirle ayuda para mejorar?', '¿Qué estrategia te ayudó más a aprender en esta clase?',
+  '¿Qué parte de la clase te costó más y qué podrías hacer para que te cueste menos?', '¿Cómo te sentiste en la clase de hoy y qué te ayudaría a sentirte mejor la próxima vez?',
+  '¿Qué aprendiste hoy que te gustaría usar fuera del colegio?'];
+function semilla(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function elegir(l, clave) { return l[semilla(clave) % l.length]; }
+/* Consejo para un criterio por mejorar: por el tema del criterio; si no, por su capacidad; si no, uno general. Sin repetir en la misma vista. */
+function consejoPara(s, i, estId, usados) {
+  const t = norm(s.crit[i] || ''); const cat = CONSEJOS_TEMA.find(c => c.re.test(t));
+  const listas = [cat && cat.l, CONSEJOS_CAP[capDe(s, i)], CONSEJOS_GENERALES].filter(Boolean);
+  const k = semilla(estId + '|' + s.id + '|' + i);
+  for (const l of listas) for (let j = 0; j < l.length; j++) { const c = l[(k + j) % l.length]; if (!usados.has(c)) { usados.add(c); return c; } }
+  return '';
+}
+function fechaSinAnio(f) { const d = parseISO(f); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
+function vistaEstudianteHtml(sesId, estId) {
+  const s0 = dbGet('ses', sesId), e = dbGet('est', estId); if (!s0 || !e) return '';
+  const s = Object.assign({ id: sesId }, s0); const n = nota(sesId, estId); const a = asistencia(s.aulaId, s.fecha, estId);
+  const tema = s.temaId ? dbGet('tema', s.temaId) : null; const pila = nombrePila(e) || nombreEst(e);
+  const clave = estId + '|' + sesId; const bloqueado = a.e === 'J' && !n.rec;
+  const logro = [], mejora = [], falta = [];
+  (s.crit || []).forEach((t, i) => {
+    const v = (n.c || [])[i];
+    if (!v) falta.push({ t, i }); else if (v === 'S' || v === 'A' || v === 'AD') logro.push({ t, i, dest: v === 'AD' }); else mejora.push({ t, i, casi: v === 'B' });
+  });
+  let h = '<div class="vest-caja"><header class="vest-cab"><div class="vest-ini" aria-hidden="true">' + esc(iniciales(e)) + '</div><div style="flex:1;min-width:0"><h1>¡Hola, ' + esc(pila) + '!</h1><p>Así te fue en la clase ' + (s.fecha === hoy() ? 'de hoy' : 'del ' + esc(fechaSinAnio(s.fecha))) + '</p></div><div class="logo" aria-hidden="true"></div></header>';
+  const meta = [];
+  if (tema && tema.nombre) meta.push('<b>Tema:</b> ' + esc(tema.nombre));
+  if (s.proposito) meta.push('<b>Lo que buscamos:</b> ' + esc(s.proposito));
+  if (s.producto) meta.push('<b>Producto:</b> ' + esc(s.producto));
+  if (meta.length) h += '<div class="vest-meta">' + meta.map(x => '<p>' + x + '</p>').join('') + '</div>';
+  if (bloqueado) return h + '<p class="vest-final">' + esc(VEST_FINAL.pendiente) + '</p>' + botonCierreVista() + '</div>';
+  if (logro.length) h += '<section class="vest-sec ok"><h2>' + ICO.check + 'Lo que lograste</h2><ul>' + logro.map(x => '<li>' + esc(x.t) + (x.dest ? '<span class="vest-tag dest">★ ¡Destacado!</span>' : '') + '</li>').join('') + '</ul><p class="vest-nota">' + esc(elegir(VEST_LOGRO, clave + '|l')) + '</p></section>';
+  if (mejora.length) {
+    const usados = new Set();
+    h += '<section class="vest-sec mej"><h2><span class="vest-flecha" aria-hidden="true">↗</span>Lo que puedes mejorar</h2><ul>' + mejora.map(x => '<li><span class="vest-crit">' + esc(x.t) + '</span>' + (x.casi ? '<span class="vest-tag casi">¡Ya casi!</span>' : '') +
+      '<p class="vest-tip"><b>Consejo:</b> ' + esc(consejoPara(s, x.i, estId, usados)) + '</p></li>').join('') + '</ul></section>';
+  }
+  if (falta.length) h += '<section class="vest-sec pend"><h2><span class="vest-flecha" aria-hidden="true">…</span>Aún sin revisar</h2><ul>' + falta.map(x => '<li>' + esc(x.t) + '</li>').join('') + '</ul></section>';
+  const np = (n.p || []).length;
+  if (logro.length || mejora.length) h += '<p class="vest-part">' + esc(np ? 'Participaste ' + (np === 1 ? 'una vez' : np + ' veces') + ' en esta clase. ' + elegir(VEST_PART.si, clave + '|s') : elegir(VEST_PART.no, clave + '|n')) + '</p>';
+  const tipo = !logro.length && !mejora.length ? 'nada' : !mejora.length ? 'todo' : logro.length >= mejora.length ? 'bien' : 'camino';
+  h += '<p class="vest-final">' + esc(tipo === 'nada' ? VEST_FINAL.nada : elegir(VEST_FINAL[tipo], clave)) + '</p>';
+  if (tipo !== 'nada') h += '<p class="vest-pensar"><b>Para pensar:</b> ' + esc(elegir(VEST_PENSAR, clave + '|p')) + '</p>';
+  return h + botonCierreVista() + '</div>';
+}
+function botonCierreVista() { return '<button class="vest-cerrar" aria-label="Mantén presionado para cerrar"><span>Mantén presionado para cerrar</span></button>'; }
+ACC.verEstudiante = d => abrirVistaEstudiante(d.ses, d.est);
+function abrirVistaEstudiante(sesId, estId) {
+  cerrarVistaEstudiante(true);
+  const html = vistaEstudianteHtml(sesId, estId); if (!html) return;
+  const v = document.createElement('div'); v.id = 'vistaEst'; v.className = 'vest'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Tu clase');
+  v.innerHTML = html; v.tabIndex = -1; document.body.appendChild(v); document.documentElement.classList.add('con-vest');
+  try { v.focus({ preventScroll: true }); } catch (e) { }
+  try { history.pushState({ vest: 1 }, ''); UI._vestHist = true; } catch (e) { UI._vestHist = false; }
+  armarCierrePresionado(v.querySelector('.vest-cerrar'));
+}
+function cerrarVistaEstudiante(sinHistoria) {
+  const v = document.getElementById('vistaEst'); if (!v) return;
+  v.remove(); document.documentElement.classList.remove('con-vest');
+  if (UI._vestHist) { UI._vestHist = false; if (!sinHistoria) { try { history.back(); } catch (e) { } } }
+}
+function armarCierrePresionado(b) {
+  if (!b) return; let t = null;
+  const parar = () => { clearTimeout(t); t = null; b.classList.remove('cargando'); };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); parar(); b.classList.add('cargando'); t = setTimeout(() => { parar(); cerrarVistaEstudiante(); }, 900); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, parar));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cerrarVistaEstudiante(); } });
+}
+// «Atrás» del celular o de la tableta no cierra la vista del estudiante (así no ve la lista de los demás)
+window.addEventListener('popstate', () => { if (document.getElementById('vistaEst')) { try { history.pushState({ vest: 1 }, ''); UI._vestHist = true; } catch (e) { } } });
 
 'use strict';
 /* =====================================================================
@@ -2632,7 +3322,7 @@ function resultadosBusqueda(v) {
   const m = v.replace(/\s|\.|°/g, '').match(/^(\d)([a-zA-Z])$/);
   let lista;
   if (m) { const a = aulas().find(x => String(x.grado) === m[1] && norm(x.seccion) === norm(m[2])); lista = a ? estudiantes(a.id) : []; }
-  else lista = dbList('est').filter(e => !e.retiro && norm(nombreEst(e)).includes(norm(v))).sort(ordenAlfa);
+  else lista = dbList('est').filter(e => estActivoHoy(e) && norm(nombreEst(e)).includes(norm(v))).sort(ordenAlfa);
   if (!lista.length) return '<div class="aviso">Sin resultados para «' + esc(v) + '».</div>';
   return '<div class="muted peq">' + lista.length + ' estudiante' + (lista.length > 1 ? 's' : '') + '</div>' + lista.map(e => {
     const cC = registrosAsistencia(a => a.estId === e.id && a.cond === 'C' && bimestreDe(a.fecha) === bimestreDe(hoy())).length;
@@ -2777,7 +3467,7 @@ ACC.ajQuitar = () => { const x = UI._aj; dbDel('ajuste', x.aula + '|' + x.bim + 
 ACC.editarConcl = d => {
   const k = d.aula + '|' + d.bim + '|' + d.est + '|' + d.c; const r = dbGet('concl', k);
   const sug = conclusionSugerida(consolidarAula(d.aula, Number(d.bim)), d.est, d.c);
-  pedirTexto('Conclusión · ' + COMP[d.c].corto, 'Conclusión descriptiva', r ? r.texto : sug, v => { if (v.trim()) dbPut('concl', k, { texto: v.trim() }); else dbDel('concl', k); render({ mantener: true }); programarSync(); }, { borrar: !!r, ayuda: 'Se sugiere a partir de las capacidades en B o C. Puedes editarla.' });
+  pedirTexto('Conclusión · ' + COMP[d.c].corto, 'Conclusión descriptiva', r ? r.texto : sug, v => { if (v.trim()) dbPut('concl', k, { texto: v.trim() }); else dbDel('concl', k); render({ mantener: true }); programarSync(); }, { borrar: !!r, max: 500, ayuda: 'Se sugiere a partir de las capacidades en B o C. Puedes editarla. El SIAGIE acepta hasta 500 caracteres.' });
 };
 function siagieProgreso(aulaId) {
   const datos = [1, 2, 3, 4].map(b => ({ b, cons: consolidarAula(aulaId, b) })).filter(x => x.cons.ses.length);
@@ -2796,7 +3486,7 @@ ACC.excelProgreso = d => exportarProgresoExcel(d.aula);
 /* =====================================================================
    INTERFAZ: AJUSTES
    ===================================================================== */
-const SEC_AJ = [['inicio', 'Primeros pasos'], ['contrasena', 'Cambiar contraseña'], ['secciones', 'Grados y secciones a cargo'], ['nomina', 'Nómina oficial'], ['temario', 'Temario'], ['materiales', 'Materiales'], ['bimestres', 'Fechas de bimestres'], ['citacion', 'Datos para la citación'], ['reglas', 'Reglas de calificación'], ['respaldo', 'Respaldo en Google Drive'], ['patron', 'Seguridad: bloqueo y segundo paso'], ['apariencia', 'Apariencia'], ['reinicio', 'Borrar y reiniciar (con respaldo)']];
+const SEC_AJ = [['inicio', 'Primeros pasos'], ['contrasena', 'Cambiar contraseña'], ['secciones', 'Grados y secciones a cargo'], ['nomina', 'Nómina oficial'], ['temario', 'Temario'], ['materiales', 'Materiales'], ['bimestres', 'Fechas de bimestres'], ['citacion', 'Datos para la citación'], ['reglas', 'Reglas de calificación'], ['respaldo', 'Respaldo en Google Drive'], ['patron', 'Seguridad: bloqueo y segundo paso'], ['apariencia', 'Apariencia'], ['diagnostico', 'Diagnóstico del equipo'], ['reinicio', 'Borrar y reiniciar (con respaldo)']];
 VISTAS.ajustes = (p, q) => {
   const sec = p[1] || 'secciones';
   const menu = '<nav class="col" style="gap:6px;flex:1 1 240px;max-width:320px">' + SEC_AJ.map(s => '<a href="#/ajustes/' + s[0] + '" class="item" style="min-height:52px;text-decoration:none;font-weight:700;' + (s[0] === sec ? 'background:var(--acento);color:#fff' : 'color:' + (s[0] === 'reinicio' ? 'var(--peligro)' : 'inherit')) + '">' + s[1] + '</a>').join('') + '<div class="muted peq" style="padding:8px">Versión ' + APP_VERSION + '</div></nav>';
@@ -3105,11 +3795,31 @@ ACC.guardarReglas = () => { setCfg({ bastante: Math.max(1, Number(document.getEl
 AJ.respaldo = () => { const s = syncConfig() || {}; const est = syncEstado();
   return '<h1 style="font-size:26px">Respaldo en Google Drive</h1><div class="aviso ' + (est.tipo === 'ok' ? 'verde' : est.tipo === 'error' ? 'rojo' : '') + '">' + esc(est.texto) + (SYNC.error ? '<br>Detalle: ' + esc(SYNC.error) : '') + '</div>' +
   '<form class="tarjeta col" data-envio="guardarSync"><div class="campo"><label for="su">Enlace del respaldo, o el código que empieza con RA-</label><input id="su" class="inp" value="' + esc(s.url || '') + '" placeholder="Pega aquí el código RA-… copiado de la laptop (o el enlace …/exec)" autocapitalize="none" autocorrect="off" spellcheck="false"></div><div class="campo"><label for="sk">Clave del respaldo (la misma que pusiste en Code.gs)</label><input id="sk" type="password" class="inp" value="' + esc(s.clave || '') + '" autocapitalize="none" autocorrect="off" spellcheck="false"><label class="fila peq" style="gap:8px"><input type="checkbox" data-cambio="verClave" data-id="sk" style="width:22px;height:22px"> Mostrar la clave</label></div><div class="fila"><button class="btn prim">Guardar y sincronizar</button>' + (s.url ? '<button type="button" class="btn" data-act="estadoSync">Sincronizar ahora</button><button type="button" class="btn peligro" data-act="quitarSync">Desconectar</button>' : '') + '</div>' +
-  (s.url && DB.meta.gsVersion !== undefined ? '<p class="peq" style="margin:0">Código de Apps Script: ' + (DB.meta.gsVersion >= GS_MIN ? '<b>' + esc(DB.meta.gsVersion) + '</b> ✓' : '<b>versión anterior</b> · para subir archivos de Materiales, <button type="button" class="btn chico" data-act="pasosCodeGs">actualízalo</button>') + '</p>' : '') +
+  (s.url && DB.meta.gsVersion !== undefined ? '<p class="peq" style="margin:0">Código de Apps Script: ' + (gsAlDia() ? '<b>' + esc(DB.meta.gsVersion) + '</b> ✓' : '<b>versión anterior</b> · para subir archivos de Materiales, <button type="button" class="btn chico" data-act="pasosCodeGs">actualízalo</button>') + '</p>' : '') +
   '<p class="muted peq" style="margin:0;line-height:1.5">Todo se guarda primero en este equipo, aunque no haya internet. Cuando hay conexión, se sube solo a tu Drive y baja lo que hiciste en otros equipos. Drive guarda además una copia diaria de los últimos 30 días.</p></form>' +
   (s.url ? '<div class="tarjeta col"><h2 style="font-size:19px">Conectar otro equipo</h2><p class="muted peq" style="margin:0;line-height:1.5">Copia el código y envíatelo (WhatsApp, correo). En la tableta toca «Ya uso el registro en otro equipo» y pégalo. Así no tienes que escribir el enlace ni la clave. Trátalo como una contraseña: no lo compartas con nadie.</p><div class="fila"><button class="btn prim" data-act="copiarCodigo">Copiar código para otro equipo</button></div></div>' : '') +
   '<div class="tarjeta col"><h2 style="font-size:19px">Copia en archivo</h2><div class="fila"><button class="btn" data-act="bajarRespaldo">Descargar respaldo completo (.json)</button><label class="btn" for="restau" style="cursor:pointer">Restaurar desde un respaldo</label><input id="restau" type="file" accept=".json,application/json" class="oculto" data-cambio="restaurar"></div><p class="muted peq" style="margin:0">Restaurar suma lo del archivo a lo que ya tienes; no borra nada.</p></div>'; };
-ACC.guardarSync = async () => { const cod = leerCodigo(document.getElementById('su').value) || leerCodigo(document.getElementById('sk').value); DB.meta.sync = cod || { url: limpiarEnlace(document.getElementById('su').value), clave: document.getElementById('sk').value.trim() }; guardarMeta(); const r = await sincronizar(); toast(r.ok ? 'Conectado. Guardado en Drive.' : 'No se pudo conectar: ' + r.motivo, r.ok ? '' : 'error'); render(); };
+ACC.guardarSync = async () => {
+  const cod = leerCodigo(document.getElementById('su').value) || leerCodigo(document.getElementById('sk').value);
+  const nuevo = cod || { url: limpiarEnlace(document.getElementById('su').value), clave: document.getElementById('sk').value.trim() };
+  // Un equipo con los datos de ejemplo no se conecta tal cual: los ejemplos se mezclarían con el registro real y cambiarían la contraseña
+  if (DB.meta.demo || (!syncConfig() && await equipoConDemoAntiguo())) {
+    confirmar('Primero se quitan los datos de ejemplo', 'Este equipo tiene los <b>datos de ejemplo</b>. Si se conectara así, esos estudiantes inventados se mezclarían con tu registro real y tu contraseña cambiaría por la de ejemplo.<br><br>Al continuar se quitan los ejemplos <b>solo de este equipo</b> (tu Drive no se toca), se descargan tus datos y luego ingresas con tu usuario y contraseña de siempre.', 'Quitar ejemplos y conectar', () => conectarSinDemo(nuevo), true);
+    return;
+  }
+  DB.meta.sync = nuevo; guardarMeta(); const r = await sincronizar(); toast(r.ok ? 'Conectado. Guardado en Drive.' : 'No se pudo conectar: ' + r.motivo, r.ok ? '' : 'error'); render();
+};
+async function conectarSinDemo(nuevo) {
+  await limpiarEquipoLocal();
+  DB.meta.sync = nuevo; DB.meta.since = 0; guardarMeta(); toast('Conectando…');
+  const r = await sincronizar();
+  if (!r.ok) { DB.meta.sync = null; guardarMeta(); }
+  UI.sesionAbierta = false; location.hash = '#/'; render();
+  toast(!r.ok ? 'No se pudo conectar: ' + r.motivo + '. Los ejemplos ya se quitaron: vuelve a intentarlo con «Conectar con mi respaldo».' : hayCredenciales() ? 'Datos descargados. Ingresa con tu usuario y contraseña de siempre.' : 'Conectado, pero el respaldo está vacío: crea tu registro.', r.ok ? '' : 'error');
+}
+ACC.quitarDemo = () => confirmar('Quitar los datos de ejemplo', 'Se borran de este equipo los estudiantes, fichas y notas de ejemplo. Luego puedes crear tu registro o conectar tu respaldo.', 'Quitar ejemplos', async () => {
+  await limpiarEquipoLocal(); UI.sesionAbierta = false; location.hash = '#/'; render(); toast('Listo. Ya puedes crear tu registro o conectar tu respaldo.');
+}, true);
 ACC.quitarSync = () => confirmar('Desconectar respaldo', 'Los datos se seguirán guardando en este equipo, pero ya no subirán a Drive.', 'Desconectar', () => { DB.meta.sync = null; guardarMeta(); render(); }, true);
 ACC.bajarRespaldo = () => exportarRespaldo();
 CAMBIO.restaurar = async (v, d, el) => {
@@ -3185,12 +3895,13 @@ function seleccionBorrar() {
   const bim = /^b\d$/.test(per) ? Number(per[1]) : 0, rango = per === 'rango';
   const enFecha = f => rango ? (!!d && !!h && f >= d && f <= h) : bim ? bimestreDe(f) === bim : true;
   const enAula = a => !aula || a === aula;
-  const r = { ses: [], notas: 0, asis: [], asisdia: [], cit: [], ajuste: [], concl: [], tema: [], avisos: [] };
+  const r = { ses: [], notas: 0, asis: [], asisdia: [], cit: [], grp: [], ajuste: [], concl: [], tema: [], avisos: [] };
   if (rango && (!d || !h)) { r.avisos.push('Elige las dos fechas.'); return { r, que, ok: false }; }
   ['cotejo', 'rubrica'].forEach(t => { if (que.includes(t)) sesiones(s => s.tipo === t && enAula(s.aulaId) && (bim ? bimSes(s) === bim : enFecha(s.fecha))).forEach(s => { r.ses.push(s.id); r.notas += notasDeSesion(s.id).length; }); });
   if (que.includes('asis')) {
     r.asis = dbList('asis').filter(a => enAula(a.aulaId) && enFecha(a.fecha)).map(a => a.id);
     r.asisdia = dbList('asisdia').filter(a => enAula(a.aulaId) && enFecha(a.fecha)).map(a => a.id);
+    r.grp = dbList('grp').filter(g => enAula(g.aulaId) && enFecha(g.fecha)).map(g => g.id);
     r.cit = citaciones(c => enAula(c.aulaId) && enFecha(c.fecha)).map(c => c.id);
   }
   if (que.includes('siagie')) {
@@ -3232,7 +3943,7 @@ ACC.borrarPartes = async () => {
 };
 function borrarSeleccion(r) {
   r.ses.forEach(id => eliminarSesion(id));
-  r.asis.forEach(id => dbDel('asis', id)); r.asisdia.forEach(id => dbDel('asisdia', id)); r.cit.forEach(id => dbDel('cit', id));
+  r.asis.forEach(id => dbDel('asis', id)); r.asisdia.forEach(id => dbDel('asisdia', id)); r.grp.forEach(id => dbDel('grp', id)); r.cit.forEach(id => dbDel('cit', id));
   r.ajuste.forEach(id => dbDel('ajuste', id)); r.concl.forEach(id => dbDel('concl', id)); r.tema.forEach(id => dbDel('tema', id));
   programarSync(500); toast('Listo: se borró lo elegido. Si te equivocaste, restaura el respaldo que descargaste.'); render();
 }
@@ -3260,6 +3971,7 @@ async function reinicioCompleto(mantiene) {
    DATOS DE EJEMPLO (para probar)
    ===================================================================== */
 ACC.cargarDemo = async () => {
+  DB.meta.demo = true; guardarMeta();   // marca: estos datos nunca se suben a un respaldo real
   await crearCredenciales('docente', 'demo1234');
   DB.meta.ultimoUsuario = 'docente'; guardarMeta();
   sembrarDemo();
@@ -3321,6 +4033,99 @@ ACC.borrarTemas = d => {
   confirmar('Borrar temas', 'Se borrarán los ' + ls.length + ' temas de ' + d.g + '.° grado del ' + romano(Number(d.b)) + ' Bimestre. ' + (usados ? usados + ' de ellos ya se usaron en fichas: esas fichas conservan sus criterios y notas, pero quedan sin tema.' : 'Ninguno se usó todavía en fichas.') + ' Luego puedes importar el temario correcto.', 'Borrar temas', () => {
     ls.forEach(t => dbDel('tema', t.id)); programarSync(); toast(ls.length + ' temas borrados.'); render();
   }, true);
+};
+
+/* ---------- Diagnóstico del equipo: para revisar a distancia cómo funciona el registro en cada equipo.
+   El informe no lleva la clave, el enlace del respaldo ni nombres de estudiantes. ---------- */
+AJ.diagnostico = () => {
+  setTimeout(diagnosticoCalcular, 0);
+  return '<h1 style="font-size:26px">Diagnóstico del equipo</h1>' +
+    '<div class="tarjeta col"><p class="muted" style="margin:0;line-height:1.5">Muestra cómo funciona el registro en <b>este equipo</b>. El informe no incluye tu clave, el enlace del respaldo ni nombres de estudiantes, así que puedes copiarlo y enviarlo para revisión.</p>' +
+    '<div class="fila" style="gap:10px;flex-wrap:wrap">' + (syncConfig() ? '<button class="btn prim" data-act="probarConexion">Probar conexión con Drive</button>' : '') + '<button class="btn" data-act="copiarDiagnostico">Copiar informe</button></div></div>' +
+    '<div id="diagCaja" class="tarjeta col" style="gap:2px">' + diagnosticoHtml() + '</div>';
+};
+async function diagnosticoCalcular() {
+  const d = UI._diag = Object.assign(UI._diag || {}, { listo: false });
+  try { d.persistente = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch (e) { d.persistente = null; }
+  try { const x = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; d.uso = x ? x.usage : null; d.cuota = x ? x.quota : null; } catch (e) { d.uso = null; }
+  try { d.cache = 'caches' in window ? (await caches.keys()).filter(k => k.startsWith('registro-auxiliar')).join(', ') : ''; } catch (e) { d.cache = ''; }
+  d.sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  try { d.huella = !!(window.PublicKeyCredential && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { d.huella = false; }
+  d.listo = true;
+  const caja = document.getElementById('diagCaja'); if (caja) caja.innerHTML = diagnosticoHtml();
+}
+function navegadorTexto() {
+  const u = navigator.userAgent || ''; const m = re => { const x = re.exec(u); return x ? x[1] : null; };
+  const nav = m(/Edg(?:A)?\/(\d+)/) ? 'Edge ' + m(/Edg(?:A)?\/(\d+)/) : m(/SamsungBrowser\/(\d+)/) ? 'Samsung Internet ' + m(/SamsungBrowser\/(\d+)/) : m(/Firefox\/(\d+)/) ? 'Firefox ' + m(/Firefox\/(\d+)/) :
+    m(/Chrome\/(\d+)/) ? (navigator.brave ? 'Brave ' : 'Chrome ') + m(/Chrome\/(\d+)/) : m(/Version\/(\d+).*Safari/) ? 'Safari ' + m(/Version\/(\d+).*Safari/) : 'otro navegador';
+  const so = m(/Android (\d+)/) ? 'Android ' + m(/Android (\d+)/) : /Windows NT/.test(u) ? 'Windows' : /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Mac OS X/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'otro sistema';
+  return nav + ' en ' + so;
+}
+function diagnosticoDatos() {
+  const d = UI._diag || {}; const c = syncConfig(); const L = [];
+  const num = n => Number(n || 0).toLocaleString('es-PE');
+  const mb = n => n >= 1073741824 ? (n / 1073741824).toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' GB' : (n / 1048576).toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' MB';
+  const des = Number(DB.meta.desfase) || 0;
+  const desTxt = DB.meta.ultimaSync ? (Math.abs(des) < 2000 ? 'igual a la de Google' : (des > 0 ? 'atrasado ' : 'adelantado ') + (Math.abs(des) < 120000 ? Math.round(Math.abs(des) / 1000) + ' s' : Math.round(Math.abs(des) / 60000) + ' min') + ' respecto a Google (la app lo corrige)') : 'aún no se compara (falta sincronizar)';
+  const inst = !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  const h = new Date();
+  L.push(['Este equipo', [
+    ['', 'Versión de la app', APP_VERSION],
+    ['', 'Navegador', navegadorTexto()],
+    ['', 'Pantalla', innerWidth + ' × ' + innerHeight + ' (escala ' + (window.devicePixelRatio || 1) + ')'],
+    ['', 'Instalada como app', inst ? 'sí' : 'no, se abre en el navegador'],
+    [!d.listo ? '' : d.sw ? 'ok' : 'aviso', 'Abre sin internet', !d.listo ? 'revisando…' : d.sw ? 'sí' + (d.cache ? ' (' + d.cache + ')' : '') : 'todavía no: ábrela una vez con internet desde su enlace'],
+    [DB.idb ? 'ok' : 'mal', 'Dónde se guardan los datos', DB.idb ? 'base de datos del navegador' : 'almacenamiento básico: puede llenarse'],
+    [!d.listo ? '' : d.persistente ? 'ok' : 'aviso', 'Protegidos contra borrado automático', !d.listo ? 'revisando…' : d.persistente ? 'sí' : d.persistente === false ? 'no: el navegador podría borrarlos si le falta espacio' : 'no se pudo saber'],
+    ['', 'Espacio usado', d.uso != null ? mb(d.uso) + (d.cuota ? ' de ' + mb(d.cuota) : '') : '—'],
+    [Math.abs(des) > 120000 ? 'aviso' : DB.meta.ultimaSync ? 'ok' : '', 'Reloj', pad2(h.getHours()) + ':' + pad2(h.getMinutes()) + ' · ' + desTxt]]]);
+  const cuenta = {}; let total = 0, bytes = 0;
+  DB.recs.forEach((r, k) => { const tp = k.slice(0, k.indexOf(':')); if (!r.d) { cuenta[tp] = (cuenta[tp] || 0) + 1; total++; } bytes += k.length + 84 + (r.v == null ? 4 : JSON.stringify(r.v).length); });
+  bytes = Math.round(bytes * 1.03);
+  const pct = Math.round(bytes / 1e7 * 100);
+  const nom = { aula: 'secciones', est: 'estudiantes', tema: 'temas', ses: 'fichas', nota: 'notas', asis: 'asistencias', cit: 'citaciones', inf: 'informes', concl: 'conclusiones', mat: 'materiales', grp: 'grupos' };
+  const det = Object.keys(nom).filter(k => cuenta[k]).map(k => nom[k] + ' ' + num(cuenta[k])).join(' · ');
+  const correos = (DB.meta.colaCorreo || []).length, subidas = typeof subidasPendientes === 'function' ? subidasPendientes() : 0;
+  L.push(['Tus datos en este equipo', [
+    ['', 'Registros', num(total) + (det ? ' (' + det + ')' : '')],
+    [pct >= 85 ? 'mal' : pct >= 60 ? 'aviso' : 'ok', 'Tamaño del respaldo (aprox.)', mb(bytes) + ' de los 10 MB que acepta Google (' + pct + ' %)'],
+    [DB.sucios.size + correos + subidas ? 'aviso' : 'ok', 'Por subir a Drive', num(DB.sucios.size) + ' cambios · ' + correos + ' correos · ' + subidas + ' archivos']]]);
+  const ult = DB.meta.ultimaSync ? new Date(DB.meta.ultimaSync) : null; const pr = d.prueba;
+  L.push(['Respaldo en Google Drive', c ? [
+    ['ok', 'Conectado', 'sí'],
+    [DB.meta.gsVersion ? (gsAlDia() ? 'ok' : 'aviso') : '', 'Código de Apps Script (Code.gs)', DB.meta.gsVersion ? DB.meta.gsVersion + (gsAlDia() ? '' : ' (falta actualizar a ' + GS_MIN + ')') : 'aún no se sabe'],
+    [ult && Date.now() - ult.getTime() < 86400000 ? 'ok' : 'aviso', 'Última sincronización', ult ? pad2(ult.getDate()) + '/' + pad2(ult.getMonth() + 1) + ' ' + pad2(ult.getHours()) + ':' + pad2(ult.getMinutes()) : 'nunca'],
+    [SYNC.error ? 'mal' : 'ok', 'Último error', SYNC.error || 'ninguno'],
+    [pr ? (pr.ok ? (pr.ms > 20000 ? 'aviso' : 'ok') : 'mal') : '', 'Prueba de conexión', pr ? (pr.ok ? 'respondió en ' + Math.max(0.1, pr.ms / 1000).toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' s · ' + Math.max(1, Math.round(pr.bytes / 1024)) + ' KB' + (pr.recibidos ? ' · ' + num(pr.recibidos) + ' cambios recibidos' : '') : 'falló: ' + pr.motivo) : 'toca «Probar conexión con Drive»']]
+    : [['aviso', 'Conectado', DB.meta.demo ? 'no (datos de ejemplo)' : 'no: los datos solo están en este equipo']]]);
+  L.push(['Seguridad', [
+    ['', 'Bloqueo por inactividad', segundosBloqueo() + ' s'],
+    [DB.meta.patron ? 'ok' : '', 'Segundo paso (huella, patrón o Windows Hello)', DB.meta.patron ? 'activado' : 'no activado'],
+    ['', 'Huella o Windows Hello disponibles', !d.listo ? 'revisando…' : d.huella ? 'sí' : 'no']]]);
+  return L;
+}
+const DIAG_ICO = { ok: '✓', aviso: '!', mal: '✗', '': '·' };
+function diagnosticoHtml() {
+  return diagnosticoDatos().map(([g, filas]) => '<h2 class="diag-tit">' + esc(g) + '</h2>' + filas.map(([e, et, v]) => '<div class="diag-fila"><span class="diag-ico d-' + (e || 'nada') + '">' + DIAG_ICO[e] + '</span><span class="diag-et">' + esc(et) + '</span><span class="diag-v">' + esc(v) + '</span></div>').join('')).join('');
+}
+function diagnosticoTexto() {
+  const h = new Date();
+  return 'Registro Auxiliar · Diagnóstico · ' + pad2(h.getDate()) + '/' + pad2(h.getMonth() + 1) + '/' + h.getFullYear() + ' ' + pad2(h.getHours()) + ':' + pad2(h.getMinutes()) + '\n' +
+    diagnosticoDatos().map(([g, filas]) => '\n[' + g + ']\n' + filas.map(([e, et, v]) => DIAG_ICO[e] + ' ' + et + ': ' + v).join('\n')).join('\n');
+}
+ACC.copiarDiagnostico = async () => {
+  const t = diagnosticoTexto();
+  try { await navigator.clipboard.writeText(t); toast('Informe copiado. Pégalo en el chat.'); }
+  catch (e) { abrirModal({ titulo: 'Informe del diagnóstico', cuerpo: '<textarea class="inp" style="min-height:320px;font-size:13px" readonly>' + esc(t) + '</textarea><p class="muted peq" style="margin:0">Mantén presionado el texto, elige «Seleccionar todo» y luego «Copiar».</p>', pie: '<button class="btn prim" data-act="cerrarModal">Listo</button>' }); }
+};
+ACC.probarConexion = async () => {
+  if (SYNC.enCurso) { toast('Hay una sincronización en curso. Espera unos segundos y vuelve a probar.'); return; }
+  toast('Probando la conexión con Drive…');
+  const t0 = performance.now(); const r = await sincronizar(); const ms = Math.round(performance.now() - t0);
+  UI._diag = UI._diag || {};
+  UI._diag.prueba = r.ok ? { ok: true, ms, bytes: JSON.stringify(r.respuesta || {}).length, recibidos: ((r.respuesta && r.respuesta.recs) || []).length } : { ok: false, motivo: r.motivo === 'offline' ? 'sin internet' : (r.motivo || 'sin respuesta') };
+  const caja = document.getElementById('diagCaja'); if (caja) caja.innerHTML = diagnosticoHtml();
+  toast(r.ok ? 'Drive respondió en ' + Math.max(0.1, ms / 1000).toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' s.' : 'No se pudo conectar: ' + UI._diag.prueba.motivo, r.ok ? '' : 'error');
 };
 
 'use strict';
@@ -3482,7 +4287,7 @@ ACC.elegirEstado = d => {
   if (d.v === actual) return;
   UI._estEst = { id: d.id, v: d.v };
   if (d.v === 'activo') {
-    confirmar('Volver a activo', nombreEst(e) + ' volverá a aparecer en asistencia, fichas, rúbricas y reportes.', 'Sí, activo', () => { cambiarEstado(d.id, 'activo'); programarSync(); toast('Estudiante activo de nuevo.'); render({ mantener: true }); });
+    confirmar('Volver a activo', esc(nombreEst(e)) + ' volverá a aparecer en asistencia, fichas, rúbricas y reportes.', 'Sí, activo', () => { cambiarEstado(d.id, 'activo'); programarSync(); toast('Estudiante activo de nuevo.'); render({ mantener: true }); });
     return;
   }
   abrirModal({ titulo: ESTADOS[d.v] + ' · ' + nombreEst(e), cuerpo: '<p class="muted" style="margin:0">' + ESTADO_AYUDA[d.v] + '</p>' +
@@ -3740,7 +4545,7 @@ ACC.quitarMaterial = ds => {
 };
 ACC.cambiarPrivacidad = () => {
   const m = dbGet('mat', UI._quitar); if (!m || !m.archivo) return;
-  if (!(DB.meta.gsVersion >= GS_MIN)) { cerrarModal(); toast('Para cambiar quién puede abrir el archivo, actualiza el Code.gs a la versión ' + GS_MIN + ' (Ajustes › Materiales).', 'error'); return; }
+  if (!gsAlDia()) { cerrarModal(); toast('Para cambiar quién puede abrir el archivo, actualiza el Code.gs a la versión ' + GS_MIN + ' (Ajustes › Materiales).', 'error'); return; }
   const privado = !m.archivo.privado;
   dbPut('mat', UI._quitar, Object.assign({}, m, { archivo: Object.assign({}, m.archivo, { privado }) }));
   DB.meta.colaCompartir = (DB.meta.colaCompartir || []).filter(c => c.id !== m.archivo.id).concat({ id: m.archivo.id, privado }); guardarMeta();
@@ -3758,7 +4563,8 @@ ACC.quitarMatPapelera = () => {
    SUBIR ARCHIVOS A DRIVE: cola que sobrevive sin internet y al cerrar la app
    ===================================================================== */
 const MAX_MB = 25;
-const GS_MIN = '2.6.1';   // versión de Code.gs que entiende «privado»
+const GS_MIN = '2.6.1';
+function gsAlDia() { return versionAlMenos(DB.meta.gsVersion, GS_MIN); }   // versión de Code.gs que entiende «privado»
 const SUB = { cola: [], enCurso: false, blobs: new Map(), reintento: null };
 function subidasPendientes() { return SUB.cola.filter(x => !x.error).length; }
 function mismoDestino(a, b) { return a.nivel === b.nivel && String(a.grado) === String(b.grado) && String(a.bim || '') === String(b.bim || '') && String(a.unidad || '') === String(b.unidad || '') && String(a.tema || '') === String(b.tema || ''); }
@@ -3809,11 +4615,12 @@ async function procesarSubidas() {
     const blob = (fila && fila.blob) || SUB.blobs.get(x.id);
     if (!blob) { quitarDeCola(x.id); return; }
     // Un Code.gs anterior compartiría el archivo con enlace: el privado espera a que se actualice
-    if (x.privado && !(DB.meta.gsVersion >= GS_MIN)) { x.error = 'Falta actualizar el Code.gs'; toast('Para subir archivos privados, actualiza el Code.gs a la versión ' + GS_MIN + '.', 'error'); return; }
+    if (x.privado && !gsAlDia()) { x.error = 'Falta actualizar el Code.gs'; toast('Para subir archivos privados, actualiza el Code.gs a la versión ' + GS_MIN + '.', 'error'); return; }
     const b64 = await leerBase64(blob);
     // since muy alto: si el Code.gs aún no está actualizado, no devuelve todo el registro
-    const r = await fetch(c.url, { method: 'POST', body: JSON.stringify({ accion: 'subir', clave: c.clave, since: 9e15, dev: DB.meta.dev, nombre: x.nombre, mime: x.mime, ruta: x.ruta, privado: !!x.privado, b64 }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' });
-    const j = await r.json();
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null; const tl = ctl ? setTimeout(() => ctl.abort(), 600000) : null;   // 10 min como máximo por archivo
+    const r = await fetch(c.url, { method: 'POST', body: JSON.stringify({ accion: 'subir', clave: c.clave, since: 9e15, dev: DB.meta.dev, nombre: x.nombre, mime: x.mime, ruta: x.ruta, privado: !!x.privado, b64 }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', signal: ctl ? ctl.signal : undefined });
+    const j = await r.json(); clearTimeout(tl);
     if (j.ok && j.subido) {
       const d = x.destino;
       dbPut('mat', uid(), { nivel: d.nivel, grado: d.grado, bim: d.bim, unidad: d.unidad, temaId: d.tema || '', url: j.url, titulo: x.nombre.replace(/\.[a-z0-9]{2,5}$/i, '').slice(0, 80), archivo: { id: j.id, nombre: j.nombre || x.nombre, tamano: x.tamano, privado: !j.compartido }, creado: x.creado });
@@ -3876,7 +4683,7 @@ AJ.materiales = q => {
   const unidades = []; ts.forEach(t => { const u = t.unidad || ''; if (!unidades.includes(u)) unidades.push(u); });
   const cerradas = UI.matCerradas || (UI.matCerradas = new Set());
   const aviso = !syncConfig() ? '<div class="aviso">Puedes guardar enlaces. Para <b>subir archivos</b> arrastrándolos, primero conecta el <a href="#/ajustes/respaldo">respaldo en Google Drive</a>.</div>'
-    : DB.meta.gsVersion !== undefined && !(DB.meta.gsVersion >= GS_MIN) ? '<div class="aviso"><b>Un paso para poder subir archivos:</b> actualiza el código de Apps Script (Code.gs) a la versión ' + GS_MIN + '. <button class="btn chico" data-act="pasosCodeGs" style="margin-left:6px">Ver los pasos</button></div>' : '';
+    : DB.meta.gsVersion !== undefined && !gsAlDia() ? '<div class="aviso"><b>Un paso para poder subir archivos:</b> actualiza el código de Apps Script (Code.gs) a la versión ' + GS_MIN + '. <button class="btn chico" data-act="pasosCodeGs" style="margin-left:6px">Ver los pasos</button></div>' : '';
   const nUni = u => ts.filter(t => (t.unidad || '') === (u || ''));
   const cuentaU = u => matsUnidad(g, b, u).length + nUni(u).reduce((s, t) => s + matsTema(t.id).length, 0);
   const filaClase = t => {
@@ -3914,7 +4721,7 @@ ACC.pasosCodeGs = () => abrirModal({ titulo: 'Actualizar Code.gs (una sola vez)'
 ACC.comprobarCodeGs = async () => {
   const r = await sincronizar(); cerrarModal();
   if (!r.ok) { toast('No se pudo conectar con el respaldo: ' + (r.motivo || ''), 'error'); return; }
-  if (DB.meta.gsVersion >= GS_MIN) { toast('Code.gs actualizado. Ya puedes subir archivos.'); ACC.reintentarSubida({}); }
+  if (gsAlDia()) { toast('Code.gs actualizado. Ya puedes subir archivos.'); ACC.reintentarSubida({}); }
   else toast('Todavía responde la versión anterior. Revisa que elegiste «Nueva versión» al implementar.', 'error');
   render({ mantener: true });
 };
@@ -3980,7 +4787,7 @@ async function arrancar() {
     refrescarEstado();
   });
   window.addEventListener('hashchange', () => render());
-  window.addEventListener('resize', () => aplicarDiseno());
+  window.addEventListener('resize', () => { aplicarDiseno(); requestAnimationFrame(() => ajustarEspaciosFicha()); });
   window.addEventListener('online', () => { refrescarEstado(); programarSync(500); });
   window.addEventListener('offline', () => refrescarEstado());
   document.addEventListener('visibilitychange', () => {
