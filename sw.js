@@ -1,5 +1,5 @@
 /* Registro Auxiliar: funciona sin internet */
-const CACHE = 'registro-auxiliar-v2.7.5';
+const CACHE = 'registro-auxiliar-v2.7.6';
 const BASE = ['./', './index.html', './manifest.json', './icono-192.png', './icono-512.png', './favicon.png', './icono-maskable-192.png', './icono-maskable-512.png'];
 const CDN = [];
 const ESPERA = 6000;   // ms que se espera a la red antes de abrir la copia guardada

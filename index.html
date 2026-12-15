@@ -330,7 +330,7 @@ html.modo-tarjetas .frow.cond { background: var(--peligro-sv); }
 .etiqueta.est-retirado { background: #6b7280; color: #fff; } .etiqueta.est-noasiste { background: #c2410c; color: #fff; }
 table.asis-reg tr.inactivo td { color: var(--suave); }
 table.asis-reg th.dia { min-width: 44px; font-size: 11px; }
-table.asis-reg th.dia.con-ficha { text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+table.asis-reg th.dia.con-ficha { box-shadow: inset 0 -3px 0 var(--acento); }
 table.asis-reg td { padding: 3px 2px; }
 .as { position: relative; width: 36px; height: 32px; border: 0; border-radius: 7px; font-weight: 700; font-size: 14px; cursor: pointer; }
 .as-P { background: var(--acento-sv); color: var(--acento); } .as-T { background: var(--tarde); color: #fff; }
@@ -512,6 +512,100 @@ html.con-vest, html.con-vest body { overflow: hidden; }
 @keyframes vestEntra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .vest { animation: none; } }
 @media (max-width: 560px) { .vest-cab h1 { font-size: 25px; } .vest-sec li { font-size: 17px; } .vest-cab .logo { display: none; } }
+/* ---------- 2.7.6 · Conducta AD y B, incidencias SN y NC ---------- */
+.vest-aviso { margin: 0; padding: 12px 16px; border-radius: var(--r); font-size: 17px; line-height: 1.5; font-weight: 700; }
+.vest-aviso.dest { background: var(--ad); color: var(--ad-t); } .vest-aviso.inc { background: #fde7d9; color: #9a3412; } .vest-aviso.cond { background: var(--b-sv); color: var(--b-svt); }
+.as-SN { background: #fde7d9; color: #9a3412; box-shadow: inset 0 0 0 2px #c2410c; } .as-NC { background: #7f1d1d; color: #fff; }
+.as i.cC.cB { background: var(--b); color: #17221f; } .as i.cC.cAD { background: var(--ad); color: var(--ad-t); }
+/* Franjas fijas debajo de la barra verde (aunque la barra ocupe dos renglones) */
+.sub { top: var(--cab-alto, 64px); } .ficha-cab { top: var(--cab-alto, 64px); }
+.sub.sub-suelta { position: static; }
+/* Volver a la pantalla de la que se vino */
+.btn-volver { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 8px; border: 0; border-radius: 10px; background: #fff; color: var(--acento-osc, #1e5a50); font: 700 15px var(--fuente); flex-shrink: 1; min-width: 0; max-width: min(46vw, 320px); cursor: pointer; }
+.btn-volver svg { flex-shrink: 0; } .btn-volver span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cab .btn-asis, .cab .btn-ficha { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; }
+@media (max-width: 1100px) { .cab .btn-asis span { display: none; } }
+.celda-marcada { animation: celdaMarcada 2.6s ease-out; border-radius: 8px; }
+@keyframes celdaMarcada { 0%, 70% { box-shadow: 0 0 0 3px var(--acento); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.frow.fila-marcada { animation: filaMarcada 3.2s ease-out; }
+@keyframes filaMarcada { 0%, 65% { background: var(--b-sv); } }
+/* Ficha: conducta B, conducta destacada y salió sin regresar */
+.frow.condB { box-shadow: inset 4px 0 0 var(--b); } .frow.sn { box-shadow: inset 4px 0 0 #b45309; }
+.fn small.ambar { color: var(--b-svt); } .fn small.azul { color: var(--ad); } .fn small.naranja { color: #b45309; }
+/* Asistencia renovada */
+.asis-leyenda { padding: 10px 16px; max-width: 1400px; margin: 0 auto; font-size: 14px; gap: 8px 18px; }
+.asis-lista { margin: 0 12px; }
+.asis-cab { position: sticky; top: var(--cab-alto, 64px); z-index: 12; overflow: hidden; background: var(--sup2); border-radius: 16px 16px 0 0; border-bottom: 2px solid var(--linea2); }
+.asis-lista .asis-caja { background: var(--sup); border-radius: 0 0 16px 16px; }
+.asis-row.asis-tit { background: var(--sup2); font-size: 12px; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; padding-top: 8px; padding-bottom: 8px; border-bottom: 0; }
+.asis-tit .fn b { font-size: 12px !important; } .asis-tit .fn small { display: block; text-transform: none; letter-spacing: 0; color: var(--suave) !important; font-weight: 600; font-size: 12.5px; }
+.asis-tit .fila-ctrl, .asis-tit .cond-g { justify-content: center; text-align: center; display: flex; }
+.seg .on-SN { background: #b45309; color: #fff; } .seg .on-NC { background: #7f1d1d; color: #fff; }
+.asis-row.SN { box-shadow: inset 4px 0 0 #b45309; } .asis-row.NC { background: var(--peligro-sv); } .asis-row.cB { box-shadow: inset 4px 0 0 var(--b); }
+.asis-row .fn small.sn { color: #b45309; } .asis-row .fn small.b { color: var(--b-svt); } .asis-row .fn small.ad { color: var(--ad); }
+.asis-fin { height: 0; }
+@media (max-width: 640px) { .asis-cab { display: none; } }
+@media (min-width: 641px) {
+  .asis-filas .asis-row { grid-template-columns: 34px minmax(250px, 1fr) 307px 231px; }
+  .asis-lista .asis-row { padding-right: calc(16px + var(--extraX, 0px)); }
+  .asis-row .fila-ctrl .seg button { width: 50px; min-width: 50px; padding: 0; }
+  .asis-row .cond-g .seg.mini button { width: 44px; min-width: 44px; padding: 0; }
+}
+/* Panel rápido */
+.panel-seg { align-self: flex-start; } .panel-seg button { min-width: 48px; }
+.chip.chip-btn { cursor: pointer; min-height: 38px; font-weight: 700; } .chip.chip-btn.on { background: var(--acento); color: #fff; border-color: var(--acento); }
+/* ---------- 2.7.6 · Registros ---------- */
+.reg-barra { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn-ocultar svg, .btn-nivel svg { flex-shrink: 0; } .btn-ocultar.activo { background: var(--acento); color: #fff; border-color: var(--acento); }
+table.reg td.num, table.reg th.num { position: sticky; left: 0; z-index: 1; background: var(--sup); box-sizing: border-box; width: 42px; min-width: 42px; max-width: 42px; }
+table.reg thead th.num { z-index: 3; }
+table.reg td.num + td.nom, table.reg th.num + th.nom { left: 42px; }
+table.reg td.nom, table.reg th.nom, table.calor td.n { box-shadow: 6px 0 6px -6px rgba(0,0,0,.28); }
+.nom-btn { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+table.reg tr.fila-sel > td, table.reg tr.fila-sel > td.nom, table.reg tr.fila-sel > td.num, table.calor tr.fila-sel > td.n { background: var(--acento-sv) !important; }
+table.reg th.g-ini, table.reg td.g-ini { border-left: 2px solid var(--linea2); }
+table.reg th.g-par, table.reg td.g-par { background: color-mix(in srgb, var(--sup2) 70%, var(--sup)); }
+.part-btn { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 104px; }
+.part-btn b { min-width: 24px; text-align: right; } .part-btn .barra { flex: 1; min-width: 70px; }
+.th-n { font-weight: 600; color: var(--suave); text-transform: none; }
+.part-mini { display: inline-flex; gap: 4px; flex-wrap: wrap; } .part-mini .lv { min-width: 0; height: 24px; padding: 0 6px; font-size: 12px; }
+table.calor td.c[data-act] { cursor: pointer; }
+.fila-enlace { cursor: pointer; border-radius: 8px; } .fila-enlace:hover { background: var(--sup2); }
+.linea-tiempo span.enlace { cursor: pointer; }
+/* Un solo desplazamiento: títulos en una franja fija bajo las pestañas */
+.reg-lista { position: relative; }
+.reg-cab { position: sticky; top: calc(var(--cab-alto, 64px) + var(--sub-alto, 0px)); z-index: 11; overflow: hidden; background: var(--sup); border-radius: 16px 16px 0 0; border-bottom: 2px solid var(--linea2); }
+.reg-cab table.reg thead th { position: static; } .reg-cab table.reg thead th.num, .reg-cab table.reg thead th.nom { position: sticky; }
+.tabla-caja.fija { max-height: none; overflow-x: auto; overflow-y: hidden; }
+.tabla-caja.fija.lista { border-radius: 0 0 16px 16px; }
+.tabla-caja.fija.lista > table > thead { display: none; }
+.reg-fin { height: 0; }
+/* Notas ocultas (registros y SIAGIE) y nivel oculto (ficha): las letras se cambian por puntos */
+table.reg .lv, .fres .lv { position: relative; transition: color .3s ease, background-color .3s ease, box-shadow .3s ease; }
+table.reg .lv::after, .fres .lv::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--suave); box-shadow: -9px 0 0 var(--suave), 9px 0 0 var(--suave); opacity: 0; transform: scale(.3); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
+html.notas-ocultas table.reg tbody tr:not(.fila-sel) .lv, .ficha-lista.nivel-oculto .fres .lv { color: transparent !important; background: var(--sup2) !important; box-shadow: inset 0 0 0 1px var(--linea2) !important; }
+html.notas-ocultas table.reg tbody tr:not(.fila-sel) .lv::after, .ficha-lista.nivel-oculto .fres .lv::after { opacity: .55; transform: none; }
+html.notas-ocultas table.reg tbody tr:not(.fila-sel) .barra span { background: var(--linea2) !important; color: transparent !important; }
+html.notas-ocultas table.reg tbody tr:not(.fila-sel) .part-btn b { color: transparent; }
+.part-btn b { transition: color .3s ease; }
+html.notas-ocultas table.calor tbody tr:not(.fila-sel) td.c { background: var(--linea) !important; box-shadow: none !important; }
+table.calor td.c, table.reg .barra span { transition: background-color .3s ease, color .3s ease; }
+.ficha-lista.nivel-oculto .fres small.motivo { visibility: hidden; }
+.cab-row .nivel-tog { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.cab-row .nivel-tog svg { width: 15px; height: 15px; }
+.solo-tarjetas { display: none !important; } html.modo-tarjetas .solo-tarjetas { display: inline-flex !important; }
+/* Ficha en pantallas anchas: el nombre usa el espacio libre y la participación queda junto a los criterios */
+html:not(.modo-tarjetas) .ficha-lista .frow { grid-template-columns: 34px var(--anchoNom, 250px) auto 214px 64px 44px; justify-content: start; }
+html:not(.modo-tarjetas) .ficha-lista .frow > .fn b { max-width: calc(var(--anchoNom, 250px) - 14px); }
+/* Datos de la clase plegables */
+.cabficha .cab-resumen { display: none; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 260px; }
+.cabficha.plegada { padding-top: 8px; padding-bottom: 8px; }
+.cabficha.plegada .g, .cabficha.plegada .g2, .cabficha.plegada .chips > .fld, .cabficha.plegada .chips > .chip, .cabficha.plegada [data-act="elegirCrit"], .cabficha.plegada [data-act="borrarFicha"], .cabficha.plegada .mat-ficha { display: none !important; }
+.cabficha.plegada .cab-resumen { display: block; }
+/* Pantallas bajas (laptop con mucho zoom, celular echado): las pestañas no se quedan fijas, así la tabla tiene más espacio */
+@media (max-height: 560px) { .sub { position: static; } }
+/* Nombres muy largos en la asistencia: pasan a dos renglones en vez de ensanchar la columna de todos */
+@media (min-width: 641px) { .asis-filas .asis-row > .fn { max-width: 340px; } .asis-filas .asis-row > .fn b { overflow-wrap: anywhere; } }
 
 </style>
 </head>
@@ -540,7 +634,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
    Núcleo: datos sin conexión, cálculos y sincronización con Google Drive
    ===================================================================== */
 
-const APP_VERSION = '2.7.5';
+const APP_VERSION = '2.7.6';
 
 /* ---------- Currículo: competencias y capacidades del CNEB (Inglés) ---------- */
 const COMPETENCIAS = [
@@ -808,7 +902,16 @@ function estMatriculado(e, fecha) { return (!e.ingreso || e.ingreso <= fecha) &&
 function estActivoHoy(e) { return !e.retiro || e.retiro > hoy(); }
 function numeroLista(e) { const l = estudiantes(e.aulaId); return l.findIndex(x => x.id === e.id) + 1; }
 
-/* ---------- Asistencia y conducta ---------- */
+/* ---------- Asistencia y conducta ----------
+   Asistencia: P presente · T tardanza · F falta · J justificada · SN salió y no regresó · NC no entró a clase (2.7.6)
+   Conducta: AD destacada (reconocimiento, no cambia la nota) · A · B (baja un nivel) · C (baja más y cita a los padres) */
+const ASIS_COD = ['P', 'T', 'F', 'J', 'SN', 'NC'];
+const ASIS_NOM = { P: 'Asistió', T: 'Tardanza', F: 'Falta injustificada', J: 'Falta justificada', SN: 'Salió de clase y no regresó', NC: 'No entró a clase' };
+const COND_COD = ['AD', 'A', 'B', 'C'];
+function esFaltaInj(e) { return e === 'F' || e === 'NC'; }      // cuenta C y no aparece en las fichas de ese día
+function esIncidencia(e) { return e === 'SN' || e === 'NC'; }   // informe al correo; desde la 2.ª del bimestre, citación
+function horaActual() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function horaBonita(h) { const m = /^(\d{1,2}):(\d{2})/.exec(h || ''); if (!m) return ''; const H = Number(m[1]); return ((H + 11) % 12 + 1) + ':' + m[2] + (H < 12 ? ' a. m.' : ' p. m.'); }
 function asisClave(aulaId, fecha, estId) { return aulaId + '|' + fecha + '|' + estId; }
 function asistencia(aulaId, fecha, estId) {
   const r = dbGet('asis', asisClave(aulaId, fecha, estId));
@@ -816,11 +919,18 @@ function asistencia(aulaId, fecha, estId) {
 }
 function setAsistencia(aulaId, fecha, estId, cambios) {
   const actual = asistencia(aulaId, fecha, estId);
-  const nuevo = Object.assign({ aulaId, fecha, estId }, actual, cambios);
+  const c2 = Object.assign({}, cambios);
+  if (c2.e && c2.e !== actual.e) {
+    // SN o NC: se guarda la hora (si es de hoy); al dejar de serlo, se limpian la hora y el seguimiento
+    if (esIncidencia(c2.e)) { if (!actual.hora && c2.hora == null && fecha === hoy()) c2.hora = horaActual(); }
+    else { c2.hora = ''; c2.segui = ''; }
+  }
+  const nuevo = Object.assign({ aulaId, fecha, estId }, actual, c2);
   dbPut('asis', asisClave(aulaId, fecha, estId), nuevo);
   dbPut('asisdia', aulaId + '|' + fecha, { aulaId, fecha, tomada: true });
   sincronizarCitacion(nuevo);
-  if (cambios.e && cambios.e !== actual.e && typeof revisarFaltas === 'function') revisarFaltas(aulaId, estId);
+  sincronizarIncidencia(nuevo);
+  if (c2.e && c2.e !== actual.e && typeof revisarFaltas === 'function') revisarFaltas(aulaId, estId);
   return nuevo;
 }
 function asistenciaTomada(aulaId, fecha) { return !!dbGet('asisdia', aulaId + '|' + fecha); }
@@ -832,16 +942,43 @@ function proximaCita(fecha) {
   do { d.setDate(d.getDate() + 1); } while (d.getDay() !== dia);
   return fechaISO(d);
 }
-function sincronizarCitacion(a) {
-  const id = asisClave(a.aulaId, a.fecha, a.estId);
-  const cit = dbGet('cit', id);
-  if (a.cond === 'C') {
-    const base = cit || { creada: Date.now(), numero: siguienteNumeroCitacion(a.aulaId, a.fecha) };
-    dbPut('cit', id, Object.assign({}, base, { aulaId: a.aulaId, estId: a.estId, fecha: a.fecha, desc: a.desc || '', cita: (cit && cit.cita) || proximaCita(a.fecha) }));
-  } else if (cit && !cit.enviada) {
-    dbDel('cit', id);
-  }
+/* Motivos de citación (2.7.6): conducta C · cada 2.ª conducta B del bimestre (B2) · desde la 2.ª incidencia del bimestre, SN o NC (INC).
+   Se recalculan para todo el bimestre del estudiante cada vez que cambia su asistencia o su conducta. */
+function motivosCitacionBim(aulaId, estId, bim) {
+  const regs = registrosAsistencia(a => a.aulaId === aulaId && a.estId === estId && bimestreDe(a.fecha) === bim).sort((x, y) => x.fecha.localeCompare(y.fecha));
+  let nB = 0, nI = 0; const m = new Map();
+  regs.forEach(a => {
+    const l = [];
+    if (a.cond === 'C') l.push('C');
+    if (a.cond === 'B') { nB++; if (nB % 2 === 0) l.push('B2'); }
+    if (esIncidencia(a.e)) { nI++; if (nI >= 2) l.push('INC'); }
+    if (l.length) m.set(a.fecha, { motivos: l, a });
+  });
+  return m;
 }
+function recalcularCitaciones(aulaId, estId, bim) {
+  const quiere = motivosCitacionBim(aulaId, estId, bim);
+  dbList('cit').filter(c => c.aulaId === aulaId && c.estId === estId && bimestreDe(c.fecha) === bim && !c.enviada && !quiere.has(c.fecha)).forEach(c => dbDel('cit', c.id));
+  quiere.forEach((q, fecha) => {
+    const id = asisClave(aulaId, fecha, estId); const cit = dbGet('cit', id);
+    if (cit && cit.enviada) return;
+    // Una citación quitada a mano (por conducta B o incidencias) no vuelve a aparecer; la conducta C siempre cita
+    const anulada = !!(cit && cit.anulada && !q.motivos.includes('C'));
+    const base = cit || { creada: Date.now(), numero: siguienteNumeroCitacion(aulaId, fecha) };
+    const nuevo = Object.assign({}, base, { aulaId, estId, fecha, motivos: q.motivos, desc: q.a.desc || '', cita: (cit && cit.cita) || proximaCita(fecha), anulada });
+    if (!cit || cit.desc !== nuevo.desc || String(cit.motivos || '') !== String(nuevo.motivos) || !!cit.anulada !== anulada || cit.cita !== nuevo.cita || cit.aulaId !== aulaId) dbPut('cit', id, nuevo);
+  });
+}
+function sincronizarCitacion(a) { recalcularCitaciones(a.aulaId, a.estId, bimestreDe(a.fecha)); }
+/* Incidencias (SN o NC): un registro por día para su informe al correo */
+function sincronizarIncidencia(a) {
+  const id = asisClave(a.aulaId, a.fecha, a.estId); const inc = dbGet('inc', id);
+  if (esIncidencia(a.e)) { if (!inc || (!inc.enviada && inc.tipo !== a.e)) dbPut('inc', id, Object.assign({}, inc || { creada: Date.now() }, { aulaId: a.aulaId, estId: a.estId, fecha: a.fecha, tipo: a.e })); }
+  else if (inc && !inc.enviada) dbDel('inc', id);
+}
+function incidenciasBim(aulaId, estId, bim) { return registrosAsistencia(a => a.aulaId === aulaId && a.estId === estId && esIncidencia(a.e) && bimestreDe(a.fecha) === bim).sort((x, y) => x.fecha.localeCompare(y.fecha)); }
+function numeroIncidencia(aulaId, estId, fecha) { return incidenciasBim(aulaId, estId, bimestreDe(fecha)).findIndex(a => a.fecha === fecha) + 1; }
+function conductasBim(aulaId, estId, bim, nivel) { return registrosAsistencia(a => a.aulaId === aulaId && a.estId === estId && a.cond === nivel && bimestreDe(a.fecha) === bim).sort((x, y) => x.fecha.localeCompare(y.fecha)); }
 function siguienteNumeroCitacion(aulaId, fecha) {
   // El que sigue al número más alto del año (contar las citaciones repetía números cuando se quitaba una)
   const anio = fecha.slice(0, 4);
@@ -849,7 +986,7 @@ function siguienteNumeroCitacion(aulaId, fecha) {
   const max = del.reduce((m, c) => { const x = /(\d+)\s*$/.exec(String(c.numero || '')); return Math.max(m, x ? Number(x[1]) : 0); }, del.length);
   return anio + '-' + aulaCodigo(aulaId) + '-' + String(max + 1).padStart(3, '0');
 }
-function citaciones(filtro) { return dbList('cit').filter(filtro || (() => true)).sort((a, b) => a.fecha.localeCompare(b.fecha)); }
+function citaciones(filtro) { return dbList('cit').filter(c => !c.anulada).filter(filtro || (() => true)).sort((a, b) => a.fecha.localeCompare(b.fecha)); }
 
 /* ---------- Temario ---------- */
 function unidadNum(u) { u = String(u || '').trim().toUpperCase(); const r = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 }; return r[u] || Number(u.replace(/\D/g, '')) || 0; }
@@ -980,11 +1117,13 @@ function calcularNivelClase(ses, estId, extra) {
   if (!estMatriculado(e, ses.fecha)) return { lv: null, estado: 'nomat' };
   const a = asistencia(ses.aulaId, ses.fecha, estId);
   const n = (extra && extra.nota) || nota(ses.id, estId);
-  if (a.e === 'F') { const pc = {}, po = {}; capsDe(ses).forEach(k => pc[k] = 'C'); compsDe(ses).forEach(k => po[k] = 'C'); return { lv: 'C', estado: 'falta', base: 'C', porCap: pc, porComp: po }; }
+  if (esFaltaInj(a.e)) { const pc = {}, po = {}; capsDe(ses).forEach(k => pc[k] = 'C'); compsDe(ses).forEach(k => po[k] = 'C'); return { lv: 'C', estado: 'falta', nc: a.e === 'NC', base: 'C', porCap: pc, porComp: po }; }
   if (a.e === 'J' && !n.rec) return { lv: null, estado: 'justificada', porCap: {}, porComp: {} };
+  // Salió y no regresó (SN): lo que no alcanzó a hacer cuenta C (en cotejo, «No»)
+  const cEf = a.e === 'SN' ? (ses.crit || []).map((_, i) => (n.c || [])[i] || (ses.tipo === 'cotejo' ? 'N' : 'C')) : (n.c || []);
   const valores = []; const porCapV = {}; const porCompV = {};
   (ses.crit || []).forEach((_, i) => {
-    const v = n.c[i]; let x = null;
+    const v = cEf[i]; let x = null;
     if (ses.tipo === 'cotejo') { if (v === 'S') x = 3; else if (v === 'N') x = 1; }
     else if (NIVEL_NUM[v]) x = NIVEL_NUM[v];
     if (x != null) { valores.push(x); const k = capDe(ses, i); (porCapV[k] = porCapV[k] || []).push(x); const o = compDe(ses, i); (porCompV[o] = porCompV[o] || []).push(x); }
@@ -1012,8 +1151,17 @@ function calcularNivelClase(ses, estId, extra) {
     const antes = lv;
     lv = baja(lv); Object.keys(porCap).forEach(k => porCap[k] = baja(porCap[k])); Object.keys(porComp).forEach(k => porComp[k] = baja(porComp[k]));
     motivos.push('conducta C (' + antes + '→' + lv + ')');
+  } else if (a.cond === 'B') {
+    // Conducta B (2.7.6): baja un nivel. En 2.° y 5.° no pasa de B; en los demás grados, B pasa a C
+    const aula = dbGet('aula', ses.aulaId) || {};
+    const leve = (c.gradosLeves || []).map(String).includes(String(aula.grado));
+    const baja = l => ({ AD: 'A', A: 'B', B: leve ? 'B' : 'C', C: 'C' })[l] || l;
+    const antes = lv;
+    lv = baja(lv); Object.keys(porCap).forEach(k => porCap[k] = baja(porCap[k])); Object.keys(porComp).forEach(k => porComp[k] = baja(porComp[k]));
+    if (lv !== antes) motivos.push('conducta B (' + antes + '→' + lv + ')');
   }
-  return { lv, base, estado: completo ? 'ok' : 'parcial', motivos, conducta: a.cond, porCap, porComp, baseComp };
+  if (a.e === 'SN') motivos.unshift('salió y no regresó: lo pendiente cuenta C');
+  return { lv, base, estado: completo ? 'ok' : 'parcial', motivos, conducta: a.cond, porCap, porComp, baseComp, sn: a.e === 'SN' };
 }
 
 /* ---------- Consolidados ---------- */
@@ -1060,7 +1208,7 @@ function estadisticaCriterios(cons) {
       const o = m.get(k);
       cons.ests.forEach(e => {
         const n = cons.notas.get(s.id + '|' + e.id); if (!n) return;
-        const a = asistencia(s.aulaId, s.fecha, e.id); if (a.e === 'F' || (a.e === 'J' && !n.rec)) return;
+        const a = asistencia(s.aulaId, s.fecha, e.id); if (esFaltaInj(a.e) || (a.e === 'J' && !n.rec)) return;
         const v = n.c[i];
         const lv = s.tipo === 'cotejo' ? (v === 'S' ? 'A' : v === 'N' ? 'C' : null) : (NIVEL_NUM[v] ? v : null);
         if (lv) { o[lv]++; o.total++; }
@@ -1089,8 +1237,12 @@ function alertasIntervencion(cons) {
     COMPETENCIAS.forEach(c => { if (r.comp[c.id] === 'C') out.push({ est: e, tipo: 'competencia', texto: 'En inicio (C) en ' + c.corto }); });
     const conds = registrosAsistencia(a => a.aulaId === cons.aulaId && a.estId === e.id && a.cond === 'C' && bimestreDe(a.fecha) === cons.bim).length;
     if (conds >= 2) out.push({ est: e, tipo: 'conducta', texto: conds + ' conductas C en el bimestre' });
-    const faltas = registrosAsistencia(a => a.aulaId === cons.aulaId && a.estId === e.id && a.e === 'F' && bimestreDe(a.fecha) === cons.bim).length;
+    const faltas = registrosAsistencia(a => a.aulaId === cons.aulaId && a.estId === e.id && esFaltaInj(a.e) && bimestreDe(a.fecha) === cons.bim).length;
     if (faltas >= 3) out.push({ est: e, tipo: 'faltas', texto: faltas + ' faltas sin justificar' });
+    const condB = registrosAsistencia(a => a.aulaId === cons.aulaId && a.estId === e.id && a.cond === 'B' && bimestreDe(a.fecha) === cons.bim).length;
+    if (condB >= 2) out.push({ est: e, tipo: 'conducta', texto: condB + ' conductas B en el bimestre' });
+    const incs = registrosAsistencia(a => a.aulaId === cons.aulaId && a.estId === e.id && esIncidencia(a.e) && bimestreDe(a.fecha) === cons.bim).length;
+    if (incs) out.push({ est: e, tipo: 'incidencias', texto: incs + (incs === 1 ? ' incidencia' : ' incidencias') + ' en clase (salió o no entró) en el bimestre' });
   });
   return out;
 }
@@ -1318,7 +1470,7 @@ async function sincronizar(opts) {
     if (j.papeleraOk && j.papeleraOk.length) DB.meta.colaPapelera = (DB.meta.colaPapelera || []).filter(id => !j.papeleraOk.includes(id));
     if (j.enviados && j.enviados.length) {
       DB.meta.colaCorreo = (DB.meta.colaCorreo || []).filter(m => !j.enviados.includes(m.id));
-      j.enviados.forEach(id => (id.split(',')).forEach(cid => { ['cit', 'inf'].forEach(t => { const x = dbGet(t, cid); if (x && !x.enviada) dbPut(t, cid, Object.assign({}, x, { enviada: Date.now() })); }); }));
+      j.enviados.forEach(id => (id.split(',')).forEach(cid => { if (cid.startsWith('inc:')) { const k = cid.slice(4); const x = dbGet('inc', k); if (x && !x.enviada) dbPut('inc', k, Object.assign({}, x, { enviada: Date.now() })); return; } ['cit', 'inf'].forEach(t => { const x = dbGet(t, cid); if (x && !x.enviada) dbPut(t, cid, Object.assign({}, x, { enviada: Date.now() })); }); }));
     }
     SYNC.error = null; guardarMeta(); await idbVaciar();
     SYNC.enCurso = false; avisarCambio();
@@ -1377,10 +1529,30 @@ function wP(runs, o) {
   if (o.salto) pr += '<w:pageBreakBefore/>';
   return '<w:p>' + (pr ? '<w:pPr>' + pr + '</w:pPr>' : '') + (Array.isArray(runs) ? runs.join('') : runs) + '</w:p>';
 }
+/* Motivo y antecedentes de una citación (2.7.6: conducta C, 2.ª conducta B, incidencias) */
+function motivoCitacionLargo(cit) {
+  const bim = bimestreDe(cit.fecha); const mot = cit.motivos || ['C']; const partes = [];
+  if (mot.includes('C')) partes.push('calificativo de conducta C en la clase');
+  if (mot.includes('B2')) { const bs = conductasBim(cit.aulaId, cit.estId, bim, 'B').filter(a => a.fecha <= cit.fecha); partes.push('segunda conducta B del bimestre (' + bs.slice(-2).map(a => fechaCorta(a.fecha)).join(' y ') + ')'); }
+  if (mot.includes('INC')) { const is = incidenciasBim(cit.aulaId, cit.estId, bim).filter(a => a.fecha <= cit.fecha); partes.push(is.length + '.ª incidencia del bimestre: ' + is.map(a => (a.e === 'SN' ? 'salió de clase y no regresó' : 'no entró a clase') + ' (' + fechaCorta(a.fecha) + ')').join('; ')); }
+  return partes.join('; ') + '.';
+}
+function motivoCitacionCorto(c) { return (c.motivos || ['C']).map(m => m === 'C' ? 'conducta C' : m === 'B2' ? '2.ª conducta B' : 'incidencias').join(' + '); }
+function antecedentesCitacion(cit) {
+  const bim = bimestreDe(cit.fecha); const antes = a => a.fecha < cit.fecha;
+  const c = conductasBim(cit.aulaId, cit.estId, bim, 'C').filter(antes), b = conductasBim(cit.aulaId, cit.estId, bim, 'B').filter(antes);
+  const inc = incidenciasBim(cit.aulaId, cit.estId, bim).filter(antes);
+  const segui = { conversacion: 'conversó con el docente', psicologia: 'derivado a psicología', tutoria: 'derivado a tutoría' };
+  const l = [];
+  if (c.length) l.push(c.length + ' conducta(s) C: ' + c.map(a => fechaCorta(a.fecha)).join(', '));
+  if (b.length) l.push(b.length + ' conducta(s) B: ' + b.map(a => fechaCorta(a.fecha)).join(', '));
+  if (inc.length) l.push(inc.length + ' incidencia(s): ' + inc.map(a => (a.e === 'SN' ? 'salió y no regresó' : 'no entró') + ' el ' + fechaCorta(a.fecha) + (segui[a.segui] ? ' (' + segui[a.segui] + ')' : '')).join(', '));
+  return l.length ? l.join('; ') + '.' : 'ninguno.';
+}
 function citacionParrafos(cit, primera) {
   const c = cfg();
   const est = Object.assign({ id: cit.estId }, dbGet('est', cit.estId) || { ap: '—', no: '' });
-  const antecedentes = registrosAsistencia(a => a.estId === cit.estId && a.cond === 'C' && a.fecha < cit.fecha && bimestreDe(a.fecha) === bimestreDe(cit.fecha));
+  const antecedentes = antecedentesCitacion(cit);
   const p = [];
   p.push(wP([wRun((c.colegio || 'I.E. [NOMBRE DEL COLEGIO]'), { b: true, sz: 24 }), wRun('     Citación N.° ' + cit.numero, { sz: 20 })], { lineaAbajo: true, after: 240, salto: !primera }));
   p.push(wP(wRun('Área de ' + (c.area || 'Inglés') + ' · Nivel Secundaria', { sz: 20 }), { after: 240 }));
@@ -1388,9 +1560,9 @@ function citacionParrafos(cit, primera) {
   p.push(wP([wRun('Señor(a) padre, madre o apoderado(a) del estudiante '), wRun(est.ap.toUpperCase() + ', ' + est.no, { b: true }), wRun(', de '), wRun(aulaNombre(cit.aulaId).replace('.° ', '.° grado, sección '), { b: true }), wRun(':')], { after: 200 }));
   p.push(wP([wRun('Por medio de la presente se le cita a la Institución Educativa el día '), wRun(fechaLarga(cit.cita), { b: true }), wRun(', de '), wRun(c.hora || '9:00 a 9:45 a. m.', { b: true }), wRun(', en '), wRun(c.lugar || '[LUGAR]', { b: true }), wRun(', para conversar sobre la conducta de su menor hijo(a) durante la clase de ' + (c.area || 'Inglés') + '.')], { after: 240 }));
   p.push(wP([wRun('Fecha del hecho: ', { b: true }), wRun(fechaLarga(cit.fecha))], { borde: true, after: 0 }));
-  p.push(wP([wRun('Calificativo de conducta: ', { b: true }), wRun('C')], { borde: true, after: 0 }));
+  p.push(wP([wRun('Motivo: ', { b: true }), wRun(motivoCitacionLargo(cit))], { borde: true, after: 0 }));
   p.push(wP([wRun('Descripción: ', { b: true }), wRun(cit.desc || 'Sin descripción registrada.')], { borde: true, after: 0 }));
-  p.push(wP([wRun('Antecedentes en el bimestre: ', { b: true }), wRun(antecedentes.length ? antecedentes.length + ' conducta(s) C anterior(es): ' + antecedentes.map(a => fechaCorta(a.fecha)).join(', ') : 'ninguno.')], { borde: true, after: 300 }));
+  p.push(wP([wRun('Antecedentes en el bimestre: ', { b: true }), wRun(antecedentes)], { borde: true, after: 300 }));
   p.push(wP(wRun('Su presencia es importante para acordar juntos acciones que apoyen el aprendizaje y la convivencia de su hijo(a).'), { after: 200 }));
   p.push(wP(wRun('Atentamente,'), { after: 1400 }));
   p.push(wP(wRun('______________________________          ______________________________'), { after: 0 }));
@@ -1565,17 +1737,17 @@ function exportarRegistroExcel(aulaId, bim) {
   const est = estadisticaCriterios(cons).sort((a, b) => b.bajo - a.bajo);
   const fe = [['Competencia', 'Capacidad', 'Criterio', 'AD', 'A', 'B', 'C', 'Total', '% en B o C']].concat(est.map(o => [COMP[o.comp].corto, CAP[o.cap].nombre, o.texto, o.AD, o.A, o.B, o.C, o.total, Math.round(o.bajo * 100) + '%']));
   hojas.push({ nombre: 'Estadística criterios', filas: fe, anchos: [22, 40, 50, 6, 6, 6, 6, 8, 12], fijas: 3 });
-  const fa = [['N.°', 'Apellidos y nombres', 'Clases', 'Presente', 'Tardanza', 'Falta', 'Justificada', '% asistencia', 'Conducta A', 'Conducta B', 'Conducta C']];
+  const fa = [['N.°', 'Apellidos y nombres', 'Clases', 'Presente', 'Tardanza', 'Falta', 'Justificada', 'Salió y no regresó (SN)', 'No entró (NC)', '% asistencia', 'Conducta AD', 'Conducta A', 'Conducta B', 'Conducta C']];
   cons.ests.forEach((e, i) => {
     const d = datosAsistencia(aulaId, e.id, bim);
-    fa.push([i + 1, nombreEst(e), d.total, d.P, d.T, d.F, d.J, d.pct + '%', d.regs.filter(a => a.cond === 'A').length, d.regs.filter(a => a.cond === 'B').length, d.regs.filter(a => a.cond === 'C').length]);
+    fa.push([i + 1, nombreEst(e), d.total, d.P, d.T, d.F, d.J, d.SN, d.NC, d.pct + '%'].concat(COND_COD.map(k => d.regs.filter(a => a.cond === k).length)));
   });
-  hojas.push({ nombre: 'Asistencia y conducta', filas: fa, anchos: [5, 34, 8, 10, 10, 8, 11, 12, 11, 11, 11] });
+  hojas.push({ nombre: 'Asistencia y conducta', filas: fa, anchos: [5, 34, 8, 10, 10, 8, 11, 12, 12, 12, 12, 11, 11, 11] });
   // Asistencia día por día, con el número de clase y las fichas o rúbricas de cada fecha (igual que el Registro de asistencia)
   const dias = diasDeClase(aulaId).filter(f => bimestreDe(f) === bim);
   const fd = [['N.°', 'Apellidos y nombres', 'Situación'].concat(dias.map(f => fechaCorta(f) + (claseDeFecha(aulaId, f) ? ' · Clase ' + claseDeFecha(aulaId, f) : '') + (fichasDeFecha(aulaId, f) ? ' (' + fichasDeFecha(aulaId, f) + ')' : ' (sin ficha)')))];
   estudiantes(aulaId, { incluirRetirados: true }).forEach((e, i) => {
-    fd.push([i + 1, nombreEst(e), ESTADOS[estadoEst(e)]].concat(dias.map(f => (e.ingreso && f < e.ingreso) ? '' : (e.retiro && f >= e.retiro) ? '—' : (a => a.e + (a.cond === 'C' ? ' · cond. C' : ''))(asistencia(aulaId, f, e.id)))));
+    fd.push([i + 1, nombreEst(e), ESTADOS[estadoEst(e)]].concat(dias.map(f => (e.ingreso && f < e.ingreso) ? '' : (e.retiro && f >= e.retiro) ? '—' : (a => a.e + (a.cond ? ' · cond. ' + a.cond : ''))(asistencia(aulaId, f, e.id)))));
   });
   hojas.push({ nombre: 'Asistencia por fecha', filas: fd, anchos: [5, 34, 12].concat(dias.map(() => 16)), fijas: 3 });
   return XL.descargar(hojas, 'Registro-' + aulaCodigo(aulaId) + '-Bimestre-' + romano(bim) + '-' + hoy() + '.xlsx');
@@ -2001,8 +2173,10 @@ function htmlEstado() {
 }
 function cabecera(o) {
   o = o || {};
+  const r = typeof regresoActual === 'function' ? regresoActual() : null;   // se llegó desde otra pantalla: volver allí, al mismo lugar
   return '<header class="cab' + (o.azul ? ' azul' : '') + '">' +
-    (o.atras ? '<a class="btn-ico" href="' + o.atras + '" aria-label="Volver">' + ICO.atras + '</a>' : '<div class="logo" aria-hidden="true"></div>') +
+    (r ? '<button class="btn-volver" data-act="regresar" aria-label="Volver a ' + esc(r.etiqueta) + '" title="Volver a ' + esc(r.etiqueta) + '">' + ICO.atras + '<span>' + esc(r.etiqueta) + '</span></button>' :
+      o.atras ? '<a class="btn-ico" href="' + o.atras + '" aria-label="Volver">' + ICO.atras + '</a>' : '<div class="logo" aria-hidden="true"></div>') +
     '<div class="cab-tit"><b>' + esc(o.titulo || 'Registro Auxiliar') + '</b>' + (o.sub ? '<span>' + esc(o.sub) + '</span>' : '') + '</div>' +
     (o.medio || '') + '<div class="esp"></div>' + htmlEstado() + (o.der || '') + '</header>';
 }
@@ -2048,31 +2222,36 @@ function render(opts) {
   const clave = location.hash;
   const nueva = clave !== UI.ultimaRuta; UI.ultimaRuta = clave;
   const scroll = window.scrollY;
+  const volver = typeof prepararRegreso === 'function' ? prepararRegreso(clave, nueva) : null;   // ¿se vuelve a una pantalla de la que se salió con «Volver»?
   let html;
   if (!UI.sesionAbierta) html = vistaIngreso();
   else {
     const v = VISTAS[partes[0] || 'inicio'] || VISTAS.inicio;
     try { html = v(partes, params); } catch (e) { console.error(e); html = cabecera({ atras: '#/' }) + '<main class="pag"><div class="aviso rojo">Ocurrió un error al mostrar esta pantalla: ' + esc(e.message) + '</div></main>'; }
   }
-  if (nueva && !opts.mantener) { UI.fichaX = 0; UI.asisX = 0; }
+  if (nueva && !opts.mantener) { UI.fichaX = 0; UI.asisX = 0; UI.tablaX = 0; }
   if (nueva && document.getElementById('vistaEst')) cerrarVistaEstudiante(true);
   app.innerHTML = html;
   ajustarEspaciosFicha(app);   // espacio al final de la ficha (antes de recuperar la posición)
   const fc = app.querySelector('.ficha-cuerpo');
   if (fc && UI.fichaX) { fc.scrollLeft = UI.fichaX; const cab = app.querySelector('.ficha-cab'); if (cab) cab.scrollLeft = fc.scrollLeft; }
-  const ac = app.querySelector('.asis-caja'); if (ac && UI.asisX) ac.scrollLeft = UI.asisX;
+  const tc = app.querySelector('.tabla-caja.fija.lista'); if (tc && UI.tablaX) { tc.scrollLeft = UI.tablaX; const cab = tc.parentNode.querySelector('.reg-cab'); if (cab) cab.scrollLeft = tc.scrollLeft; }
+  const ac = app.querySelector('.asis-caja'); if (ac && UI.asisX) { ac.scrollLeft = UI.asisX; const cab = app.querySelector('.asis-cab'); if (cab) cab.scrollLeft = ac.scrollLeft; }
   if (nueva && !opts.mantener) {
     window.scrollTo(0, 0);
     const f = app.querySelector('[data-foco]');
     if (f) setTimeout(() => f.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
   } else window.scrollTo(0, scroll);
+  if (volver) { restaurarPosicion(volver.pos); if (volver.celda) marcarCelda(volver.celda); }
+  if (UI.resaltarEst && clave.startsWith('#/ses/')) { const est = UI.resaltarEst; UI.resaltarEst = null; resaltarFila(est); }
   if (UI.despues) { const f = UI.despues; UI.despues = null; f(); }
 }
 function ir(h) { if (location.hash === h) render(); else location.hash = h; }
 
 /* Ficha y rúbrica: la cabecera de columnas se desplaza junto con las filas */
 document.addEventListener('scroll', e => {
-  const t = e.target; if (t.classList && t.classList.contains('asis-caja')) { UI.asisX = t.scrollLeft; return; }
+  const t = e.target; if (t.classList && t.classList.contains('tabla-caja')) { const cab = t.parentNode.querySelector('.reg-cab'); if (cab) { cab.scrollLeft = t.scrollLeft; UI.tablaX = t.scrollLeft; } return; }
+  if (t.classList && t.classList.contains('asis-caja')) { UI.asisX = t.scrollLeft; const cab = t.parentNode.querySelector('.asis-cab'); if (cab) cab.scrollLeft = t.scrollLeft; return; }
   if (!t.classList || !t.classList.contains('ficha-cuerpo')) return;
   UI.fichaX = t.scrollLeft; const cab = t.parentNode.querySelector('.ficha-cab'); if (cab) cab.scrollLeft = t.scrollLeft;
 }, true);
@@ -2279,16 +2458,17 @@ VISTAS.aula = (p) => {
   if (sub === 'materiales') return vistaMaterialesHoy(aulaId);
   const f = hoy(); const bim = bimestreDe(f);
   const ests = estudiantes(aulaId).filter(e => estMatriculado(e, f));
-  let P = 0, F = 0, J = 0, T = 0, C = 0;
-  ests.forEach(e => { const x = asistencia(aulaId, f, e.id); if (x.e === 'F') F++; else if (x.e === 'J') J++; else if (x.e === 'T') T++; else P++; if (x.cond === 'C') C++; });
+  let P = 0, F = 0, J = 0, T = 0, C = 0, SN = 0, NC = 0;
+  ests.forEach(e => { const x = asistencia(aulaId, f, e.id); if (x.e === 'F') F++; else if (x.e === 'NC') NC++; else if (x.e === 'J') J++; else if (x.e === 'T') T++; else if (x.e === 'SN') SN++; else P++; if (x.cond === 'C') C++; });
   const sesHoy = sesionesAula(aulaId, bim).filter(s => s.fecha === f);
   const cits = citaciones(c => c.aulaId === aulaId && c.fecha === f);
   const tomada = asistenciaTomada(aulaId, f);
   const infs = informes(i => i.aulaId === aulaId && !i.enviada);
+  const incsP = dbList('inc').filter(i => i.aulaId === aulaId && !i.enviada);
   const m = (h, k, t, d, cls) => '<a class="mosaico ' + (cls || '') + '" href="' + h + '" style="text-decoration:none"><span class="k">' + k + '</span><span><b>' + t + '</b><span class="d">' + d + '</span></span></a>';
   return cabecera({ atras: '#/', titulo: aulaNombre(aulaId), sub: ests.length + ' estudiantes · ' + cfg().area }) +
     '<main class="pag"><div class="tarjeta fila" style="gap:24px"><div class="col" style="gap:2px"><span class="muted peq">Hoy</span><b style="font-size:20px">' + esc(fechaMedia(f)) + (sesHoy.length ? ' · Clase ' + numeroClase(sesHoy[0]) : '') + '</b></div>' +
-    '<div class="fila" style="gap:18px;font-size:17px"><span><b style="color:var(--acento)">' + P + '</b> presentes</span><span><b style="color:var(--tarde)">' + T + '</b> tardanzas</span><span><b style="color:var(--peligro)">' + F + '</b> faltas</span><span><b style="color:var(--aviso-t)">' + J + '</b> justificadas</span><span><b style="color:var(--peligro)">' + C + '</b> conducta C</span></div>' +
+    '<div class="fila" style="gap:18px;font-size:17px"><span><b style="color:var(--acento)">' + P + '</b> presentes</span><span><b style="color:var(--tarde)">' + T + '</b> tardanzas</span><span><b style="color:var(--peligro)">' + F + '</b> faltas</span><span><b style="color:var(--aviso-t)">' + J + '</b> justificadas</span>' + (SN ? '<span><b style="color:#b45309">' + SN + '</b> salió</span>' : '') + (NC ? '<span><b style="color:#7f1d1d">' + NC + '</b> no entró</span>' : '') + '<span><b style="color:var(--peligro)">' + C + '</b> conducta C</span></div>' +
     '<div class="esp" style="flex:1"></div><span class="etiqueta ' + (tomada ? 'verde' : '') + '">' + (tomada ? 'Asistencia tomada' : 'Asistencia sin tomar') + '</span></div>' +
     '<div class="grid-3">' +
     m('#/aula/' + aulaId + '/asistencia', 'Paso 1', 'Asistencia', 'Controla quién aparece en las fichas de hoy. Conducta y citaciones.', 'prim') +
@@ -2300,38 +2480,53 @@ VISTAS.aula = (p) => {
     m('#/citaciones?aula=' + aulaId, 'Conducta', cits.length ? cits.length + (cits.length > 1 ? ' citaciones' : ' citación') + ' hoy' : 'Citaciones', cits.length ? (cits.every(c => c.enviada) ? 'Ya enviadas a tu correo.' : 'Se envían a tu correo al cerrar la clase.') : 'Historial de citaciones de la sección.', cits.length ? 'avi' : '') +
     m('#/informes?aula=' + aulaId, 'Inasistencia', infs.length ? infs.length + ' informe' + (infs.length > 1 ? 's' : '') + ' por enviar' : 'Informes de inasistencia', infs.length ? 'Estudiantes no activos o con 2+ faltas seguidas. Se envían al cerrar la clase.' : 'No activos en la nómina y 2 o más faltas seguidas.', infs.length ? 'avi' : '') +
     m('#/aula/' + aulaId + '/registros/asistencia', 'Consultar', 'Registro de asistencia', 'Todas las asistencias, faltas, tardanzas y estados del bimestre. Solo lectura.') +
-    '</div>' + ((cits.length && cits.some(c => !c.enviada)) || infs.length ? '<button class="btn prim" data-act="cerrarClase" data-aula="' + aulaId + '" style="align-self:flex-start">Cerrar la clase de hoy y enviar ' + (cits.some(c => !c.enviada) && infs.length ? 'citaciones e informes' : infs.length ? 'informes' : 'citaciones') + '</button>' : '') + '</main>';
+    '</div>' + ((cits.length && cits.some(c => !c.enviada)) || infs.length || incsP.length ? '<button class="btn prim" data-act="cerrarClase" data-aula="' + aulaId + '" style="align-self:flex-start">Cerrar la clase de hoy y enviar ' + (cits.some(c => !c.enviada) && (infs.length || incsP.length) ? 'citaciones e informes' : infs.length || incsP.length ? 'informes' : 'citaciones') + '</button>' : '') + '</main>';
 };
 
 /* ---------- Asistencia y conducta ---------- */
 function vistaAsistencia(aulaId) {
   const f = UI.params.f || hoy();
   const ests = estudiantes(aulaId).filter(e => estMatriculado(e, f));
+  const cuenta = { P: 0, T: 0, F: 0, J: 0, SN: 0, NC: 0 };
   const filas = ests.map((e, i) => {
-    const a = asistencia(aulaId, f, e.id);
-    const cit = dbGet('cit', asisClave(aulaId, f, e.id));
-    const nota = a.e === 'F' ? '<small>Falta · no aparece en las fichas de este día</small>' : a.e === 'J' ? '<small class="j">Justificada · aparece bloqueado, se puede recuperar la nota</small>' : a.e === 'T' ? '<small class="t">Tardanza · se evalúa normalmente</small>' : '';
-    const notaC = a.cond === 'C' ? '<small>Conducta C' + (cit ? ' · citación para el ' + fechaMedia(cit.cita) + (cit.enviada ? ' · enviada' : '') : '') + '</small>' : '';
-    const segA = ['P', 'T', 'F', 'J'].map(k => '<button class="' + (a.e === k ? 'on-' + k : '') + '" data-act="marcarAsis" data-aula="' + aulaId + '" data-f="' + f + '" data-est="' + e.id + '" data-v="' + k + '" aria-pressed="' + (a.e === k) + '" aria-label="' + ({ P: 'Presente', T: 'Tardanza', F: 'Falta', J: 'Justificada' })[k] + '">' + k + '</button>').join('');
-    const segC = ['A', 'B', 'C'].map(k => '<button class="' + (a.cond === k ? 'on-' + k : '') + '" data-act="marcarCond" data-aula="' + aulaId + '" data-f="' + f + '" data-est="' + e.id + '" data-v="' + k + '" aria-pressed="' + (a.cond === k) + '" aria-label="Conducta ' + k + '">' + k + '</button>').join('');
-    return '<div class="asis-row ' + a.e + (a.cond === 'C' ? ' cC' : '') + '"><span class="num muted">' + (i + 1) + '</span><span class="fn"><b style="font-size:17px">' + esc(nombreEst(e)) + '</b>' + nota + notaC + '</span>' +
+    const a = asistencia(aulaId, f, e.id); cuenta[a.e] = (cuenta[a.e] || 0) + 1;
+    const cit = citaciones(c => c.aulaId === aulaId && c.estId === e.id && c.fecha === f)[0]; const mot = cit ? (cit.motivos || ['C']) : [];
+    const nota = a.e === 'F' ? '<small>Falta · no aparece en las fichas de este día</small>' : a.e === 'J' ? '<small class="j">Justificada · aparece bloqueado, se puede recuperar la nota</small>' : a.e === 'T' ? '<small class="t">Tardanza · se evalúa normalmente</small>' :
+      a.e === 'SN' ? '<small class="sn">Salió y no regresó' + (a.hora ? ' · ' + horaBonita(a.hora) : '') + ' · lo pendiente cuenta C</small>' : a.e === 'NC' ? '<small>No entró a clase · cuenta como falta (C)' + (a.hora ? ' · ' + horaBonita(a.hora) : '') + '</small>' : '';
+    const notaC = a.cond === 'C' ? '<small>Conducta C' + (cit ? ' · citación para el ' + fechaMedia(cit.cita) + (cit.enviada ? ' · enviada' : '') : '') + '</small>' :
+      a.cond === 'B' ? '<small class="b">Conducta B · baja un nivel' + (mot.includes('B2') ? ' · 2.ª del bimestre: citación para el ' + fechaMedia(cit.cita) : '') + '</small>' :
+      a.cond === 'AD' ? '<small class="ad">★ Conducta destacada</small>' : '';
+    const notaI = mot.includes('INC') && !mot.includes('C') && !mot.includes('B2') ? '<small>Citación por incidencias para el ' + fechaMedia(cit.cita) + (cit.enviada ? ' · enviada' : '') + '</small>' : '';
+    const segA = ASIS_COD.map(k => '<button class="' + (a.e === k ? 'on-' + k : '') + '" data-act="marcarAsis" data-aula="' + aulaId + '" data-f="' + f + '" data-est="' + e.id + '" data-v="' + k + '" aria-pressed="' + (a.e === k) + '" aria-label="' + ASIS_NOM[k] + '" title="' + ASIS_NOM[k] + '">' + k + '</button>').join('');
+    const segC = COND_COD.map(k => '<button class="' + (a.cond === k ? 'on-' + k : '') + '" data-act="marcarCond" data-aula="' + aulaId + '" data-f="' + f + '" data-est="' + e.id + '" data-v="' + k + '" aria-pressed="' + (a.cond === k) + '" aria-label="Conducta ' + k + '" title="Conducta: ' + esc(COND_NOM[k]) + '">' + k + '</button>').join('');
+    return '<div class="asis-row ' + a.e + (a.cond === 'C' ? ' cC' : a.cond === 'B' ? ' cB' : '') + '" data-fila="' + e.id + '"><span class="num muted">' + (i + 1) + '</span><span class="fn"><b style="font-size:17px">' + esc(nombreEst(e)) + '</b>' + nota + notaC + notaI + '</span>' +
       '<span class="fila-ctrl"><span class="seg" role="group" aria-label="Asistencia">' + segA + '</span></span>' +
-      '<span class="cond-g"><span class="seg mini" role="group" aria-label="Conducta">' + segC + '</span><button class="obs-btn' + (a.desc ? ' tiene' : '') + '" data-act="descCond" data-aula="' + aulaId + '" data-f="' + f + '" data-est="' + e.id + '" aria-label="Anotar conducta">' + ICO.lapiz + '</button></span></div>';
+      '<span class="cond-g"><span class="seg mini" role="group" aria-label="Conducta">' + segC + '</span><button class="obs-btn' + (a.desc ? ' tiene' : '') + '" data-act="panelDia" data-aula="' + aulaId + '" data-f="' + f + '" data-est="' + e.id + '" aria-label="Anotar qué pasó" title="Anotar qué pasó">' + ICO.lapiz + '</button></span></div>';
   }).join('');
-  return cabecera({ atras: '#/aula/' + aulaId, titulo: aulaNombre(aulaId) + ' · Asistencia', der: '<label class="oculto" for="fasis">Fecha</label><input id="fasis" type="date" class="inp" style="width:auto;min-height:44px;font-size:16px" value="' + f + '" max="' + hoy() + '" data-cambio="fechaAsis" data-aula="' + aulaId + '">' }) +
-    '<div class="sub"><div class="fila" style="padding:10px 16px;max-width:1400px;margin:0 auto;font-size:14px;gap:18px">' +
-    '<span class="fila" style="gap:6px"><span class="lv lv-A" style="min-width:20px;height:16px;background:var(--acento)"></span>P presente: aparece en fichas</span>' +
-    '<span class="fila" style="gap:6px"><span class="lv" style="min-width:20px;height:16px;background:var(--tarde)"></span>T tardanza: aparece y se evalúa</span>' +
-    '<span class="fila" style="gap:6px"><span class="lv lv-C" style="min-width:20px;height:16px"></span>F falta: no aparece ese día (cuenta C)</span>' +
-    '<span class="fila" style="gap:6px"><span class="lv lv-B" style="min-width:20px;height:16px"></span>J justificada: bloqueado</span>' +
-    '<span class="muted">Conducta C: baja el logro del día y genera citación</span><span style="flex:1"></span>' +
+  const pl2 = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+  const resumen = [pl2(cuenta.P + cuenta.T + cuenta.SN, 'presente', 'presentes'), cuenta.T ? pl2(cuenta.T, 'tardanza', 'tardanzas') : '', cuenta.F ? pl2(cuenta.F, 'falta', 'faltas') : '', cuenta.J ? pl2(cuenta.J, 'justificada', 'justificadas') : '', cuenta.SN ? cuenta.SN + ' salió' : '', cuenta.NC ? cuenta.NC + ' no entró' : ''].filter(Boolean).join(' · ');
+  const cabT = '<div class="asis-cab" aria-hidden="true"><div class="asis-filas"><div class="asis-row asis-tit"><span class="num">N.°</span><span class="fn"><b>Estudiante · ' + ests.length + '</b><small>' + esc(resumen) + '</small></span><span class="fila-ctrl">Asistencia</span><span class="cond-g">Conducta</span></div></div></div>';
+  // Las fichas de ese día, para volver a evaluar (si no se llegó desde una de ellas)
+  const delDia = sesionesAula(aulaId).filter(s => s.fecha === f);
+  const irFichas = regresoActual() ? '' : delDia.map(s => '<a class="btn-borde btn-ficha" href="#/ses/' + s.id + '" data-act="irFichaDesdeAsis" data-ses="' + s.id + '">' + (s.tipo === 'cotejo' ? 'Cotejo' : 'Rúbrica') + ' · clase ' + numeroClase(s) + '</a>').join('');
+  const sw = (c, t) => '<span class="fila" style="gap:6px;flex-wrap:nowrap"><span class="lv" style="min-width:20px;height:16px;' + c + '"></span>' + t + '</span>';
+  return cabecera({ atras: '#/aula/' + aulaId, titulo: aulaNombre(aulaId) + ' · Asistencia', der: irFichas + '<label class="oculto" for="fasis">Fecha</label><input id="fasis" type="date" class="inp" style="width:auto;min-height:44px;font-size:16px" value="' + f + '" max="' + hoy() + '" data-cambio="fechaAsis" data-aula="' + aulaId + '">' }) +
+    '<div class="sub sub-suelta"><div class="fila asis-leyenda">' +
+    sw('background:var(--acento)', 'P presente') + sw('background:var(--tarde)', 'T tardanza: se evalúa') + sw('background:#c2410c', 'F falta: no aparece (C)') + sw('background:#e8a33a', 'J justificada: bloqueado') +
+    sw('background:#b45309', 'SN salió y no regresó: lo pendiente es C') + sw('background:#7f1d1d', 'NC no entró: falta (C)') +
+    '<span class="muted">Conducta: AD destacada · B baja un nivel · C baja más y cita a los padres</span><span style="flex:1"></span>' +
     '<button class="btn chico" data-act="todosPresentes" data-aula="' + aulaId + '" data-f="' + f + '">Todos presentes</button></div></div>' +
     '<main style="max-width:1400px;margin:0 auto;padding:16px 0 80px">' + (f !== hoy() ? '<div class="aviso" style="margin:0 16px 12px">Estás viendo el ' + esc(fechaLarga(f)) + '.</div>' : '') +
-    '<div class="asis-caja" style="background:var(--sup);border-radius:16px;margin:0 12px">' + (filas ? '<div class="asis-filas">' + filas + '</div>' : '<div class="aviso" style="margin:16px">No hay estudiantes en esta sección. Agrégalos en Ajustes.</div>') + '</div>' +
-    '<div class="fila" style="padding:16px"><a class="btn prim" href="#/aula/' + aulaId + '">Listo</a></div></main>';
+    (filas ? '<div class="asis-lista" style="--extraX:' + MEDIDAS_ASIS.extraX + 'px">' + cabT + '<div class="asis-caja"><div class="asis-filas">' + filas + '</div></div></div>'
+      : '<div class="asis-caja" style="background:var(--sup);border-radius:16px;margin:0 12px"><div class="aviso" style="margin:16px">No hay estudiantes en esta sección. Agrégalos en Ajustes.</div></div>') +
+    '<div class="fila" style="padding:16px"><a class="btn prim" href="#/aula/' + aulaId + '">Listo</a></div></main><div class="asis-fin" aria-hidden="true" style="height:' + MEDIDAS_ASIS.fin + 'px"></div>';
 }
 CAMBIO.fechaAsis = (v, d) => { if (v) ir('#/aula/' + d.aula + '/asistencia?f=' + v); };
-ACC.marcarAsis = d => { setAsistencia(d.aula, d.f, d.est, { e: d.v }); render({ mantener: true }); programarSync(); };
+ACC.marcarAsis = d => {
+  const antes = asistencia(d.aula, d.f, d.est).e;
+  setAsistencia(d.aula, d.f, d.est, { e: d.v }); render({ mantener: true }); programarSync();
+  if (esIncidencia(d.v) && antes !== d.v) abrirPanelDia(d.aula, d.f, d.est);   // SN o NC: anotar la hora, qué pasó y el seguimiento
+};
 ACC.todosPresentes = d => {
   estudiantes(d.aula).filter(e => estMatriculado(e, d.f)).forEach(e => { const a = asistencia(d.aula, d.f, e.id); if (!dbGet('asis', asisClave(d.aula, d.f, e.id))) setAsistencia(d.aula, d.f, e.id, { e: a.e }); });
   dbPut('asisdia', d.aula + '|' + d.f, { aulaId: d.aula, fecha: d.f, tomada: true });
@@ -2342,35 +2537,25 @@ ACC.marcarCond = d => {
   const nuevo = a.cond === d.v ? null : d.v;
   setAsistencia(d.aula, d.f, d.est, { cond: nuevo });
   render({ mantener: true }); programarSync();
-  if (nuevo === 'C') abrirDescConducta(d.aula, d.f, d.est);
+  if (nuevo === 'C') abrirPanelDia(d.aula, d.f, d.est);
+  else if (nuevo === 'B') { const n = conductasBim(d.aula, d.est, bimestreDe(d.f), 'B').findIndex(x => x.fecha === d.f) + 1; if (n && n % 2 === 0) toast(n + '.ª conducta B del bimestre: se citará a los padres.'); }
 };
-ACC.descCond = d => abrirDescConducta(d.aula, d.f, d.est);
-function abrirDescConducta(aulaId, f, estId) {
-  const e = dbGet('est', estId); const a = asistencia(aulaId, f, estId); const aula = dbGet('aula', aulaId);
-  const leve = (cfg().gradosLeves || []).map(String).includes(String(aula.grado));
-  const regla = leve ? 'En ' + aula.grado + '.° grado el logro de hoy baja: AD → B, A → B, B → C.' : 'En ' + aula.grado + '.° grado el logro de hoy pasa a C.';
-  UI._desc = { aulaId, f, estId };
-  abrirModal({ titulo: nombreEst(e), cuerpo:
-    '<div class="campo"><span class="etq">Conducta</span><span class="seg" role="group">' + ['A', 'B', 'C'].map(k => '<button class="' + (a.cond === k ? 'on-' + k : '') + '" data-act="descNivel" data-v="' + k + '">' + k + '</button>').join('') + '</span></div>' +
-    '<div class="campo"><label for="mtexto">Qué ocurrió (opcional)</label><textarea id="mtexto" class="inp" autofocus>' + esc(a.desc || '') + '</textarea></div>' +
-    (a.cond === 'C' ? '<div class="aviso rojo">' + regla + ' Queda en su historial de conducta.</div><div class="aviso verde">Citación en Word para el <b>' + esc(fechaLarga(proximaCita(f))) + '</b>, ' + esc(cfg().hora) + '. Se envía a tu correo al cerrar la clase.</div>' : ''),
-    pie: '<button class="btn" data-act="cerrarModal">Cancelar</button><button class="btn prim" data-act="descGuardar">Guardar conducta</button>' });
-}
-ACC.descNivel = d => { const x = UI._desc; const t = document.getElementById('mtexto').value; setAsistencia(x.aulaId, x.f, x.estId, { cond: d.v, desc: t }); abrirDescConducta(x.aulaId, x.f, x.estId); render({ mantener: true }); };
-ACC.descGuardar = () => { const x = UI._desc; setAsistencia(x.aulaId, x.f, x.estId, { desc: document.getElementById('mtexto').value.trim() }); cerrarModal(); render({ mantener: true }); programarSync(); };
+ACC.irFichaDesdeAsis = d => irConRegreso('#/ses/' + d.ses, 'Asistencia');
 
 /* ---------- Cerrar clase: citaciones al correo ---------- */
 ACC.cerrarClase = async d => {
   const aulaId = d.aula; const f = d.f || hoy();
   if (d.ses) { const s = dbGet('ses', d.ses); if (s) dbPut('ses', d.ses, Object.assign({}, s, { cerrada: Date.now() })); }
   const nInf = await encolarInformes(aulaId);
-  const n = await encolarCitacionesDelDia(aulaId, f);
-  if (!n && nInf) { avisoEnvio(nInf, 'informe(s) de inasistencia'); ir('#/informes?aula=' + aulaId); return; }
-  if (!n) { toast('Clase cerrada.'); ir('#/aula/' + aulaId); programarSync(300); return; }
-  if (!cfg().correo) { toast('Clase cerrada. Escribe tu correo en Ajustes › Datos para la citación para recibir las citaciones.', 'error'); }
-  else if (!syncConfig()) toast('Clase cerrada. Configura el respaldo en Drive para que las citaciones lleguen a tu correo; mientras, puedes descargarlas.', 'error');
-  else if (!navigator.onLine) toast('Clase cerrada. ' + n + ' citación(es) listas: se enviarán a tu correo apenas haya internet.');
-  else { toast('Enviando ' + n + ' citación(es) a tu correo…'); sincronizar().then(r => { toast(r.ok ? 'Citaciones enviadas a ' + cfg().correo + '.' : 'No se pudo enviar ahora; se reintentará solo.', r.ok ? '' : 'error'); render({ mantener: true }); }); }
+  const nInc = await encolarIncidencias(aulaId);
+  const nCit = await encolarCitacionesDelDia(aulaId, f);
+  if (!nCit && !nInc && nInf) { avisoEnvio(nInf, 'informe(s) de inasistencia'); ir('#/informes?aula=' + aulaId); return; }
+  if (!nCit && !nInc) { toast('Clase cerrada.'); ir('#/aula/' + aulaId); programarSync(300); return; }
+  const que = [nCit ? nCit + ' citación(es)' : '', nInc ? nInc + ' informe(s) de incidencia' : ''].filter(Boolean).join(' y ');
+  if (!cfg().correo) { toast('Clase cerrada. Escribe tu correo en Ajustes › Datos para la citación para recibir ' + que + '.', 'error'); }
+  else if (!syncConfig()) toast('Clase cerrada. Configura el respaldo en Drive para que ' + que + ' lleguen a tu correo; mientras, puedes descargarlos.', 'error');
+  else if (!navigator.onLine) toast('Clase cerrada. ' + que + ' listos: se enviarán a tu correo apenas haya internet.');
+  else { toast('Enviando ' + que + ' a tu correo…'); sincronizar().then(r => { toast(r.ok ? 'Enviado a ' + cfg().correo + ': ' + que + '.' : 'No se pudo enviar ahora; se reintentará solo.', r.ok ? '' : 'error'); render({ mantener: true }); }); }
   ir('#/citaciones?aula=' + aulaId + '&f=' + f);
 };
 
@@ -2379,20 +2564,37 @@ VISTAS.citaciones = (p, q) => {
   const lista = citaciones(c => !aulaId || c.aulaId === aulaId).reverse();
   const prox = lista.filter(c => c.cita >= f), pas = lista.filter(c => c.cita < f);
   const item = c => { const e = dbGet('est', c.estId) || { ap: '—', no: '' };
-    return '<div class="item"><span class="ini">' + iniciales(e) + '</span><span class="tx"><b>' + esc(nombreEst(e)) + ' · ' + esc(aulaNombre(c.aulaId)) + '</b><span>Hecho: ' + esc(fechaMedia(c.fecha)) + ' · Cita: ' + esc(fechaMedia(c.cita)) + ', ' + esc(cfg().hora) + '</span><span>' + esc(c.desc || 'Sin descripción') + '</span></span>' +
+    return '<div class="item"><span class="ini">' + iniciales(e) + '</span><span class="tx"><b>' + esc(nombreEst(e)) + ' · ' + esc(aulaNombre(c.aulaId)) + '</b><span>Hecho: ' + esc(fechaMedia(c.fecha)) + ' · ' + esc(motivoCitacionCorto(c)) + ' · Cita: ' + esc(fechaMedia(c.cita)) + ', ' + esc(cfg().hora) + '</span><span>' + esc(c.desc || 'Sin descripción') + '</span></span>' +
       '<span class="col" style="align-items:flex-end;gap:6px"><span class="etiqueta ' + (c.enviada ? 'verde' : '') + '">' + (c.enviada ? 'Enviada al correo' : (DB.meta.colaCorreo || []).some(m => m.id.split(',').includes(c.id)) ? 'En cola para el correo' : 'Por enviar') + '</span><span class="fila" style="gap:6px"><button class="btn chico" data-act="bajarCitacion" data-id="' + c.id + '">Descargar Word</button><button class="btn chico peligro" data-act="quitarCitacion" data-id="' + c.id + '">Quitar</button></span></span></div>'; };
   return cabecera({ atras: aulaId ? '#/aula/' + aulaId : '#/', titulo: 'Citaciones' + (aulaId ? ' · ' + aulaNombre(aulaId) : ''), sub: 'Atención a padres: ' + DIAS[cfg().diaCita] + ', ' + cfg().hora }) +
     '<main class="pag">' + (prox.length ? '<div class="fila"><h2 style="font-size:20px;flex:1">Próximas (' + prox.length + ')</h2><button class="btn" data-act="bajarCitaciones" data-aula="' + aulaId + '">Descargar todas en un Word</button></div><div class="lista">' + prox.map(item).join('') + '</div>' : '<div class="aviso verde">No hay citaciones pendientes.</div>') +
-    (aulaId && citaciones(c => c.aulaId === aulaId && c.fecha === f && !c.enviada).length ? '<button class="btn prim" data-act="cerrarClase" data-aula="' + aulaId + '" style="align-self:flex-start">Enviar las de hoy a mi correo</button>' : '') +
-    (pas.length ? '<h2 style="font-size:20px">Anteriores</h2><div class="lista">' + pas.map(item).join('') + '</div>' : '') + '</main>';
+    (aulaId && (citaciones(c => c.aulaId === aulaId && c.fecha === f && !c.enviada).length || dbList('inc').some(i => i.aulaId === aulaId && !i.enviada)) ? '<button class="btn prim" data-act="cerrarClase" data-aula="' + aulaId + '" style="align-self:flex-start">Enviar las de hoy a mi correo</button>' : '') +
+    (pas.length ? '<h2 style="font-size:20px">Anteriores</h2><div class="lista">' + pas.map(item).join('') + '</div>' : '') + listaIncidencias(aulaId) + '</main>';
 };
 ACC.quitarCitacion = d => {
   const c = dbGet('cit', d.id); if (!c) return; const e = dbGet('est', c.estId);
-  confirmar('Quitar citación', 'Se borrará la citación de ' + (e ? esc(nombreEst(e)) : 'este estudiante') + ' del ' + fechaMedia(c.fecha) + ' y su conducta de ese día volverá a la normalidad, así que su nota ya no bajará por conducta.', 'Quitar', () => {
-    const a = dbGet('asis', d.id); if (a && a.cond === 'C') dbPut('asis', d.id, Object.assign({}, a, { cond: null, desc: '' }));
-    dbDel('cit', d.id); programarSync(); toast('Citación quitada.'); render({ mantener: true });
+  const mot = c.motivos || ['C']; const soloOtros = !mot.includes('C');
+  confirmar('Quitar citación', 'Se quitará la citación de ' + (e ? esc(nombreEst(e)) : 'este estudiante') + ' del ' + fechaMedia(c.fecha) + '. ' +
+    (soloOtros ? 'No se citará a los padres por este motivo; las conductas B y las incidencias siguen registradas.' : 'Su conducta de ese día volverá a la normalidad, así que su nota ya no bajará por conducta.'), 'Quitar', () => {
+    if (mot.includes('C')) { const a = dbGet('asis', d.id); if (a && a.cond === 'C') dbPut('asis', d.id, Object.assign({}, a, { cond: null, desc: '' })); }
+    const resto = mot.filter(m => m !== 'C');
+    if (resto.length) dbPut('cit', d.id, Object.assign({}, dbGet('cit', d.id), { anulada: true })); else dbDel('cit', d.id);
+    recalcularCitaciones(c.aulaId, c.estId, bimestreDe(c.fecha));
+    programarSync(); toast('Citación quitada.'); render({ mantener: true });
   }, true);
 };
+/* Incidencias del bimestre (salió y no regresó / no entró) con su seguimiento */
+function listaIncidencias(aulaId) {
+  const bim = bimestreDe(hoy());
+  const l = incidencias(i => (!aulaId || i.aulaId === aulaId) && bimestreDe(i.fecha) === bim);
+  if (!l.length) return '';
+  return '<h2 style="font-size:20px">Incidencias del bimestre (' + l.length + ')</h2><p class="muted peq" style="margin:0">Salió de clase sin regresar (SN) o no entró a clase (NC). La 1.ª del bimestre te llega al correo con los pasos sugeridos; desde la 2.ª, se cita a los padres.</p><div class="lista">' +
+    l.map(i => { const a = asistencia(i.aulaId, i.fecha, i.estId); const e = dbGet('est', i.estId) || { ap: '—', no: '' }; const n = Math.max(1, numeroIncidencia(i.aulaId, i.estId, i.fecha)); const tipo = esIncidencia(a.e) ? a.e : i.tipo;
+      return '<div class="item"><span class="ini">' + iniciales(e) + '</span><span class="tx"><b>' + esc(nombreEst(e)) + ' · ' + esc(aulaNombre(i.aulaId)) + '</b><span>' + esc(fechaMedia(i.fecha)) + (a.hora ? ' · ' + horaBonita(a.hora) : '') + ' · ' + esc(hechoIncidencia(tipo)) + ' · ' + n + '.ª del bimestre</span><span>Seguimiento: ' + esc(SEGUI[a.segui] || 'pendiente') + '</span></span>' +
+        '<span class="col" style="align-items:flex-end;gap:6px"><span class="etiqueta ' + (i.enviada ? 'verde' : '') + '">' + (i.enviada ? 'Informe enviado' : (DB.meta.colaCorreo || []).some(m => m.id.split(',').includes('inc:' + i.id)) ? 'En cola para el correo' : 'Informe por enviar') + '</span>' +
+        '<span class="fila" style="gap:6px"><button class="btn chico" data-act="panelDia" data-aula="' + i.aulaId + '" data-f="' + i.fecha + '" data-est="' + i.estId + '">Seguimiento</button><button class="btn chico" data-act="bajarIncidencia" data-id="' + i.id + '">Word</button></span></span></div>'; }).join('') + '</div>';
+}
+ACC.bajarIncidencia = d => descargarIncidencia(Object.assign({ id: d.id }, dbGet('inc', d.id)));
 ACC.bajarCitacion = d => descargarCitacion(Object.assign({ id: d.id }, dbGet('cit', d.id)));
 ACC.bajarCitaciones = d => { const f = hoy(); descargarCitaciones(citaciones(c => c.cita >= f && (!d.aula || c.aulaId === d.aula)), 'Citaciones-' + (d.aula ? aulaCodigo(d.aula) + '-' : '') + hoy() + '.docx'); };
 
@@ -2441,7 +2643,8 @@ VISTAS.ses = (p) => {
   const esCot = s.tipo === 'cotejo';
   const gruposF = gruposClase(s.aulaId, s.fecha).filter(g => (g.est || []).length);   // solo los que tienen integrantes
   const fld = (act, etq, val, vacio, req) => '<button class="fld' + (val ? '' : ' vacio') + (req && !val ? ' req' : '') + '" data-act="' + act + '" data-ses="' + s.id + '"><span class="fl">' + etq + ' ▾</span><span class="fv">' + esc(val || vacio) + '</span></button>';
-  const cabF = '<section class="cabficha"><div class="g">' +
+  const plegada = !!DB.meta.datosPlegados && (s.crit || []).length > 0;
+  const cabF = '<section class="cabficha' + (plegada ? ' plegada' : '') + '"><div class="g">' +
     '<div class="fld"><span class="fl">Clase</span><span class="fv" style="font-weight:700">' + numeroClase(s) + '</span></div>' +
     '<button class="fld" data-act="cambiarFecha" data-ses="' + s.id + '"><span class="fl">Fecha ▾</span><span class="fv">' + fechaCorta(s.fecha) + '/' + s.fecha.slice(0, 4) + '</span></button>' +
     fld('elegirTema', 'Tema', tema ? tema.nombre : '', 'Elegir tema…', true) +
@@ -2449,31 +2652,32 @@ VISTAS.ses = (p) => {
     fld('editarProposito', 'Propósito', s.proposito, 'Se carga con el tema') +
     fld('elegirComp', compsDe(s).length > 1 ? 'Competencias (' + compsDe(s).length + ')' : 'Competencia', compsDe(s).length > 1 ? compsDe(s).map(o => COMP[o].corto).join(' · ') : (s.comp ? COMP[s.comp].nombre : ''), 'Elegir competencia…', true) +
     fld('elegirCap', capsDe(s).length > 1 ? 'Capacidades' : 'Capacidad', capsDe(s).length > 1 ? capsDe(s).map(k => CAP[k].nombre).join(' · ') : (s.cap ? CAP[s.cap].nombre : ''), 'Elegir capacidad…', true) + '</div>' +
-    '<div class="chips"><span class="fld" style="min-height:0;border:0;background:none;padding:0"><span class="fl">Criterios</span></span>' +
+    '<div class="chips"><span class="cab-resumen">' + esc(resumenFicha(s, tema)) + '</span><span class="fld" style="min-height:0;border:0;background:none;padding:0"><span class="fl">Criterios</span></span>' +
     (s.crit || []).map((c, i) => '<span class="chip" title="' + esc(CAP[capDe(s, i)] ? CAP[capDe(s, i)].nombre : '') + '"><b>C' + (i + 1) + '</b> ' + esc(c) + (capsDe(s).length > 1 && CAP[capDe(s, i)] ? ' <span class="muted">· ' + esc(CAP[capDe(s, i)].corto) + '</span>' : '') + '</span>').join('') +
-    '<button class="btn chico punteado" data-act="elegirCrit" data-ses="' + s.id + '">' + ((s.crit || []).length ? 'Cambiar criterios' : '+ Elegir o escribir criterios') + '</button>' + botonesGrupos(s, gruposF) + '<span style="flex:1"></span><button class="btn chico peligro" data-act="borrarFicha" data-ses="' + s.id + '">Eliminar esta ficha</button></div>' + materialesDeFicha(s, tema) + '</section>';
+    '<button class="btn chico punteado" data-act="elegirCrit" data-ses="' + s.id + '">' + ((s.crit || []).length ? 'Cambiar criterios' : '+ Elegir o escribir criterios') + '</button>' + botonesGrupos(s, gruposF) + '<button class="btn chico solo-tarjetas btn-nivel" data-act="alternarNivelFicha" aria-pressed="' + !!DB.meta.nivelOculto + '">' + (DB.meta.nivelOculto ? ICO.ojoNo + 'Mostrar el nivel' : ICO.ojo + 'Ocultar el nivel') + '</button>' + ((s.crit || []).length ? '<button class="btn chico" data-act="plegarDatos" aria-expanded="' + !plegada + '">' + (plegada ? 'Ver los datos de la clase ▾' : 'Plegar los datos ▴') + '</button>' : '') + '<span style="flex:1"></span><button class="btn chico peligro" data-act="borrarFicha" data-ses="' + s.id + '">Eliminar esta ficha</button></div>' + materialesDeFicha(s, tema) + '</section>';
   let cuerpo = '';
   if (!s.comp || !s.cap || !(s.crit || []).length) {
     cuerpo = '<div class="pag" style="padding-top:20px"><div class="aviso">Elige el tema (carga propósito, producto, competencia, capacidad y criterios) o complétalos para empezar a evaluar.</div></div>';
   } else {
     const ests = estudiantes(s.aulaId).filter(e => estMatriculado(e, s.fecha));
-    const vis = ests.filter(e => asistencia(s.aulaId, s.fecha, e.id).e !== 'F');
+    const vis = ests.filter(e => !esFaltaInj(asistencia(s.aulaId, s.fecha, e.id).e));
     const ocultos = ests.length - vis.length;
+    const noEntro = ests.filter(e => asistencia(s.aulaId, s.fecha, e.id).e === 'NC').length, faltasOc = ocultos - noEntro;
     const anchoCrit = esCot ? 104 : 170;
     const c = cfg();
     // Franja de títulos: debajo de C1, C2… va el criterio (hasta 6 palabras y 2 renglones); al tocarlo se ve completo
     const verCrit = verCriteriosCab();
     const cabRow = '<div class="frow cab-row' + (verCrit ? ' con-crit' : '') + '"><span class="fnum">N.°</span><span class="fn"><span class="fn-cab">Estudiante<button class="crit-tog" data-act="alternarCritCab" aria-pressed="' + verCrit + '">' + (verCrit ? 'Ocultar criterios' : 'Ver criterios') + '</button><br><span class="fn-cuenta">' +
-      vis.length + ' de ' + ests.length + (ocultos ? ' (' + ocultos + ' falta' + (ocultos > 1 ? 's' : '') + ' oculta' + (ocultos > 1 ? 's' : '') + ')' : '') + '</span></span></span>' +
-      '<span class="fcrits">' + s.crit.map((t, i) => '<button class="ccab" style="width:' + anchoCrit + 'px" data-act="verCriterio" data-ses="' + s.id + '" data-i="' + i + '" title="' + esc(t) + '"><b>C' + (i + 1) + '</b>' + (verCrit ? '<span class="ccab-t" data-a="' + anchoCrit + '" data-c="' + esc(t) + '">' + esc(textoCritCab(t, anchoCrit)) + '</span>' : '') + '</button>').join('') + '</span><span>Participación</span><span>Nivel</span><span>Obs.</span></div>';
+      vis.length + ' de ' + ests.length + (ocultos ? ' (' + [faltasOc ? faltasOc + ' falta' + (faltasOc > 1 ? 's' : '') + ' oculta' + (faltasOc > 1 ? 's' : '') : '', noEntro ? noEntro + ' no entró' : ''].filter(Boolean).join(' · ') + ')' : '') + '</span></span></span>' +
+      '<span class="fcrits">' + s.crit.map((t, i) => '<button class="ccab" style="width:' + anchoCrit + 'px" data-act="verCriterio" data-ses="' + s.id + '" data-i="' + i + '" title="' + esc(t) + '"><b>C' + (i + 1) + '</b>' + (verCrit ? '<span class="ccab-t" data-a="' + anchoCrit + '" data-c="' + esc(t) + '">' + esc(textoCritCab(t, anchoCrit)) + '</span>' : '') + '</button>').join('') + '</span><span>Participación</span><span><button class="nivel-tog" data-act="alternarNivelFicha" aria-pressed="' + !!DB.meta.nivelOculto + '" title="' + (DB.meta.nivelOculto ? 'Mostrar el nivel' : 'Ocultar el nivel') + '">Nivel' + (DB.meta.nivelOculto ? ICO.ojoNo : ICO.ojo) + '</button></span><span>Obs.</span></div>';
     const nombreFila = e => '<b>' + esc(nombreEst(e)) + '</b>';
-    const accionesFila = (e, todo) => '<span class="fn-acc"><button class="ver-est" data-act="verEstudiante" data-ses="' + s.id + '" data-est="' + e.id + '" title="Mostrar al estudiante su clase" aria-label="Mostrar a ' + esc(nombreEst(e)) + ' su clase">' + ICO.ojo + '</button>' + (todo || '') + '</span>';
+    const accionesFila = (e, todo) => '<span class="fn-acc"><button class="ver-est" data-act="verEstudiante" data-ses="' + s.id + '" data-est="' + e.id + '" title="Mostrar al estudiante su clase" aria-label="Mostrar a ' + esc(nombreEst(e)) + ' su clase">' + ICO.ojo + '</button><button class="ver-est dia-est" data-act="panelDia" data-aula="' + s.aulaId + '" data-f="' + s.fecha + '" data-est="' + e.id + '" title="Asistencia y conducta de hoy" aria-label="Asistencia y conducta de ' + esc(nombreEst(e)) + '">' + ICO.lista + '</button>' + (todo || '') + '</span>';
     const filaEst = e => {
       const a = asistencia(s.aulaId, s.fecha, e.id); const n = nota(s.id, e.id);
       const res = calcularNivelClase(s, e.id, { est: e, nota: n });
       const bloqueado = a.e === 'J' && !n.rec;
-      const tag = a.e === 'J' ? (n.rec ? '<small>Justificada · nota recuperada</small>' : '<small>Justificada · bloqueada</small>') : a.e === 'T' ? '<small style="color:var(--tarde)">Tardanza</small>' : '';
-      const tagC = a.cond === 'C' ? '<small class="rojo">Conducta C hoy · el logro baja</small>' : '';
+      const tag = a.e === 'J' ? (n.rec ? '<small>Justificada · nota recuperada</small>' : '<small>Justificada · bloqueada</small>') : a.e === 'T' ? '<small style="color:var(--tarde)">Tardanza</small>' : a.e === 'SN' ? '<small class="naranja">Salió y no regresó · lo pendiente cuenta C</small>' : '';
+      const tagC = a.cond === 'C' ? '<small class="rojo">Conducta C hoy · el logro baja</small>' : a.cond === 'B' ? '<small class="ambar">Conducta B hoy · baja un nivel</small>' : a.cond === 'AD' ? '<small class="azul">★ Conducta destacada</small>' : '';
       const crits = s.crit.map((t, i) => {
         const v = n.c[i];
         const ops = esCot ? [['S', 'Sí'], ['N', 'No']] : [['AD', 'AD'], ['A', 'A'], ['B', 'B'], ['C', 'C']];
@@ -2485,9 +2689,9 @@ VISTAS.ses = (p) => {
         '<button class="menos" data-act="restarPart" data-ses="' + s.id + '" data-est="' + e.id + '" title="Quitar la última participación (total: ' + tot + ')" aria-label="Quitar la última participación"' + (tot ? '' : ' disabled') + '>−</button></span>';
       const cambio = res.lv && res.base && res.lv !== res.base;
       const sube = cambio && NIVEL_NUM[res.lv] > NIVEL_NUM[res.base];
-      const resH = '<span class="fres" title="' + esc((res.motivos || []).join(', ')) + '">' + nivelesClaseHtml(s, res) + (cambio ? '<small class="motivo ' + (sube ? 'sube' : 'baja') + '">' + res.base + (sube ? ' ↑ ' : ' ↓ ') + (a.cond === 'C' && !sube ? 'conducta' : 'partic.') + '</small>' : '') + '</span>';
+      const resH = '<span class="fres" title="' + esc((res.motivos || []).join(', ')) + '">' + nivelesClaseHtml(s, res) + (cambio ? '<small class="motivo ' + (sube ? 'sube' : 'baja') + '">' + res.base + (sube ? ' ↑ ' : ' ↓ ') + ((a.cond === 'C' || a.cond === 'B') && !sube ? 'conducta' : 'partic.') + '</small>' : '') + '</span>';
       const obs = '<button class="obs-btn' + (n.obs ? ' tiene' : '') + '" data-act="obsNota" data-ses="' + s.id + '" data-est="' + e.id + '" aria-label="Observación">' + ICO.globo + '</button>';
-      const cls = 'frow' + (a.e === 'J' ? ' just' : '') + (a.cond === 'C' ? ' cond' : '');
+      const cls = 'frow' + (a.e === 'J' ? ' just' : '') + (a.cond === 'C' ? ' cond' : a.cond === 'B' ? ' condB' : '') + (a.e === 'SN' ? ' sn' : '');
       if (bloqueado) return '<div class="' + cls + '"><span class="fnum muted">' + numeroLista(e) + '</span><span class="fn">' + nombreFila(e) + tag + tagC + accionesFila(e) + '</span><span class="bloqueo">Falta justificada: no se califica para no equivocarse. <button class="btn chico" data-act="recuperar" data-ses="' + s.id + '" data-est="' + e.id + '">Recuperar nota</button></span><span></span>' + resH + '<span></span></div>';
       const faltan = s.crit.some((_, i) => !n.c[i]);
       const todo = faltan ? '<button class="todo-btn" data-act="todoSi" data-ses="' + s.id + '" data-est="' + e.id + '">' + (esCot ? 'Sí en los vacíos' : 'A en los vacíos') + '</button>' : '';
@@ -2495,11 +2699,11 @@ VISTAS.ses = (p) => {
     };
     // Con grupos en esta clase, la lista se ordena por grupo (las notas siguen siendo individuales)
     const filas = gruposF.length && DB.meta.fichaOrden !== 'numero' ? filasPorGrupos(gruposF, ests, vis, filaEst) : vis.map(filaEst).join('');
-    cuerpo = '<div class="ficha-lista" style="--extraX:' + MEDIDAS.extraX + 'px"><div class="ficha-cab"><div class="ficha-filas">' + cabRow + '</div></div><div class="ficha-cuerpo"><div class="ficha-filas">' + filas + '</div></div></div>' +
+    cuerpo = '<div class="ficha-lista' + (DB.meta.nivelOculto ? ' nivel-oculto' : '') + '" style="--extraX:' + MEDIDAS.extraX + 'px;--anchoNom:' + MEDIDAS.anchoNom + 'px"><div class="ficha-cab"><div class="ficha-filas">' + cabRow + '</div></div><div class="ficha-cuerpo"><div class="ficha-filas">' + filas + '</div></div></div>' +
       '<div class="pag"><div class="leyenda">' + (esCot ? '<span>Sí = A · No = C</span>' : '<span>AD=4 · A=3 · B=2 · C=1, se promedia</span>') + '<span>Participó bastante: desde ' + c.bastante + ' participaciones</span><span>Falta = C</span></div></div><div class="ficha-fin" aria-hidden="true" style="height:' + MEDIDAS.fin + 'px"></div>';
   }
   const cerrar = '<button class="btn-claro" data-act="cerrarClase" data-aula="' + s.aulaId + '" data-f="' + s.fecha + '" data-ses="' + s.id + '">Cerrar clase</button>';
-  return cabecera({ atras: '#/aula/' + s.aulaId + '/fichas/' + s.tipo + '?bim=' + bimSes(s), titulo: aulaNombre(s.aulaId) + ' · ' + (esCot ? 'Ficha de cotejo' : 'Rúbrica'), der: cerrar }) + cabF + avisoFechaFicha(s) + cuerpo;
+  return cabecera({ atras: '#/aula/' + s.aulaId + '/fichas/' + s.tipo + '?bim=' + bimSes(s), titulo: aulaNombre(s.aulaId) + ' · ' + (esCot ? 'Ficha de cotejo' : 'Rúbrica'), der: '<button class="btn-borde btn-asis" data-act="irAsistencia" data-ses="' + s.id + '" title="Asistencia y conducta de este día" aria-label="Asistencia y conducta de este día">' + ICO.lista + '<span>Asistencia</span></button>' + cerrar }) + cabF + avisoFechaFicha(s) + cuerpo;
 };
 /* Aviso cuando la ficha no es de hoy: evita calificar la clase de hoy en una ficha de otro día */
 function avisoFechaFicha(s) {
@@ -2687,40 +2891,60 @@ ACC.verCriterio = d => {
    De lado (diseño tabla, solo si la tabla no cabe): la columna «Obs.» puede llegar hasta los nombres.
    La ficha se dibuja con las últimas medidas; aquí solo se mide y se corrige si algo cambió
    (así cada toque de Sí/No no obliga a recalcular el diseño dos veces). */
-const MEDIDAS = { extraX: 0, fin: 0 };
+const MEDIDAS = { extraX: 0, fin: 0, anchoNom: 250 };        // ficha
+const MEDIDAS_ASIS = { extraX: 0, fin: 0 };   // asistencia (2.7.6)
+const MEDIDAS_REG = { extraX: 0, fin: 0 };    // tablas de Registros (2.7.6)
+const LISTAS_FIJAS = [
+  { lista: '.ficha-lista', cuerpo: '.ficha-cuerpo', cab: '.ficha-cab', fila: '.frow', fin: '.ficha-fin', m: MEDIDAS, tarjetas: true, criterios: true },
+  { lista: '.asis-lista', cuerpo: '.asis-caja', cab: '.asis-cab', fila: '.asis-row', fin: '.asis-fin', m: MEDIDAS_ASIS },
+  { lista: '.reg-lista', cuerpo: '.tabla-caja', cab: '.reg-cab', fila: 'tbody tr', fin: '.reg-fin', m: MEDIDAS_REG }
+];
+/* Alto real de la barra verde: las franjas fijas se ponen justo debajo (si la barra ocupa dos renglones, también) */
+function fijarAltoCabecera() {
+  const b = document.querySelector('.cab'); if (!b) return;
+  const h = b.offsetHeight + 'px'; if (document.documentElement.style.getPropertyValue('--cab-alto') !== h) document.documentElement.style.setProperty('--cab-alto', h);
+  const sub = document.querySelector('#app .sub'); const sh = (sub && getComputedStyle(sub).position === 'sticky' ? sub.offsetHeight : 0) + 'px';
+  if (document.documentElement.style.getPropertyValue('--sub-alto') !== sh) document.documentElement.style.setProperty('--sub-alto', sh);
+}
 function ajustarEspaciosFicha(app) {
   app = app || document.getElementById('app'); if (!app) return;
-  const lista = app.querySelector('.ficha-lista'); if (!lista) return;
-  ajustarCriteriosCab(lista);
-  const fc = lista.querySelector('.ficha-cuerpo'), cab = lista.querySelector('.ficha-cab');
+  fijarAltoCabecera();
+  document.documentElement.classList.toggle('notas-ocultas', !!DB.meta.notasOcultas);
+  fijarTablas(app); centrarPestana(app);
+  LISTAS_FIJAS.forEach(L => { const lista = app.querySelector(L.lista); if (lista) ajustarListaFija(app, lista, L); });
+}
+function ajustarListaFija(app, lista, L) {
+  const fc = lista.querySelector(L.cuerpo), cab = lista.querySelector(L.cab);
+  if (L.criterios && fc && !document.documentElement.classList.contains('modo-tarjetas')) ajustarAnchoNombres(lista, fc);
+  if (L.criterios) ajustarCriteriosCab(lista);
   const actual = parseFloat(lista.style.getPropertyValue('--extraX')) || 0; let extra = 0;
-  if (fc && !document.documentElement.classList.contains('modo-tarjetas')) {
+  if (fc && !(L.tarjetas && document.documentElement.classList.contains('modo-tarjetas'))) {
     const ob = fc.querySelector('.obs-btn');
     if (ob && fc.scrollWidth - actual > fc.clientWidth + 1) {
-      const fn = ob.closest('.frow').querySelector('.fn');
+      const fn = ob.closest(L.fila).querySelector('.fn');
       const finNombres = fn.getBoundingClientRect().right - fc.getBoundingClientRect().left;
       extra = Math.max(0, Math.round(fc.clientWidth - finNombres - 8 - ob.getBoundingClientRect().width - 16));
     }
   }
   if (extra !== actual) lista.style.setProperty('--extraX', extra + 'px');
-  MEDIDAS.extraX = extra;
-  const fin = app.querySelector('.ficha-fin'); if (!fin) return;
-  const filas = lista.querySelectorAll('.ficha-cuerpo .frow'); const ult = filas[filas.length - 1];
+  L.m.extraX = extra;
+  const fin = app.querySelector(L.fin); if (!fin) return;
+  const filas = fc ? fc.querySelectorAll(L.fila) : []; const ult = filas[filas.length - 1];
   if (!ult) { if (fin.offsetHeight) fin.style.height = '0px'; return; }
   const barra = document.querySelector('.cab');
-  const arriba = Math.max(barra ? barra.offsetHeight : 64, cab ? (parseFloat(getComputedStyle(cab).top) || 0) + cab.offsetHeight : 0);
+  const arriba = Math.max(barra ? barra.offsetHeight : 64, cab && cab.offsetHeight ? (parseFloat(getComputedStyle(cab).top) || 0) + cab.offsetHeight : 0);
   // Con la página más alta que la ventana la cuenta es exacta; si la lista es corta, la 2.ª vuelta la corrige
   for (let k = 0; k < 3; k++) {
     const actualFin = fin.offsetHeight;
     const debajo = document.documentElement.scrollHeight - (ult.getBoundingClientRect().bottom + window.scrollY) - actualFin;
     const alto = Math.max(0, Math.round(window.innerHeight - arriba - debajo));
-    MEDIDAS.fin = alto;
+    L.m.fin = alto;
     if (Math.abs(alto - actualFin) <= 1) break;
     fin.style.height = alto + 'px';
   }
 }
 // Cuando terminan de cargar las letras (Atkinson), se vuelve a medir: cambian los anchos
-function remedirFicha() { AJUSTE_CRIT.clear(); ajustarEspaciosFicha(); }
+function remedirFicha() { AJUSTE_CRIT.clear(); if (document.querySelector('.reg-cab')) render({ mantener: true }); else ajustarEspaciosFicha(); }
 if (document.fonts) {
   if (document.fonts.ready) document.fonts.ready.then(remedirFicha);
   if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', remedirFicha);
@@ -3100,7 +3324,7 @@ function vistaEstudianteHtml(sesId, estId) {
   const clave = estId + '|' + sesId; const bloqueado = a.e === 'J' && !n.rec;
   const logro = [], mejora = [], falta = [];
   (s.crit || []).forEach((t, i) => {
-    const v = (n.c || [])[i];
+    const v = (n.c || [])[i] || (a.e === 'SN' ? (s.tipo === 'cotejo' ? 'N' : 'C') : null);   // salió y no regresó: lo que faltaba cuenta C
     if (!v) falta.push({ t, i }); else if (v === 'S' || v === 'A' || v === 'AD') logro.push({ t, i, dest: v === 'AD' }); else mejora.push({ t, i, casi: v === 'B' });
   });
   let h = '<div class="vest-caja"><header class="vest-cab"><div class="vest-ini" aria-hidden="true">' + esc(iniciales(e)) + '</div><div style="flex:1;min-width:0"><h1>¡Hola, ' + esc(pila) + '!</h1><p>Así te fue en la clase ' + (s.fecha === hoy() ? 'de hoy' : 'del ' + esc(fechaSinAnio(s.fecha))) + '</p></div><div class="logo" aria-hidden="true"></div></header>';
@@ -3109,6 +3333,13 @@ function vistaEstudianteHtml(sesId, estId) {
   if (s.proposito) meta.push('<b>Lo que buscamos:</b> ' + esc(s.proposito));
   if (s.producto) meta.push('<b>Producto:</b> ' + esc(s.producto));
   if (meta.length) h += '<div class="vest-meta">' + meta.map(x => '<p>' + x + '</p>').join('') + '</div>';
+  // Conducta e incidencias de hoy: para que se dé cuenta (sin letras)
+  const avisos = [];
+  if (a.cond === 'AD') avisos.push(['dest', '★ Tu conducta de hoy fue destacada. ¡Gracias por tu ejemplo!']);
+  if (a.e === 'SN') avisos.push(['inc', 'Hoy saliste de clase y no regresaste: lo que faltaba hacer cuenta como C. La próxima vez, regresa a terminar tu trabajo: cuentas conmigo.']);
+  if (a.cond === 'B') avisos.push(['cond', 'Hoy tu comportamiento bajó un poco tu resultado. La próxima clase cuida tu conducta: tú puedes.']);
+  if (a.cond === 'C') avisos.push(['cond', 'Hoy tu comportamiento afectó tu resultado. Conversemos para que la próxima clase te vaya mejor: cuentas conmigo.']);
+  h += avisos.map(x => '<p class="vest-aviso ' + x[0] + '">' + esc(x[1]) + '</p>').join('');
   if (bloqueado) return h + '<p class="vest-final">' + esc(VEST_FINAL.pendiente) + '</p>' + botonCierreVista() + '</div>';
   if (logro.length) h += '<section class="vest-sec ok"><h2>' + ICO.check + 'Lo que lograste</h2><ul>' + logro.map(x => '<li>' + esc(x.t) + (x.dest ? '<span class="vest-tag dest">★ ¡Destacado!</span>' : '') + '</li>').join('') + '</ul><p class="vest-nota">' + esc(elegir(VEST_LOGRO, clave + '|l')) + '</p></section>';
   if (mejora.length) {
@@ -3151,6 +3382,165 @@ function armarCierrePresionado(b) {
 // «Atrás» del celular o de la tableta no cierra la vista del estudiante (así no ve la lista de los demás)
 window.addEventListener('popstate', () => { if (document.getElementById('vistaEst')) { try { history.pushState({ vest: 1 }, ''); UI._vestHist = true; } catch (e) { } } });
 
+/* =====================================================================
+   2.7.6 · Camino de vuelta, panel rápido del estudiante y asistencia junto a la ficha
+   ===================================================================== */
+ICO.lista = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 12.5l2 2 4-4"/></svg>';
+
+/* ---------- Camino de vuelta: ir a otra pantalla y regresar al mismo lugar (con «Volver» o con «atrás») ---------- */
+UI.regresos = [];
+const CAJAS_POS = '.ficha-cuerpo, .asis-caja, .tabla-caja, .reg-cuerpo';
+function posicionActual() { const app = document.getElementById('app'); return { y: window.scrollY, cajas: app ? Array.from(app.querySelectorAll(CAJAS_POS)).map(el => [el.scrollLeft, el.scrollTop]) : [] }; }
+function restaurarPosicion(pos) {
+  if (!pos) return; const app = document.getElementById('app'); const cajas = app ? app.querySelectorAll(CAJAS_POS) : [];
+  (pos.cajas || []).forEach((v, i) => { const el = cajas[i]; if (!el) return; el.scrollLeft = v[0]; el.scrollTop = v[1]; el.dispatchEvent(new Event('scroll')); });
+  window.scrollTo(0, pos.y || 0);
+}
+function irConRegreso(destino, etiqueta, extra) {
+  UI.regresos = UI.regresos.filter(r => r.hash !== location.hash).concat([Object.assign({ hash: location.hash, dest: destino, etiqueta, pos: posicionActual() }, extra || {})]).slice(-6);
+  ir(destino);
+}
+/* render() la llama antes de dibujar: si se vuelve a una pantalla de la que se salió, devuelve su posición; descarta caminos que ya no aplican */
+function prepararRegreso(clave, nueva) {
+  if (!nueva || !UI.regresos.length) return null;
+  const i = UI.regresos.map(r => r.hash).lastIndexOf(clave);
+  if (i >= 0) { const r = UI.regresos[i]; UI.regresos = UI.regresos.slice(0, i); return r; }
+  if (UI.regresos[UI.regresos.length - 1].dest !== clave) UI.regresos = [];
+  return null;
+}
+function regresoActual() { const top = UI.regresos[UI.regresos.length - 1]; return top && top.dest === location.hash ? top : null; }
+ACC.regresar = () => { const r = regresoActual(); if (r) ir(r.hash); };
+function marcarCelda(sel) { const el = document.querySelector(sel); if (!el) return; el.classList.add('celda-marcada'); setTimeout(() => el.classList.remove('celda-marcada'), 2600); }
+/* En la ficha: baja hasta el estudiante y resalta su fila unos segundos */
+function resaltarFila(estId) {
+  const fc = document.querySelector('.ficha-cuerpo'); if (!fc) return;
+  const b = fc.querySelector('[data-est="' + estId + '"]'); const fila = b && b.closest('.frow'); if (!fila) return;
+  const barra = document.querySelector('.cab'), cab = document.querySelector('.ficha-cab');
+  const arriba = (barra ? barra.offsetHeight : 64) + (cab ? cab.offsetHeight : 0);
+  window.scrollTo(0, Math.max(0, fila.getBoundingClientRect().top + window.scrollY - arriba - 16));
+  fila.classList.add('fila-marcada'); setTimeout(() => fila.classList.remove('fila-marcada'), 3200);
+}
+ACC.irAsistencia = d => { const s = sesActual(d.ses); irConRegreso('#/aula/' + s.aulaId + '/asistencia?f=' + s.fecha, (s.tipo === 'cotejo' ? 'Cotejo' : 'Rúbrica') + ' · clase ' + numeroClase(s)); };
+
+/* ---------- Panel rápido: asistencia y conducta de un estudiante en un día (desde la ficha, la asistencia o las incidencias) ---------- */
+const COND_NOM = { AD: 'destacada (reconocimiento)', A: 'buena', B: 'regular, baja un nivel', C: 'mala, baja el logro y cita a los padres' };
+function reglaConducta(aulaId, nivel) {
+  const aula = dbGet('aula', aulaId) || {}; const leve = (cfg().gradosLeves || []).map(String).includes(String(aula.grado));
+  if (nivel === 'B') return 'Conducta B: el logro de hoy baja un nivel (AD → A, A → B' + (leve ? '; en ' + aula.grado + '.° no pasa de B' : ', B → C') + ').';
+  if (nivel === 'C') return leve ? 'Conducta C: en ' + aula.grado + '.° el logro de hoy baja: AD → B, A → B, B → C.' : 'Conducta C: en ' + aula.grado + '.° el logro de hoy pasa a C.';
+  if (nivel === 'AD') return 'Conducta destacada: es un reconocimiento; no cambia la nota y el estudiante lo verá en su vista.';
+  return '';
+}
+function abrirPanelDia(aulaId, f, estId) {
+  const e = dbGet('est', estId); if (!e) return;
+  const a = asistencia(aulaId, f, estId); UI._panel = { aulaId, f, estId };
+  const seg = (lista, val, act, nom) => '<span class="seg panel-seg" role="group">' + lista.map(k => '<button class="' + (val === k ? 'on-' + k : '') + '" data-act="' + act + '" data-v="' + k + '" aria-pressed="' + (val === k) + '" title="' + esc(nom[k]) + '">' + k + '</button>').join('') + '</span>';
+  const inc = esIncidencia(a.e); const bim = bimestreDe(f); const avisos = [];
+  if (inc) {
+    const n = Math.max(1, numeroIncidencia(aulaId, estId, f));
+    avisos.push('<div class="aviso' + (a.e === 'NC' ? ' rojo' : '') + '">' + (a.e === 'SN' ? 'Salió y no regresó: lo que falta calificar cuenta C.' : 'No entró a clase: cuenta como falta (C) y no aparece en las fichas de este día.') + ' ' +
+      (n === 1 ? '<b>1.ª incidencia del bimestre:</b> al cerrar la clase te llega el informe al correo con los pasos sugeridos (conversar a solas o derivar).' : '<b>' + n + '.ª incidencia del bimestre:</b> se citará a los padres.') + '</div>');
+  } else if (a.e === 'F') avisos.push('<div class="aviso">Falta: no aparece en las fichas de este día y cuenta C.</div>');
+  else if (a.e === 'J') avisos.push('<div class="aviso">Justificada: aparece bloqueado; se puede recuperar la nota.</div>');
+  if (a.cond) {
+    let t = reglaConducta(aulaId, a.cond);
+    if (a.cond === 'B') { const nB = conductasBim(aulaId, estId, bim, 'B').findIndex(x => x.fecha === f) + 1; t += nB && nB % 2 === 0 ? ' <b>Es su ' + nB + '.ª conducta B del bimestre: se citará a los padres.</b>' : ' Si tiene otra conducta B en el bimestre, se citará a los padres.'; }
+    if (a.cond === 'C') t += ' Queda en su historial de conducta.';
+    avisos.push('<div class="aviso' + (a.cond === 'C' ? ' rojo' : a.cond === 'AD' ? ' verde' : '') + '">' + t + '</div>');
+  }
+  const cit = citaciones(c => c.aulaId === aulaId && c.estId === estId && c.fecha === f)[0];
+  if (cit) avisos.push('<div class="aviso verde">Citación en Word para el <b>' + esc(fechaLarga(cit.cita)) + '</b>, ' + esc(cfg().hora || '') + ' (' + esc(motivoCitacionCorto(cit)) + '). ' + (cit.enviada ? 'Ya se envió a tu correo.' : 'Se envía a tu correo al cerrar la clase.') + '</div>');
+  abrirModal({ titulo: nombreEst(e), cuerpo:
+    '<p class="muted" style="margin:0">' + esc(aulaNombre(aulaId)) + ' · ' + esc(fechaLarga(f)) + '</p>' +
+    '<div class="campo"><span class="etq">Asistencia</span>' + seg(ASIS_COD, a.e, 'panelAsis', ASIS_NOM) + '</div>' +
+    '<div class="campo"><span class="etq">Conducta</span>' + seg(COND_COD, a.cond, 'panelCond', COND_NOM) + '</div>' +
+    (inc ? '<div class="campo"><label for="phora">Hora</label><input id="phora" type="time" class="inp" style="width:auto" value="' + esc(a.hora || '') + '" data-cambio="panelHora"></div>' : '') +
+    '<div class="campo"><label for="pdesc">Qué pasó (opcional)</label><textarea id="pdesc" class="inp" maxlength="500" data-cambio="panelDesc">' + esc(a.desc || '') + '</textarea></div>' +
+    (inc ? '<div class="campo"><span class="etq">Seguimiento</span><span class="chips">' + Object.keys(SEGUI).map(k => '<button class="chip chip-btn' + (a.segui === k ? ' on' : '') + '" data-act="panelSegui" data-v="' + k + '" aria-pressed="' + (a.segui === k) + '">' + esc(SEGUI[k]) + '</button>').join('') + '</span>' +
+      (a.segui === 'psicologia' ? '<button class="btn chico" data-act="bajarDerivacion" style="align-self:flex-start;margin-top:8px">Descargar ficha de derivación (Word)</button>' : '') + '</div>' : '') +
+    avisos.join(''),
+    pie: '<span style="flex:1"></span><button class="btn prim" data-act="panelListo">Listo</button>',
+    alCerrar: () => render({ mantener: true }) });
+}
+function guardarDescPanel() { const x = UI._panel; const t = document.getElementById('pdesc'); if (!x || !t) return; const v = t.value.trim(); if (v !== (asistencia(x.aulaId, x.f, x.estId).desc || '')) setAsistencia(x.aulaId, x.f, x.estId, { desc: v }); }
+function refrescarPanel() { const x = UI._panel; programarSync(); abrirPanelDia(x.aulaId, x.f, x.estId); }
+ACC.panelDia = d => abrirPanelDia(d.aula, d.f, d.est);
+ACC.descCond = d => abrirPanelDia(d.aula, d.f, d.est);
+ACC.panelAsis = d => { const x = UI._panel; guardarDescPanel(); setAsistencia(x.aulaId, x.f, x.estId, { e: d.v }); refrescarPanel(); };
+ACC.panelCond = d => { const x = UI._panel; guardarDescPanel(); const a = asistencia(x.aulaId, x.f, x.estId); setAsistencia(x.aulaId, x.f, x.estId, { cond: a.cond === d.v ? null : d.v }); refrescarPanel(); };
+ACC.panelSegui = d => { const x = UI._panel; guardarDescPanel(); const a = asistencia(x.aulaId, x.f, x.estId); setAsistencia(x.aulaId, x.f, x.estId, { segui: a.segui === d.v ? '' : d.v }); refrescarPanel(); };
+CAMBIO.panelHora = v => { const x = UI._panel; if (x) { setAsistencia(x.aulaId, x.f, x.estId, { hora: v || '' }); programarSync(); } };
+CAMBIO.panelDesc = () => { guardarDescPanel(); programarSync(); };
+ACC.panelListo = () => { guardarDescPanel(); programarSync(); cerrarModal(); };
+ACC.bajarDerivacion = () => { const x = UI._panel; if (x) { guardarDescPanel(); descargarDerivacion(x.aulaId, x.estId, x.f); } };
+
+/* =====================================================================
+   2.7.6 · Registros con un solo desplazamiento, notas ocultas, nivel oculto en la ficha,
+   nombres completos en pantallas anchas y datos de la clase plegables
+   ===================================================================== */
+ICO.ojoNo = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-3.2 4.1"/><path d="M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+/* La fila de títulos de la tabla pasa a una franja fija que se desliza de lado junto con la tabla; la página sube y baja */
+function fijarTablas(app) {
+  app.querySelectorAll('.reg-lista > .tabla-caja.fija').forEach(caja => {
+    const lista = caja.parentNode; if (lista.querySelector('.reg-cab')) return;
+    const tabla = caja.querySelector('table'); const thead = tabla && tabla.tHead; const f1 = tabla && tabla.tBodies[0] && tabla.tBodies[0].rows[0];
+    if (!thead || !f1) return;
+    const anchos = Array.from(f1.cells).map(td => td.getBoundingClientRect().width);
+    const total = Math.ceil(anchos.reduce((a, b) => a + b, 0));
+    const col = '<colgroup>' + anchos.map(w => '<col style="width:' + w.toFixed(2) + 'px">').join('') + '</colgroup>';
+    const cab = document.createElement('div'); cab.className = 'reg-cab'; cab.setAttribute('aria-hidden', 'true');
+    cab.innerHTML = '<table class="' + tabla.className + '" style="table-layout:fixed;width:' + total + 'px">' + col + thead.outerHTML + '</table>';
+    tabla.insertAdjacentHTML('afterbegin', col); tabla.style.tableLayout = 'fixed'; tabla.style.width = total + 'px';
+    lista.insertBefore(cab, caja); caja.classList.add('lista'); cab.scrollLeft = caja.scrollLeft;
+  });
+}
+function centrarPestana(app) {
+  const t = app.querySelector('.tabs .act'); if (!t) return; const nav = t.parentElement; if (nav.scrollWidth <= nav.clientWidth + 1) return;
+  const r = t.getBoundingClientRect(), rn = nav.getBoundingClientRect(); nav.scrollLeft += (r.left - rn.left) - (rn.width - r.width) / 2;
+}
+/* En la laptop o la tableta horizontal: si la ficha cabe y sobra espacio, el nombre lo usa (sin cortarse) */
+function ajustarAnchoNombres(lista, fc) {
+  const actual = parseFloat(lista.style.getPropertyValue('--anchoNom')) || 250;
+  const fila = fc.querySelector('.frow'); const ob = fila && fila.querySelector('.obs-btn'); if (!ob) return;
+  const natural = ob.getBoundingClientRect().right - fila.getBoundingClientRect().left + 16 - (actual - 250);
+  const libre = fc.clientWidth - natural; let nuevo = 250;
+  if (libre > 4) {
+    let max = 0; fc.querySelectorAll('.frow > .fn > b').forEach(b => { max = Math.max(max, b.scrollWidth); });
+    nuevo = Math.round(Math.max(250, Math.min(250 + libre, max + 24, 520)));
+  }
+  if (nuevo !== actual) lista.style.setProperty('--anchoNom', nuevo + 'px');
+  MEDIDAS.anchoNom = nuevo;
+}
+function resumenFicha(s, tema) { return 'Clase ' + numeroClase(s) + ' · ' + fechaCorta(s.fecha) + (tema ? ' · ' + tema.nombre : '') + ' · ' + compsDe(s).map(o => COMP[o].corto).join(' + ') + ' · ' + (s.crit || []).length + ' criterios'; }
+ACC.plegarDatos = () => { DB.meta.datosPlegados = !DB.meta.datosPlegados; guardarMeta(); render({ mantener: true }); };
+/* Ocultar el nivel en la ficha (un toque; se recuerda en este equipo) */
+ACC.alternarNivelFicha = () => {
+  DB.meta.nivelOculto = !DB.meta.nivelOculto; guardarMeta(); const oc = DB.meta.nivelOculto;
+  document.querySelectorAll('.ficha-lista').forEach(l => l.classList.toggle('nivel-oculto', oc));
+  document.querySelectorAll('.nivel-tog').forEach(b => { b.setAttribute('aria-pressed', oc); b.title = oc ? 'Mostrar el nivel' : 'Ocultar el nivel'; b.innerHTML = 'Nivel' + (oc ? ICO.ojoNo : ICO.ojo); });
+  document.querySelectorAll('.btn-nivel').forEach(b => { b.setAttribute('aria-pressed', oc); b.innerHTML = oc ? ICO.ojoNo + 'Mostrar el nivel' : ICO.ojo + 'Ocultar el nivel'; });
+  toast(oc ? 'Nivel oculto: nadie ve las letras de la columna «Nivel».' : 'Nivel a la vista.');
+};
+/* Notas ocultas en Registros y SIAGIE: un toque esconde las letras; tocar un nombre muestra solo las de ese estudiante */
+function botonNotasOcultas() {
+  const oc = !!DB.meta.notasOcultas;
+  return '<button class="btn chico btn-ocultar' + (oc ? ' activo' : '') + '" data-act="alternarNotasOcultas" aria-pressed="' + oc + '">' + (oc ? ICO.ojoNo : ICO.ojo) + '<span>' + (oc ? 'Notas ocultas' : 'Ocultar notas') + '</span></button>' +
+    '<span class="muted peq ayuda-ocultas"' + (oc ? '' : ' hidden') + '>Toca el nombre de un estudiante para ver solo sus notas.</span>';
+}
+ACC.alternarNotasOcultas = () => {
+  DB.meta.notasOcultas = !DB.meta.notasOcultas; guardarMeta(); const oc = DB.meta.notasOcultas;
+  document.documentElement.classList.toggle('notas-ocultas', oc);
+  if (oc) { UI.filaSel = null; document.querySelectorAll('tr.fila-sel').forEach(tr => tr.classList.remove('fila-sel')); }
+  document.querySelectorAll('.btn-ocultar').forEach(b => { b.classList.toggle('activo', oc); b.setAttribute('aria-pressed', oc); b.innerHTML = (oc ? ICO.ojoNo : ICO.ojo) + '<span>' + (oc ? 'Notas ocultas' : 'Ocultar notas') + '</span>'; });
+  document.querySelectorAll('.ayuda-ocultas').forEach(x => { x.hidden = !oc; });
+};
+ACC.alternarSoloComp = () => { DB.meta.regSoloComp = !DB.meta.regSoloComp; guardarMeta(); render({ mantener: true }); };
+/* Resaltar (o, con las notas ocultas, mostrar) la fila de un estudiante; se mantiene al cambiar de pestaña */
+ACC.selFila = d => {
+  UI.filaSel = UI.filaSel === d.est ? null : d.est;
+  document.querySelectorAll('tr[data-fila]').forEach(tr => tr.classList.toggle('fila-sel', tr.dataset.fila === UI.filaSel));
+};
+
 'use strict';
 /* =====================================================================
    INTERFAZ: registros, estadísticas, vista para padres y SIAGIE
@@ -3160,7 +3550,7 @@ const TEXTO_LV = { AD: '#fff', A: '#fff', B: '#17221f', C: '#fff' };
 function pct(n, t) { return t ? Math.round(n * 100 / t) + '%' : '0%'; }
 function barraPart(p) {
   if (!p.total) return '<span class="muted peq">Sin participaciones</span>';
-  return '<div class="barra" style="height:18px">' + NIVELES.map(l => p[l] ? '<span style="width:' + pct(p[l], p.total) + ';background:' + COLOR_LV[l] + ';color:' + TEXTO_LV[l] + ';font-size:11px" title="' + l + ': ' + p[l] + '">' + (p[l] / p.total >= .15 ? p[l] : '') + '</span>' : '').join('') + '</div>';
+  return '<div class="barra" style="height:18px">' + NIVELES.map(l => p[l] ? '<span style="min-width:7px;width:' + pct(p[l], p.total) + ';background:' + COLOR_LV[l] + ';color:' + TEXTO_LV[l] + ';font-size:11px" title="' + l + ': ' + p[l] + '">' + (p[l] / p.total >= .15 ? p[l] : '') + '</span>' : '').join('') + '</div>';
 }
 function tarjetaParticipacion(cons, estId, paraPadres) {
   const p = cons.porEst[estId].part; const prom = cons.partProm;
@@ -3194,31 +3584,77 @@ function vistaRegistros(aulaId, tab) {
   else if (tab === 'estudiante') cuerpo = regEstudianteSel(cons, aulaId, bim);
   else if (tab === 'tema') cuerpo = regTema(cons);
   else if (tab === 'calor') cuerpo = regCalor(cons);
+  const conTabla = ['general', 'tema', 'calor'].includes(tab) && cons.ses.length > 0;   // en asistencia no hay niveles que ocultar
+  const barra = conTabla ? '<div class="reg-barra">' + botonNotasOcultas() + (tab === 'general' ? '<button class="btn chico" data-act="alternarSoloComp" aria-pressed="' + !!DB.meta.regSoloComp + '">' + (DB.meta.regSoloComp ? 'Ver también las capacidades' : 'Ver solo competencias') + '</button>' : '') + '</div>' : '';
+  const fin = ['general', 'tema', 'asistencia'].includes(tab) ? '<div class="reg-fin" aria-hidden="true" style="height:' + MEDIDAS_REG.fin + 'px"></div>' : '';
   return cabecera({ atras: '#/aula/' + aulaId, titulo: aulaNombre(aulaId) + ' · Registros', sub: romano(bim) + ' Bimestre · ' + cons.ses.length + ' fichas evaluadas', der: selectorBim(base, bim) }) +
     '<div class="sub"><nav class="tabs">' + TABS_REG.map(t => '<a href="#/aula/' + aulaId + '/registros/' + t[0] + '?bim=' + bim + '" class="' + (t[0] === tab ? 'act' : '') + '">' + t[1] + '</a>').join('') + '</nav></div>' +
-    '<main class="pag">' + cuerpo + '<div class="fila no-imp"><button class="btn" data-act="excelRegistro" data-aula="' + aulaId + '" data-bim="' + bim + '">Descargar Excel del registro</button><span class="muted peq">Falta injustificada = C · justificada no cuenta hasta recuperar · conducta C baja el logro del día</span></div></main>';
+    '<main class="pag">' + barra + cuerpo + '<div class="fila no-imp"><button class="btn" data-act="excelRegistro" data-aula="' + aulaId + '" data-bim="' + bim + '">Descargar Excel del registro</button><span class="muted peq">Falta injustificada = C · justificada no cuenta hasta recuperar · conducta B baja un nivel y la C baja más</span></div></main>' + fin;
 }
 ACC.excelRegistro = d => exportarRegistroExcel(d.aula, Number(d.bim));
+/* ---------- 2.7.6 · Celdas que llevan a su ficha ---------- */
+function clsG(gi, ini) { return (gi % 2 ? 'g-par' : '') + (ini ? ' g-ini' : ''); }
+function idCelda(est, tipo, key) { return String(est + '-' + tipo + '-' + key).replace(/[^A-Za-z0-9_-]/g, '_'); }
+function inicioFila(e, i, nombre) { return '<tr data-fila="' + e.id + '"' + (UI.filaSel === e.id ? ' class="fila-sel"' : '') + '><td class="num">' + (i + 1) + '</td><td class="nom"><button class="nom-btn" data-act="selFila" data-est="' + e.id + '" title="Resaltar su fila">' + esc(nombre || nombreEst(e)) + '</button></td>'; }
+function sesionesDeNota(cons, estId, tipo, k) {
+  if (tipo === 'cap') return cons.ses.filter(s => capsDe(s).includes(k));
+  if (tipo === 'comp') return cons.ses.filter(s => compsDe(s).includes(k));
+  if (tipo === 'tema') { const [tid, comp] = String(k).split('|'); return cons.ses.filter(s => s.temaId === tid && compsDe(s).includes(comp)); }
+  if (tipo === 'clase') return cons.ses.filter(s => s.id === k);
+  if (tipo === 'part') return cons.ses.filter(s => ((cons.notas.get(s.id + '|' + estId) || {}).p || []).length);
+  return [];
+}
+/* Nivel de una competencia en una clase (igual que en consolidarAula: si la ficha no lo separa por competencia, vale el de la clase) */
+function nivelCompDe(x, s, o) { const pc = x.porComp && Object.keys(x.porComp).length ? x.porComp : (x.lv ? { [s.comp]: x.lv } : {}); return pc[o] || null; }
+function celdaNota(cons, estId, tipo, key, nivel, etq) {
+  if (!nivel) { const c = cons._conFicha = cons._conFicha || {}; const k = tipo + '|' + key; if (c[k] == null) c[k] = sesionesDeNota(cons, estId, tipo, key).length > 0; if (!c[k]) return lvHtml(null); }
+  return '<button class="celda-btn" data-act="abrirNota" data-aula="' + cons.aulaId + '" data-bim="' + cons.bim + '" data-est="' + estId + '" data-tipo="' + tipo + '" data-key="' + esc(key) + '" data-etq="' + esc(etq) + '" data-celda="' + idCelda(estId, tipo, key) + '" aria-label="Ver las fichas de esta nota">' + lvHtml(nivel) + '</button>';
+}
+function tablaFija(contenido, cls) { return '<div class="reg-lista"><div class="tabla-caja fija"><table class="reg' + (cls ? ' ' + cls : '') + '">' + contenido + '</table></div></div>'; }
 function regGeneral(cons) {
-  let h1 = '<tr><th class="num" rowspan="2">N.°</th><th class="nom" rowspan="2">Estudiante</th><th rowspan="2" title="Participaciones en el bimestre" style="min-width:80px">Partic.</th>';
+  const solo = !!DB.meta.regSoloComp; const etq = 'Registro general';
+  let h1 = '<tr><th class="num" rowspan="2">N.°</th><th class="nom" rowspan="2">Estudiante</th><th rowspan="2" title="Participaciones en el bimestre" class="th-part">Partic.</th>';
   let h2 = '<tr>';
-  COMPETENCIAS.forEach(c => { h1 += '<th class="grupo" colspan="' + (c.caps.length + 1) + '">' + esc(c.corto) + '</th>'; c.caps.forEach(k => h2 += '<th title="' + esc(k.nombre) + '">' + esc(k.corto) + '</th>'); h2 += '<th style="color:var(--tinta)">COMP.</th>'; });
+  COMPETENCIAS.forEach((c, gi) => {
+    h1 += '<th class="grupo ' + clsG(gi, true) + '" colspan="' + (solo ? 1 : c.caps.length + 1) + '">' + esc(c.corto) + '</th>';
+    if (!solo) c.caps.forEach((k, ki) => h2 += '<th class="' + clsG(gi, ki === 0) + '" title="' + esc(k.nombre) + '">' + esc(k.corto) + '</th>');
+    h2 += '<th class="' + clsG(gi, solo) + '" style="color:var(--tinta)">COMP.</th>';
+  });
   h1 += '</tr>'; h2 += '</tr>';
   const filas = cons.ests.map((e, i) => {
-    const r = cons.porEst[e.id];
-    const pp = r.part;
-    let t = '<tr><td class="num">' + (i + 1) + '</td><td class="nom">' + esc(nombreEst(e)) + '</td><td title="AD ' + pp.AD + ' · A ' + pp.A + ' · B ' + pp.B + ' · C ' + pp.C + '"><div style="display:flex;flex-direction:column;gap:2px;align-items:stretch"><b>' + pp.total + '</b>' + (pp.total ? barraPart(pp) : '') + '</div></td>';
-    COMPETENCIAS.forEach(c => { c.caps.forEach(k => t += '<td><button class="celda-btn" data-act="verCelda" data-aula="' + cons.aulaId + '" data-bim="' + cons.bim + '" data-est="' + e.id + '" data-cap="' + k.id + '" aria-label="' + esc(k.nombre) + '">' + lvHtml(r.cap[k.id]) + '</button></td>'); t += '<td class="compcol">' + lvHtml(r.comp[c.id]) + '</td>'; });
+    const r = cons.porEst[e.id]; const pp = r.part;
+    let t = inicioFila(e, i) + '<td class="td-part">' + (pp.total ? '<button class="celda-btn part-btn" data-act="abrirNota" data-tipo="part" data-key="p" data-aula="' + cons.aulaId + '" data-bim="' + cons.bim + '" data-est="' + e.id + '" data-etq="' + etq + '" data-celda="' + idCelda(e.id, 'part', 'p') + '" aria-label="Participaciones: AD ' + pp.AD + ', A ' + pp.A + ', B ' + pp.B + ', C ' + pp.C + '"><b>' + pp.total + '</b>' + barraPart(pp) + '</button>' : '<span class="muted peq">0</span>') + '</td>';
+    COMPETENCIAS.forEach((c, gi) => {
+      if (!solo) c.caps.forEach((k, ki) => t += '<td class="' + clsG(gi, ki === 0) + '">' + celdaNota(cons, e.id, 'cap', k.id, r.cap[k.id], etq) + '</td>');
+      t += '<td class="compcol ' + clsG(gi, solo) + '">' + celdaNota(cons, e.id, 'comp', c.id, r.comp[c.id], etq) + '</td>';
+    });
     return t + '</tr>';
   }).join('');
-  return '<div class="tabla-caja"><table class="reg"><thead>' + h1 + h2 + '</thead><tbody>' + filas + '</tbody></table></div>' + leyendaNiveles() + '<p class="muted peq" style="margin:0">Toca una celda para ver las fichas que la forman.</p>';
+  return tablaFija('<thead>' + h1 + h2 + '</thead><tbody>' + filas + '</tbody>') + leyendaNiveles() + '<p class="muted peq" style="margin:0">Toca una nota para abrir la ficha o rúbrica que la forma (o la participación, para ver en qué clases participó). Toca un nombre para resaltar su fila.</p>';
 }
-ACC.verCelda = d => {
-  const cons = consolidarAula(d.aula, Number(d.bim)); const r = cons.porEst[d.est]; const e = dbGet('est', d.est);
-  const ses = cons.ses.filter(s => capsDe(s).includes(d.cap));
-  abrirModal({ titulo: nombreEst(e) + ' · ' + CAP[d.cap].nombre, ancho: true, cuerpo: ses.length ? ses.map(s => { const x = r.clases[s.id]; const t = s.temaId && dbGet('tema', s.temaId);
-    return '<div class="item" style="background:var(--sup2)">' + lvHtml((x.porCap || {})[d.cap] || null) + '<span class="tx"><b>Clase ' + numeroClase(s) + ' · ' + fechaMedia(s.fecha) + ' · ' + (s.tipo === 'cotejo' ? 'Ficha de cotejo' : 'Rúbrica') + '</b><span>' + esc(t ? t.nombre : '') + (x.estado === 'falta' ? ' · Falta (C)' : x.estado === 'justificada' ? ' · Justificada (no cuenta)' : x.estado === 'pendiente' ? ' · Sin calificar' : '') + ((x.motivos || []).length ? ' · ' + esc(x.motivos.join(', ')) : '') + '</span></span><a class="btn chico" href="#/ses/' + s.id + '" data-act="cerrarModalIr" data-h="#/ses/' + s.id + '">Abrir</a></div>'; }).join('') : '<div class="aviso">Sin fichas.</div>' });
+/* Una nota → las fichas que la forman. Si es una sola, se abre directo; si son varias, se elige. Siempre con camino de vuelta. */
+function estadoClaseTxt(x) { return (x.estado === 'falta' ? (x.nc ? ' · No entró (C)' : ' · Falta (C)') : x.estado === 'justificada' ? ' · Justificada (no cuenta)' : x.estado === 'pendiente' ? ' · Sin calificar' : '') + ((x.motivos || []).length ? ' · ' + x.motivos.join(', ') : ''); }
+function partMini(p) { const c = { AD: 0, A: 0, B: 0, C: 0 }; (p || []).forEach(l => { if (c[l] != null) c[l]++; }); return '<span class="part-mini">' + NIVELES.filter(l => c[l]).map(l => '<span class="lv lv-' + l + '">' + l + ' ' + c[l] + '</span>').join('') + '</span>'; }
+ACC.abrirNota = d => {
+  const cons = consolidarAula(d.aula, Number(d.bim)); const r = cons.porEst[d.est]; const e = dbGet('est', d.est); if (!r || !e) return;
+  const k = d.key; const ses = sesionesDeNota(cons, d.est, d.tipo, k); let titulo = nombreEst(e), nivelDe = x => x.lv;
+  if (d.tipo === 'cap') { titulo += ' · ' + (CAP[k] ? CAP[k].nombre : ''); nivelDe = x => (x.porCap || {})[k] || null; }
+  else if (d.tipo === 'comp') { titulo += ' · ' + (COMP[k] ? COMP[k].nombre : ''); nivelDe = (x, s) => nivelCompDe(x, s, k); }
+  else if (d.tipo === 'tema') { const [tid, comp] = String(k).split('|'); const t = dbGet('tema', tid); titulo += ' · ' + (t ? t.nombre : 'Tema') + (COMP[comp] ? ' (' + COMP[comp].corto + ')' : ''); nivelDe = (x, s) => nivelCompDe(x, s, comp); }
+  else if (d.tipo === 'part') titulo += ' · Participaciones';
+  if (ses.length === 1 && d.tipo !== 'part') { irFichaDesdeTabla(ses[0].id, d.est, d.etq, d.celda); return; }
+  abrirModal({ titulo, ancho: true, cuerpo: ses.length ? '<p class="muted" style="margin:0">' + (d.tipo === 'part' ? 'Clases en las que participó (' + ses.length + ').' : 'Las ' + ses.length + ' fichas que forman esta nota.') + ' Al abrir una, arriba tendrás el botón para volver aquí.</p><div class="lista">' + ses.map(s => {
+      const x = r.clases[s.id] || {}; const t = s.temaId && dbGet('tema', s.temaId);
+      const izq = d.tipo === 'part' ? partMini((cons.notas.get(s.id + '|' + d.est) || {}).p) : lvHtml(nivelDe(x, s));
+      return '<div class="item" style="background:var(--sup2)">' + izq + '<span class="tx"><b>Clase ' + numeroClase(s) + ' · ' + fechaMedia(s.fecha) + ' · ' + (s.tipo === 'cotejo' ? 'Ficha de cotejo' : 'Rúbrica') + '</b><span>' + esc((t ? t.nombre : '') + estadoClaseTxt(x)) + '</span></span><button class="btn chico" data-act="abrirFichaNota" data-ses="' + s.id + '" data-est="' + d.est + '" data-etq="' + esc(d.etq || 'Registros') + '" data-celda="' + esc(d.celda || '') + '">Abrir</button></div>';
+    }).join('') + '</div>' : '<div class="aviso">Aún no hay fichas que formen esta nota.</div>' });
 };
+ACC.verCelda = d => ACC.abrirNota(Object.assign({ tipo: 'cap', key: d.cap, etq: 'Registro general' }, d));
+ACC.abrirFichaNota = d => irFichaDesdeTabla(d.ses, d.est, d.etq, d.celda);
+function irFichaDesdeTabla(sesId, estId, etq, celda) {
+  cerrarModal(); UI.resaltarEst = estId || null;
+  irConRegreso('#/ses/' + sesId, etq || 'Registros', { celda: celda ? '[data-celda="' + celda + '"]' : '' });
+}
 ACC.cerrarModalIr = d => { cerrarModal(); ir(d.h); };
 function buscadorLocal(id, valor, accion, extra) {
   return '<div class="buscador">' + ICO.lupa + '<label class="oculto" for="' + id + '">Buscar estudiante</label><input id="' + id + '" value="' + esc(valor || '') + '" placeholder="Escribe una letra del nombre…" data-escribe="' + accion + '" autocomplete="off"' + (extra || '') + '></div>';
@@ -3228,7 +3664,7 @@ function regIndividual(cons, aulaId, bim) {
   const lista = cons.ests.filter(e => !q || norm(nombreEst(e)).includes(norm(q)));
   let html = buscadorLocal('bind', q, 'filtroInd', ' data-aula="' + aulaId + '" data-bim="' + bim + '"');
   html += '<div class="chips" id="resInd">' + lista.map(e => '<a class="chip" style="text-decoration:none;color:inherit;' + (e.id === sel ? 'background:var(--acento);color:#fff' : '') + '" href="#/aula/' + aulaId + '/registros/individual?bim=' + bim + '&est=' + e.id + '&q=' + encodeURIComponent(q) + '">' + esc(nombreEst(e)) + '</a>').join('') + '</div>';
-  if (sel && cons.porEst[sel]) html += fichaRegistroEstudiante(cons, sel, true);
+  if (sel && cons.porEst[sel]) html += fichaRegistroEstudiante(cons, sel, true, 'Registro individual');
   else html += '<div class="aviso verde">Elige un estudiante para ver su registro completo.</div>';
   return html;
 }
@@ -3237,13 +3673,13 @@ CAMBIO.filtroInd = (v, d) => {
   const cont = document.getElementById('resInd');
   cont.innerHTML = cons.ests.filter(e => !v || norm(nombreEst(e)).includes(norm(v))).map(e => '<a class="chip" style="text-decoration:none;color:inherit" href="#/aula/' + d.aula + '/registros/individual?bim=' + d.bim + '&est=' + e.id + '&q=' + encodeURIComponent(v) + '">' + esc(nombreEst(e)) + '</a>').join('') || '<span class="muted">Sin resultados</span>';
 };
-function fichaRegistroEstudiante(cons, estId, detalle) {
+function fichaRegistroEstudiante(cons, estId, detalle, etq) {
   const r = cons.porEst[estId];
-  let html = '<div class="grid-3">' + COMPETENCIAS.map(c => '<div class="tarjeta col"><div class="fila" style="justify-content:space-between;flex-wrap:nowrap"><b style="line-height:1.3">' + esc(c.corto) + '</b>' + lvHtml(r.comp[c.id]) + '</div>' +
+  let html = '<div class="grid-3">' + COMPETENCIAS.map(c => '<div class="tarjeta col"><div class="fila" style="justify-content:space-between;flex-wrap:nowrap"><b style="line-height:1.3">' + esc(c.corto) + '</b>' + (etq ? celdaNota(cons, estId, 'comp', c.id, r.comp[c.id], etq) : lvHtml(r.comp[c.id])) + '</div>' +
     c.caps.map(k => { const l = r.cap[k.id]; return '<div class="fila peq" style="flex-wrap:nowrap;gap:8px"><span style="flex:1">' + esc(k.nombre) + '</span><span class="mini-barra"><span style="width:' + (l ? NIVEL_NUM[l] * 25 : 0) + '%;background:' + (l ? COLOR_LV[l] : 'transparent') + '"></span></span><b style="width:26px;text-align:right">' + (l || '—') + '</b></div>'; }).join('') + '</div>').join('') + '</div>';
   if (detalle) {
     html += '<div class="tarjeta col"><h2 style="font-size:18px">Clases del bimestre</h2>' + cons.ses.map(s => { const x = r.clases[s.id]; const t = s.temaId && dbGet('tema', s.temaId);
-      return '<div class="fila" style="flex-wrap:nowrap;border-top:1px solid var(--linea);padding-top:8px">' + nivelesClaseHtml(s, x) + '<span style="flex:1;min-width:0"><b>Clase ' + numeroClase(s) + ' · ' + fechaCorta(s.fecha) + '</b> · ' + (s.tipo === 'cotejo' ? 'Cotejo' : 'Rúbrica') + ' · ' + esc(compsDe(s).map(o => COMP[o].corto).join(' + ')) + (compsDe(s).length > 1 ? '' : ' › ' + esc(CAP[s.cap].corto)) + (t ? ' · ' + esc(t.nombre) : '') + '<br><span class="muted peq">' + (x.estado === 'falta' ? 'Falta (cuenta C)' : x.estado === 'justificada' ? 'Falta justificada (no cuenta)' : x.estado === 'pendiente' ? 'Sin calificar' : x.estado === 'nomat' ? 'Aún no matriculado' : '') + esc((x.motivos || []).join(', ')) + (cons.notas.get(s.id + '|' + estId) && cons.notas.get(s.id + '|' + estId).obs ? ' · Obs.: ' + esc(cons.notas.get(s.id + '|' + estId).obs) : '') + '</span></span></div>'; }).join('') + '</div>';
+      return '<div class="fila' + (etq ? ' fila-enlace' : '') + '"' + (etq ? ' data-act="abrirNota" data-tipo="clase" data-key="' + s.id + '" data-aula="' + cons.aulaId + '" data-bim="' + cons.bim + '" data-est="' + estId + '" data-etq="' + etq + '" role="button" tabindex="0"' : '') + ' style="flex-wrap:nowrap;border-top:1px solid var(--linea);padding-top:8px">' + nivelesClaseHtml(s, x) + '<span style="flex:1;min-width:0"><b>Clase ' + numeroClase(s) + ' · ' + fechaCorta(s.fecha) + '</b> · ' + (s.tipo === 'cotejo' ? 'Cotejo' : 'Rúbrica') + ' · ' + esc(compsDe(s).map(o => COMP[o].corto).join(' + ')) + (compsDe(s).length > 1 ? '' : ' › ' + esc(CAP[s.cap].corto)) + (t ? ' · ' + esc(t.nombre) : '') + '<br><span class="muted peq">' + (x.estado === 'falta' ? 'Falta (cuenta C)' : x.estado === 'justificada' ? 'Falta justificada (no cuenta)' : x.estado === 'pendiente' ? 'Sin calificar' : x.estado === 'nomat' ? 'Aún no matriculado' : '') + esc((x.motivos || []).join(', ')) + (cons.notas.get(s.id + '|' + estId) && cons.notas.get(s.id + '|' + estId).obs ? ' · Obs.: ' + esc(cons.notas.get(s.id + '|' + estId).obs) : '') + '</span></span></div>'; }).join('') + '</div>';
   }
   return html;
 }
@@ -3267,7 +3703,7 @@ function regEstudianteSel(cons, aulaId, bim) {
   const q = UI.params.q || ''; const sel = UI.params.est;
   let html = buscadorLocal('best', q, 'filtroEst', ' data-aula="' + aulaId + '" data-bim="' + bim + '"');
   html += '<div class="chips" id="resEst">' + cons.ests.filter(e => !q || norm(nombreEst(e)).includes(norm(q))).map(e => '<a class="chip" style="text-decoration:none;color:inherit;' + (e.id === sel ? 'background:var(--acento);color:#fff' : '') + '" href="#/aula/' + aulaId + '/registros/estudiante?bim=' + bim + '&est=' + e.id + '">' + esc(nombreEst(e)) + '</a>').join('') + '</div>';
-  if (sel && cons.porEst[sel]) html += estadisticasEstudiante(cons, sel);
+  if (sel && cons.porEst[sel]) html += estadisticasEstudiante(cons, sel, 'Estadísticas por estudiante');
   else html += '<div class="aviso verde">Elige un estudiante para ver sus estadísticas.</div>';
   return html;
 }
@@ -3280,34 +3716,37 @@ function datosAsistencia(aulaId, estId, bim) {
   const e = Object.assign({ id: estId }, dbGet('est', estId));
   const validas = fechas.filter(f => estMatriculado(e, f));
   const regs = validas.map(f => Object.assign({ fecha: f }, asistencia(aulaId, f, estId)));
-  const F = regs.filter(a => a.e === 'F').length, J = regs.filter(a => a.e === 'J').length, T = regs.filter(a => a.e === 'T').length;
+  const F = regs.filter(a => a.e === 'F').length, J = regs.filter(a => a.e === 'J').length, T = regs.filter(a => a.e === 'T').length, SN = regs.filter(a => a.e === 'SN').length, NC = regs.filter(a => a.e === 'NC').length;
   // % de asistencia = clases a las que vino (puntual o tarde) sobre clases dictadas; igual que en el Registro de asistencia
-  return { total: validas.length, P: validas.length - F - J - T, T, F, J, regs, pct: validas.length ? Math.round((validas.length - F - J) * 100 / validas.length) : 100 };
+  return { total: validas.length, P: validas.length - F - J - T - SN - NC, T, F, J, SN, NC, regs, pct: validas.length ? Math.round((validas.length - F - J - NC) * 100 / validas.length) : 100 };
 }
-function estadisticasEstudiante(cons, estId) {
+function estadisticasEstudiante(cons, estId, etq) {
   const r = cons.porEst[estId]; const as = datosAsistencia(cons.aulaId, estId, cons.bim);
   const evals = cons.ses.map(s => r.clases[s.id]).filter(x => x && x.lv);
   const parts = cons.ses.reduce((t, s) => { const n = cons.notas.get(s.id + '|' + estId); return t + (n && n.p ? n.p.length : 0); }, 0);
   const condC = as.regs.filter(a => a.cond === 'C').length;
   const dist = distribucion(evals.map(x => x.lv));
-  return '<div class="kpis"><div class="kpi"><b>' + as.pct + '%</b><span>Asistencia</span></div><div class="kpi"><b>' + evals.length + '</b><span>Clases evaluadas</span></div><div class="kpi"><b>' + parts + '</b><span>Participaciones</span></div><div class="kpi"><b>' + as.F + '</b><span>Faltas</span></div><div class="kpi"><b>' + condC + '</b><span>Conductas C</span></div></div>' +
+  return '<div class="kpis"><div class="kpi"><b>' + as.pct + '%</b><span>Asistencia</span></div><div class="kpi"><b>' + evals.length + '</b><span>Clases evaluadas</span></div><div class="kpi"><b>' + parts + '</b><span>Participaciones</span></div><div class="kpi"><b>' + (as.F + as.NC) + '</b><span>Faltas</span></div><div class="kpi"><b>' + condC + '</b><span>Conductas C</span></div></div>' +
     tarjetaParticipacion(cons, estId) +
-    '<div class="tarjeta col"><h2 style="font-size:18px">Logro clase a clase</h2><div class="linea-tiempo" role="img" aria-label="Nivel de logro en cada clase">' + cons.ses.map(s => { const x = r.clases[s.id]; return '<span title="Clase ' + numeroClase(s) + ': ' + (x.lv || '—') + '" style="height:' + (x.lv ? NIVEL_NUM[x.lv] * 25 : 4) + '%;background:' + (x.lv ? COLOR_LV[x.lv] : 'var(--linea)') + '"></span>'; }).join('') + '</div><span class="muted peq">Cada barra es una clase (más alta = mejor logro).</span>' + barraDist(dist) + leyendaNiveles() + '</div>' +
+    '<div class="tarjeta col"><h2 style="font-size:18px">Logro clase a clase</h2><div class="linea-tiempo" role="img" aria-label="Nivel de logro en cada clase">' + cons.ses.map(s => { const x = r.clases[s.id]; return '<span' + (etq ? ' class="enlace" role="button" data-act="abrirNota" data-tipo="clase" data-key="' + s.id + '" data-aula="' + cons.aulaId + '" data-bim="' + cons.bim + '" data-est="' + estId + '" data-etq="' + etq + '"' : '') + ' title="Clase ' + numeroClase(s) + ': ' + (x.lv || '—') + '" style="height:' + (x.lv ? NIVEL_NUM[x.lv] * 25 : 4) + '%;background:' + (x.lv ? COLOR_LV[x.lv] : 'var(--linea)') + '"></span>'; }).join('') + '</div><span class="muted peq">Cada barra es una clase (más alta = mejor logro).</span>' + barraDist(dist) + leyendaNiveles() + '</div>' +
     fichaRegistroEstudiante(cons, estId, false);
 }
 function regTema(cons) {
   const cols = []; const vistos = new Set();
-  cons.ses.forEach(s => compsDe(s).forEach(o => { const k = s.temaId + '|' + o; if (s.temaId && !vistos.has(k)) { vistos.add(k); cols.push({ k, tema: dbGet('tema', s.temaId), comp: o }); } }));
+  cons.ses.forEach(s => compsDe(s).forEach(o => { const k = s.temaId + '|' + o; if (s.temaId && !vistos.has(k)) { vistos.add(k); cols.push({ k, tema: dbGet('tema', s.temaId), comp: o, n: cons.ses.filter(x => x.temaId === s.temaId && compsDe(x).includes(o)).length }); } }));
   if (!cols.length) return '<div class="aviso">Las fichas de este bimestre aún no tienen tema asignado.</div>';
-  const h = '<tr><th class="num">N.°</th><th class="nom">Estudiante</th>' + cols.map(c => '<th style="min-width:110px" title="' + esc(COMP[c.comp].nombre) + '">' + esc(c.tema ? c.tema.nombre : 'Tema') + '<br><span style="color:var(--acento)">' + esc(COMP[c.comp].corto) + '</span></th>').join('') + COMPETENCIAS.map(c => '<th style="color:var(--tinta)">' + esc(c.corto) + '</th>').join('') + '</tr>';
-  const filas = cons.ests.map((e, i) => '<tr><td class="num">' + (i + 1) + '</td><td class="nom">' + esc(nombreEst(e)) + '</td>' + cols.map(c => '<td>' + lvHtml(cons.porEst[e.id].tema[c.k]) + '</td>').join('') + COMPETENCIAS.map(c => '<td class="compcol">' + lvHtml(cons.porEst[e.id].comp[c.id]) + '</td>').join('') + '</tr>').join('');
-  return '<div class="tabla-caja"><table class="reg"><thead>' + h + '</thead><tbody>' + filas + '</tbody></table></div>' + leyendaNiveles();
+  const etq = 'Notas por tema';
+  const h = '<tr><th class="num">N.°</th><th class="nom">Estudiante</th>' + cols.map(c => '<th style="min-width:110px" title="' + esc(COMP[c.comp].nombre) + '">' + esc(c.tema ? c.tema.nombre : 'Tema') + '<br><span style="color:var(--acento)">' + esc(COMP[c.comp].corto) + '</span><br><span class="th-n">' + c.n + (c.n === 1 ? ' ficha' : ' fichas') + '</span></th>').join('') +
+    COMPETENCIAS.map((c, gi) => '<th class="' + (gi === 0 ? 'g-ini' : '') + '" style="color:var(--tinta)">' + esc(c.corto) + '</th>').join('') + '</tr>';
+  const filas = cons.ests.map((e, i) => inicioFila(e, i) + cols.map(c => '<td>' + celdaNota(cons, e.id, 'tema', c.k, cons.porEst[e.id].tema[c.k], etq) + '</td>').join('') +
+    COMPETENCIAS.map((c, gi) => '<td class="compcol' + (gi === 0 ? ' g-ini' : '') + '">' + celdaNota(cons, e.id, 'comp', c.id, cons.porEst[e.id].comp[c.id], etq) + '</td>').join('') + '</tr>').join('');
+  return tablaFija('<thead>' + h + '</thead><tbody>' + filas + '</tbody>') + leyendaNiveles() + '<p class="muted peq" style="margin:0">Toca una nota para abrir la ficha o rúbrica que la forma.</p>';
 }
 function regCalor(cons) {
   const h = '<tr><th></th>' + cons.ses.map(s => '<th title="' + fechaCorta(s.fecha) + ' · ' + esc(compsDe(s).map(o => COMP[o].corto).join(' + ')) + '">' + numeroClase(s) + '<br>' + compsDe(s).join('+') + '</th>').join('') + '</tr>';
-  const filas = cons.ests.map(e => '<tr><td class="n">' + esc(nombreEst(e)) + '</td>' + cons.ses.map(s => { const x = cons.porEst[e.id].clases[s.id];
+  const filas = cons.ests.map(e => '<tr data-fila="' + e.id + '"' + (UI.filaSel === e.id ? ' class="fila-sel"' : '') + '><td class="n"><button class="nom-btn" data-act="selFila" data-est="' + e.id + '">' + esc(nombreEst(e)) + '</button></td>' + cons.ses.map(s => { const x = cons.porEst[e.id].clases[s.id];
     const cls = x.estado === 'falta' ? 'f' : !x.lv ? 'v' : ''; const cc = x.conducta === 'C' ? ' cc' : '';
-    return '<td class="c ' + cls + cc + '" style="' + (x.lv && x.estado !== 'falta' ? 'background:' + COLOR_LV[x.lv] : '') + '" title="' + esc(nombreEst(e)) + ' · clase ' + numeroClase(s) + ': ' + (x.estado === 'falta' ? 'falta' : x.lv || 'sin nota') + '"></td>'; }).join('') + '</tr>').join('');
+    return '<td class="c ' + cls + cc + '" data-act="abrirNota" data-tipo="clase" data-key="' + s.id + '" data-aula="' + cons.aulaId + '" data-bim="' + cons.bim + '" data-est="' + e.id + '" data-etq="Mapa de calor" data-celda="' + idCelda(e.id, 'clase', s.id) + '" style="' + (x.lv && x.estado !== 'falta' ? 'background:' + COLOR_LV[x.lv] : '') + '" title="' + esc(nombreEst(e)) + ' · clase ' + numeroClase(s) + ': ' + (x.estado === 'falta' ? 'falta' : x.lv || 'sin nota') + '"></td>'; }).join('') + '</tr>').join('');
   return '<div class="tarjeta" style="overflow:auto"><table class="calor"><thead>' + h + '</thead><tbody>' + filas + '</tbody></table></div><div class="leyenda">' + NIVELES.map(l => '<span><i style="background:' + COLOR_LV[l] + '"></i>' + l + '</span>').join('') + '<span><i style="background:#c9d1ce"></i>Falta</span><span><i style="box-shadow:inset 0 0 0 3px var(--tinta)"></i>Conducta C</span><span><i style="background:var(--sup2)"></i>Sin nota / justificada</span></div>';
 }
 
@@ -3370,7 +3809,7 @@ function estAsistencia(e, bim) {
   const d = datosAsistencia(e.aulaId, e.id, bim);
   const inc = d.regs.filter(a => a.e !== 'P').reverse();
   return '<div class="kpis"><div class="kpi"><b>' + d.pct + '%</b><span>Asistencia</span></div><div class="kpi"><b>' + d.P + '</b><span>Presente</span></div><div class="kpi"><b style="color:var(--tarde)">' + d.T + '</b><span>Tardanzas</span></div><div class="kpi"><b style="color:var(--peligro)">' + d.F + '</b><span>Faltas</span></div><div class="kpi"><b>' + d.J + '</b><span>Justificadas</span></div></div>' +
-    '<div class="tarjeta col"><h2 style="font-size:19px">Tardanzas, faltas y justificaciones</h2>' + (inc.length ? inc.map(a => '<div class="fila" style="border-top:1px solid var(--linea);padding-top:8px"><span class="lv ' + (a.e === 'F' ? 'lv-C' : a.e === 'T' ? '' : 'lv-B') + '"' + (a.e === 'T' ? ' style="background:var(--tarde);color:#fff"' : '') + '>' + a.e + '</span><b>' + esc(fechaMedia(a.fecha)) + '</b><span class="muted">' + ({ F: 'Falta', J: 'Justificada', T: 'Tardanza' })[a.e] + '</span></div>').join('') : '<span class="muted">Sin tardanzas ni faltas en este bimestre.</span>') + '</div>';
+    '<div class="tarjeta col"><h2 style="font-size:19px">Tardanzas, faltas e incidencias</h2>' + (inc.length ? inc.map(a => '<div class="fila" style="border-top:1px solid var(--linea);padding-top:8px"><span class="lv ' + (esFaltaInj(a.e) ? 'lv-C' : a.e === 'T' || a.e === 'SN' ? '' : 'lv-B') + '"' + (a.e === 'T' ? ' style="background:var(--tarde);color:#fff"' : a.e === 'SN' ? ' style="background:#c2410c;color:#fff"' : '') + '>' + a.e + '</span><b>' + esc(fechaMedia(a.fecha)) + '</b><span class="muted">' + esc(ASIS_NOM[a.e] || a.e) + (a.hora ? ' · ' + horaBonita(a.hora) : '') + '</span></div>').join('') : '<span class="muted">Sin tardanzas ni faltas en este bimestre.</span>') + '</div>';
 }
 function estRegistroPadres(e, bim) {
   const cons = consolidarAula(e.aulaId, bim); const r = cons.porEst[e.id];
@@ -3395,7 +3834,7 @@ VISTAS.siagie = (p, q) => {
   const bim = Number(q.bim || bimestreDe(hoy()));
   const tabs = '<nav class="fila" style="gap:6px;margin-left:8px"><a class="btn chico" style="' + (modo === 'bimestre' ? 'background:#fff;color:#1d3f8f;border-color:#fff' : 'background:transparent;color:#fff;border-color:rgba(255,255,255,.5)') + '" href="#/siagie/bimestre/' + (aulaId || '') + '?bim=' + bim + '">BIMESTRE</a><a class="btn chico" style="' + (modo === 'progreso' ? 'background:#fff;color:#1d3f8f;border-color:#fff' : 'background:transparent;color:#fff;border-color:rgba(255,255,255,.5)') + '" href="#/siagie/progreso/' + (aulaId || '') + '?bim=' + bim + '">PROGRESO</a></nav>';
   if (!aulaId) return cabecera({ atras: '#/', titulo: 'NOTAS PARA SIAGIE', azul: true, medio: tabs }) + '<main class="pag"><div class="aviso">Agrega tus secciones en Ajustes.</div></main>';
-  const chips = '<div class="fila" style="gap:8px">' + ls.map(a => '<a class="btn' + (a.id === aulaId ? ' azul' : '') + '" style="min-width:72px;' + (a.id === aulaId ? '' : 'border-color:var(--azul);color:var(--azul)') + '" href="#/siagie/' + modo + '/' + a.id + '?bim=' + bim + '">' + esc(a.grado + a.seccion) + '</a>').join('') + '</div>';
+  const chips = '<div class="fila" style="gap:8px">' + botonNotasOcultas() + ls.map(a => '<a class="btn' + (a.id === aulaId ? ' azul' : '') + '" style="min-width:72px;' + (a.id === aulaId ? '' : 'border-color:var(--azul);color:var(--azul)') + '" href="#/siagie/' + modo + '/' + a.id + '?bim=' + bim + '">' + esc(a.grado + a.seccion) + '</a>').join('') + '</div>';
   const cuerpo = modo === 'bimestre' ? siagieBimestre(aulaId, bim) : siagieProgreso(aulaId);
   return cabecera({ atras: '#/', titulo: 'NOTAS PARA SIAGIE', azul: true, medio: tabs, der: modo === 'bimestre' ? selectorBim('#/siagie/bimestre/' + aulaId, bim) : '' }) + '<main class="pag">' + chips + cuerpo + '</main>';
 };
@@ -3405,7 +3844,7 @@ function siagieBimestre(aulaId, bim) {
     const celdas = COMPETENCIAS.map(c => { const x = nivelSiagie(aulaId, bim, e.id, c.id, cons); return '<td><button class="celda-btn" data-act="ajustarSiagie" data-aula="' + aulaId + '" data-bim="' + bim + '" data-est="' + e.id + '" data-c="' + c.id + '" aria-label="Cambiar ' + esc(c.corto) + '">' + lvHtml(x.lv, x.ajustado ? 'ajus' : '') + (x.ajustado ? '<br><span class="peq" style="color:var(--azul)">cambiado</span>' : '') + '</button></td>'; }).join('');
     const conc = COMPETENCIAS.map(c => { const lv = nivelSiagie(aulaId, bim, e.id, c.id, cons).lv; const r = dbGet('concl', aulaId + '|' + bim + '|' + e.id + '|' + c.id);
       if (!r && lv !== 'B' && lv !== 'C') return ''; return '<button class="celda-btn" style="text-align:left;display:block;font-size:13px;white-space:normal;line-height:1.35;margin-bottom:4px" data-act="editarConcl" data-aula="' + aulaId + '" data-bim="' + bim + '" data-est="' + e.id + '" data-c="' + c.id + '"><b>' + c.id + ':</b> ' + (r ? esc(r.texto) : '<i class="muted">' + esc(conclusionSugerida(cons, e.id, c.id) || 'Escribir conclusión…') + ' (sugerida)</i>') + '</button>'; }).join('');
-    return '<tr><td class="num">' + (i + 1) + '</td><td class="nom">' + esc((e.ap || '').toUpperCase() + ', ' + e.no) + '</td>' + celdas + '<td style="text-align:left;white-space:normal;min-width:320px">' + conc + '</td></tr>';
+    return inicioFila(e, i, (e.ap || '').toUpperCase() + ', ' + e.no) + celdas + '<td style="text-align:left;white-space:normal;min-width:320px">' + conc + '</td></tr>';
   }).join('');
   const n = aulas().length;
   const oficial = '<div class="grid-2 no-imp siagie-cajas">' +
@@ -3459,7 +3898,7 @@ ACC.ajustarSiagie = d => {
   const cons = consolidarAula(d.aula, Number(d.bim)); const calc = cons.porEst[d.est] ? cons.porEst[d.est].comp[d.c] : null;
   const o = dbGet('ajuste', d.aula + '|' + d.bim + '|' + d.est + '|' + d.c);
   UI._aj = d;
-  abrirModal({ titulo: nombreEst(dbGet('est', d.est)) + ' · ' + COMP[d.c].corto, cuerpo: '<p style="margin:0">Calculado por el aplicativo: ' + lvHtml(calc) + '</p><div class="campo"><span class="etq">Calificativo para el SIAGIE</span><span class="seg">' + NIVELES.map(l => '<button class="' + ((o ? o.lv : calc) === l ? 'on-' + l : '') + '" data-act="ajSel" data-v="' + l + '">' + l + '</button>').join('') + '</span></div><div class="campo"><label for="ajmot">Motivo del cambio</label><input id="ajmot" class="inp" value="' + esc(o ? o.motivo : '') + '"></div>',
+  abrirModal({ titulo: nombreEst(dbGet('est', d.est)) + ' · ' + COMP[d.c].corto, cuerpo: '<p style="margin:0" class="fila">Calculado por el aplicativo: ' + lvHtml(calc) + (calc ? '<button class="btn chico" data-act="abrirNota" data-tipo="comp" data-key="' + d.c + '" data-aula="' + d.aula + '" data-bim="' + d.bim + '" data-est="' + d.est + '" data-etq="SIAGIE">Ver las fichas que la forman</button>' : '') + '</p><div class="campo"><span class="etq">Calificativo para el SIAGIE</span><span class="seg">' + NIVELES.map(l => '<button class="' + ((o ? o.lv : calc) === l ? 'on-' + l : '') + '" data-act="ajSel" data-v="' + l + '">' + l + '</button>').join('') + '</span></div><div class="campo"><label for="ajmot">Motivo del cambio</label><input id="ajmot" class="inp" value="' + esc(o ? o.motivo : '') + '"></div>',
     pie: (o ? '<button class="btn peligro" data-act="ajQuitar">Volver al calculado</button><span style="flex:1"></span>' : '') + '<button class="btn" data-act="cerrarModal">Cerrar</button>' });
 };
 ACC.ajSel = d => { const x = UI._aj; dbPut('ajuste', x.aula + '|' + x.bim + '|' + x.est + '|' + x.c, { lv: d.v, motivo: document.getElementById('ajmot').value, fecha: Date.now() }); cerrarModal(); render({ mantener: true }); programarSync(); };
@@ -3477,7 +3916,7 @@ function siagieProgreso(aulaId) {
   const colsPorBim = datos.map(x => { const cols = []; const v = new Set(); x.cons.ses.forEach(s => compsDe(s).forEach(o => { const k = s.temaId + '|' + o; if (s.temaId && !v.has(k)) { v.add(k); cols.push({ k, tema: dbGet('tema', s.temaId), comp: o }); } })); return cols; });
   datos.forEach((x, i) => { h1 += '<th class="grupo" colspan="' + (colsPorBim[i].length + 3) + '">' + romano(x.b) + ' Bimestre</th>'; colsPorBim[i].forEach(c => h2 += '<th style="min-width:96px">' + esc(c.tema ? c.tema.nombre : 'Tema') + '<br><span style="color:var(--acento)">' + c.comp + '</span></th>'); COMPETENCIAS.forEach(c => h2 += '<th style="color:var(--tinta)" title="' + esc(c.nombre) + '">' + c.id + '</th>'); });
   h1 += '</tr>'; h2 += '</tr>';
-  const filas = ests.map((e, i) => '<tr><td class="num">' + (i + 1) + '</td><td class="nom">' + esc(nombreEst(e)) + '</td>' + datos.map((x, j) => { const r = x.cons.porEst[e.id] || { tema: {}, comp: {} }; return colsPorBim[j].map(c => '<td>' + lvHtml(r.tema[c.k]) + '</td>').join('') + COMPETENCIAS.map(c => '<td class="compcol">' + lvHtml(r.comp[c.id]) + '</td>').join(''); }).join('') + '</tr>').join('');
+  const filas = ests.map((e, i) => inicioFila(e, i) + datos.map((x, j) => { const r = x.cons.porEst[e.id] || { tema: {}, comp: {} }; return colsPorBim[j].map(c => '<td>' + celdaNota(x.cons, e.id, 'tema', c.k, r.tema[c.k], 'Progreso SIAGIE') + '</td>').join('') + COMPETENCIAS.map(c => '<td class="compcol">' + celdaNota(x.cons, e.id, 'comp', c.id, r.comp[c.id], 'Progreso SIAGIE') + '</td>').join(''); }).join('') + '</tr>').join('');
   return '<div class="tabla-caja"><table class="reg"><thead>' + h1 + h2 + '</thead><tbody>' + filas + '</tbody></table></div><div class="fila"><span class="muted peq" style="flex:1">O = Se comunica oralmente · L = Lee · E = Escribe. Cada tema muestra la competencia con que se evaluó.</span><button class="btn" data-act="excelProgreso" data-aula="' + aulaId + '">Descargar Excel del progreso</button></div>';
 }
 ACC.excelProgreso = d => exportarProgresoExcel(d.aula);
@@ -3787,7 +4226,7 @@ AJ.reglas = () => { const c = cfg(); return '<h1 style="font-size:26px">Reglas d
   '<div class="aviso verde" style="line-height:1.6">Lista de cotejo: Sí = A, No = C. Rúbrica: AD, A, B o C por criterio. Se promedian los criterios (AD=4, A=3, B=2, C=1). Falta injustificada = C. Falta justificada: no cuenta hasta recuperar la nota.</div>' +
   '<div class="campo"><label for="rg1">«Participó bastante» desde (participaciones en la clase)</label><input id="rg1" type="number" min="1" class="inp" style="max-width:160px" value="' + c.bastante + '"></div><p class="muted peq" style="margin:0">Si está en C pero participó bastante y la mayoría de sus participaciones fue AD, A o B, pasa a B (en proceso).</p><label class="fila" style="gap:10px"><input type="checkbox" id="rg4" style="width:22px;height:22px"' + (c.subeBA !== false ? ' checked' : '') + '> Si está en B, participó bastante y la mayoría fue AD o A, pasa a A</label><p class="muted peq" style="margin:0"></p>' +
   '<div class="campo"><label for="rg2">Para subir a AD: mínimo de participaciones</label><input id="rg2" type="number" min="1" class="inp" style="max-width:160px" value="' + c.minAD + '"></div><p class="muted peq" style="margin:0">Si logró (A), tiene al menos ese número de participaciones y la mayoría fue AD, pasa a AD.</p>' +
-  '<div class="campo"><label for="rg3">Grados con regla de conducta C atenuada (AD→B, A→B, B→C)</label><input id="rg3" class="inp" style="max-width:220px" value="' + esc((c.gradosLeves || []).join(', ')) + '"></div><p class="muted peq" style="margin:0">En los demás grados, la conducta C deja el logro de ese día en C.</p>' +
+  '<div class="campo"><label for="rg3">Grados con regla de conducta atenuada</label><input id="rg3" class="inp" style="max-width:220px" value="' + esc((c.gradosLeves || []).join(', ')) + '"></div><p class="muted peq" style="margin:0">En estos grados: conducta C → AD→B, A→B, B→C; conducta B → AD→A, A→B y no baja de B. En los demás grados: la conducta C deja el logro de ese día en C y la B lo baja un nivel (B→C). Cada 2.ª B del bimestre cita a los padres.</p>' +
   '<button class="btn prim" style="align-self:flex-start">Guardar reglas</button></form>'; };
 ACC.guardarReglas = () => { setCfg({ bastante: Math.max(1, Number(document.getElementById('rg1').value) || 12), minAD: Math.max(1, Number(document.getElementById('rg2').value) || 12), subeBA: document.getElementById('rg4').checked, gradosLeves: document.getElementById('rg3').value.split(/[,\s]+/).map(s => s.replace(/\D/g, '')).filter(Boolean) }); programarSync(); toast('Reglas guardadas.'); render(); };
 
@@ -3895,14 +4334,15 @@ function seleccionBorrar() {
   const bim = /^b\d$/.test(per) ? Number(per[1]) : 0, rango = per === 'rango';
   const enFecha = f => rango ? (!!d && !!h && f >= d && f <= h) : bim ? bimestreDe(f) === bim : true;
   const enAula = a => !aula || a === aula;
-  const r = { ses: [], notas: 0, asis: [], asisdia: [], cit: [], grp: [], ajuste: [], concl: [], tema: [], avisos: [] };
+  const r = { ses: [], notas: 0, asis: [], asisdia: [], cit: [], grp: [], inc: [], ajuste: [], concl: [], tema: [], avisos: [] };
   if (rango && (!d || !h)) { r.avisos.push('Elige las dos fechas.'); return { r, que, ok: false }; }
   ['cotejo', 'rubrica'].forEach(t => { if (que.includes(t)) sesiones(s => s.tipo === t && enAula(s.aulaId) && (bim ? bimSes(s) === bim : enFecha(s.fecha))).forEach(s => { r.ses.push(s.id); r.notas += notasDeSesion(s.id).length; }); });
   if (que.includes('asis')) {
     r.asis = dbList('asis').filter(a => enAula(a.aulaId) && enFecha(a.fecha)).map(a => a.id);
     r.asisdia = dbList('asisdia').filter(a => enAula(a.aulaId) && enFecha(a.fecha)).map(a => a.id);
     r.grp = dbList('grp').filter(g => enAula(g.aulaId) && enFecha(g.fecha)).map(g => g.id);
-    r.cit = citaciones(c => enAula(c.aulaId) && enFecha(c.fecha)).map(c => c.id);
+    r.cit = dbList('cit').filter(c => enAula(c.aulaId) && enFecha(c.fecha)).map(c => c.id);
+    r.inc = dbList('inc').filter(i => enAula(i.aulaId) && enFecha(i.fecha)).map(i => i.id);
   }
   if (que.includes('siagie')) {
     if (rango) r.avisos.push('Las notas ajustadas y conclusiones se borran por bimestre, no entre fechas.');
@@ -3943,7 +4383,7 @@ ACC.borrarPartes = async () => {
 };
 function borrarSeleccion(r) {
   r.ses.forEach(id => eliminarSesion(id));
-  r.asis.forEach(id => dbDel('asis', id)); r.asisdia.forEach(id => dbDel('asisdia', id)); r.grp.forEach(id => dbDel('grp', id)); r.cit.forEach(id => dbDel('cit', id));
+  r.asis.forEach(id => dbDel('asis', id)); r.asisdia.forEach(id => dbDel('asisdia', id)); r.grp.forEach(id => dbDel('grp', id)); r.cit.forEach(id => dbDel('cit', id)); r.inc.forEach(id => dbDel('inc', id));
   r.ajuste.forEach(id => dbDel('ajuste', id)); r.concl.forEach(id => dbDel('concl', id)); r.tema.forEach(id => dbDel('tema', id));
   programarSync(500); toast('Listo: se borró lo elegido. Si te equivocaste, restaura el respaldo que descargaste.'); render();
 }
@@ -4083,7 +4523,7 @@ function diagnosticoDatos() {
   DB.recs.forEach((r, k) => { const tp = k.slice(0, k.indexOf(':')); if (!r.d) { cuenta[tp] = (cuenta[tp] || 0) + 1; total++; } bytes += k.length + 84 + (r.v == null ? 4 : JSON.stringify(r.v).length); });
   bytes = Math.round(bytes * 1.03);
   const pct = Math.round(bytes / 1e7 * 100);
-  const nom = { aula: 'secciones', est: 'estudiantes', tema: 'temas', ses: 'fichas', nota: 'notas', asis: 'asistencias', cit: 'citaciones', inf: 'informes', concl: 'conclusiones', mat: 'materiales', grp: 'grupos' };
+  const nom = { aula: 'secciones', est: 'estudiantes', tema: 'temas', ses: 'fichas', nota: 'notas', asis: 'asistencias', cit: 'citaciones', inf: 'informes', concl: 'conclusiones', mat: 'materiales', grp: 'grupos', inc: 'incidencias' };
   const det = Object.keys(nom).filter(k => cuenta[k]).map(k => nom[k] + ' ' + num(cuenta[k])).join(' · ');
   const correos = (DB.meta.colaCorreo || []).length, subidas = typeof subidasPendientes === 'function' ? subidasPendientes() : 0;
   L.push(['Tus datos en este equipo', [
@@ -4174,7 +4614,7 @@ function rachasDeFaltas(aulaId, estId) {
   const rachas = []; let cur = null;
   dias.forEach(f => {
     const a = dbGet('asis', asisClave(aulaId, f, estId));
-    const falta = a && (a.e === 'F' || a.e === 'J');
+    const falta = a && (a.e === 'F' || a.e === 'J' || a.e === 'NC');
     if (falta) { if (!cur) { cur = { desde: f, fechas: [] }; rachas.push(cur); } cur.fechas.push({ f, e: a.e }); cur.hasta = f; }
     else cur = null;
   });
@@ -4197,7 +4637,7 @@ function claseDeFecha(aulaId, f) { const s = sesionesAula(aulaId, bimestreDe(f))
 function fichasDeFecha(aulaId, f) { const l = sesionesAula(aulaId).filter(x => x.fecha === f); const c = l.filter(x => x.tipo === 'cotejo').length, r = l.length - c; return [c ? c + ' cotejo' : '', r ? r + (r > 1 ? ' rúbricas' : ' rúbrica') : ''].filter(Boolean).join(' + '); }
 function informes(filtro) { return dbList('inf').filter(filtro || (() => true)).sort((a, b) => (b.hasta || b.desde || '').localeCompare(a.hasta || a.desde || '')); }
 function resumenInforme(i) {
-  if (i.tipo === 'faltas') return i.n + ' faltas seguidas (' + fechaCorta(i.desde) + ' al ' + fechaCorta(i.hasta) + '): ' + i.fechas.map(x => fechaCorta(x.f) + (x.e === 'J' ? ' justificada' : ' injustificada')).join(', ');
+  if (i.tipo === 'faltas') return i.n + ' faltas seguidas (' + fechaCorta(i.desde) + ' al ' + fechaCorta(i.hasta) + '): ' + i.fechas.map(x => fechaCorta(x.f) + (x.e === 'J' ? ' justificada' : x.e === 'NC' ? ' no entró a clase' : ' injustificada')).join(', ');
   return ESTADOS[i.tipo] + ' desde el ' + fechaMedia(i.desde) + (i.nota ? ' · ' + i.nota : '');
 }
 
@@ -4209,7 +4649,7 @@ function informeParrafos(inf, primera) {
   const regs = dbList('asis').filter(a => a.aulaId === inf.aulaId && a.estId === inf.estId && bimestreDe(a.fecha) === bim);
   const dias = diasDeClase(inf.aulaId).filter(f => bimestreDe(f) === bim && (!est.ingreso || f >= est.ingreso) && (inf.tipo === 'faltas' || f < inf.desde));
   const cuenta = k => regs.filter(a => a.e === k && dias.includes(a.fecha)).length;
-  const P = dias.length - cuenta('T') - cuenta('F') - cuenta('J');
+  const P = dias.length - cuenta('T') - cuenta('F') - cuenta('J') - cuenta('NC');
   const grado = aulaNombre(inf.aulaId).replace('.° ', '.° grado, sección ');
   const p = [];
   p.push(wP([wRun(c.colegio || 'I.E. [NOMBRE DEL COLEGIO]', { b: true, sz: 24 })], { lineaAbajo: true, after: 240, salto: !primera }));
@@ -4220,7 +4660,7 @@ function informeParrafos(inf, primera) {
   p.push(wP([wRun('Fecha: ', { b: true }), wRun(fechaLarga(hoy()))], { lineaAbajo: true, after: 300 }));
   if (inf.tipo === 'faltas') {
     p.push(wP([wRun('Pongo en su conocimiento que el/la estudiante '), wRun(est.ap.toUpperCase() + ', ' + est.no, { b: true }), wRun(', de ' + grado + ', registra '), wRun(inf.n + ' inasistencias seguidas', { b: true }), wRun(' a las clases de ' + (c.area || 'Inglés') + ', del ' + fechaLarga(inf.desde) + ' al ' + fechaLarga(inf.hasta) + ':')], { after: 160 }));
-    inf.fechas.forEach(x => p.push(wP([wRun('• ' + fechaLarga(x.f) + ': '), wRun(x.e === 'J' ? 'falta justificada' : 'falta injustificada', { b: true })], { after: 0 })));
+    inf.fechas.forEach(x => p.push(wP([wRun('• ' + fechaLarga(x.f) + ': '), wRun(x.e === 'J' ? 'falta justificada' : x.e === 'NC' ? 'no entró a clase (falta injustificada)' : 'falta injustificada', { b: true })], { after: 0 })));
     p.push(wP('', { after: 160 }));
   } else {
     const frase = inf.tipo === 'noasiste' ? 'figura en la nómina oficial, pero no asiste a clases desde el ' : inf.tipo === 'trasladado' ? 'ha sido trasladado a otra institución educativa desde el ' : 'se encuentra retirado desde el ';
@@ -4228,7 +4668,7 @@ function informeParrafos(inf, primera) {
     p.push(wP([wRun('Situación: ', { b: true }), wRun(ESTADOS[inf.tipo])], { borde: true, after: 0 }));
     p.push(wP([wRun('Observación: ', { b: true }), wRun(inf.nota || (inf.tipo === 'noasiste' ? 'No se conoce el motivo.' : 'Sin observaciones.'))], { borde: true, after: 200 }));
   }
-  p.push(wP([wRun('Asistencia en el ' + romano(bim) + ' bimestre: ', { b: true }), wRun(pl(dias.length, 'clase', 'clases') + ' · ' + pl(Math.max(P, 0), 'asistencia', 'asistencias') + ', ' + pl(cuenta('T'), 'tardanza', 'tardanzas') + ', ' + pl(cuenta('F'), 'falta injustificada', 'faltas injustificadas') + ' y ' + pl(cuenta('J'), 'justificada', 'justificadas') + '.')], { borde: true, after: 300 }));
+  p.push(wP([wRun('Asistencia en el ' + romano(bim) + ' bimestre: ', { b: true }), wRun(pl(dias.length, 'clase', 'clases') + ' · ' + pl(Math.max(P, 0), 'asistencia', 'asistencias') + ', ' + pl(cuenta('T'), 'tardanza', 'tardanzas') + ', ' + pl(cuenta('F') + cuenta('NC'), 'falta injustificada', 'faltas injustificadas') + ' y ' + pl(cuenta('J'), 'justificada', 'justificadas') + '.')], { borde: true, after: 300 }));
   p.push(wP(wRun('Lo que informo para las acciones que correspondan (comunicación con la familia, tutoría o actualización de la nómina).'), { after: 200 }));
   p.push(wP(wRun('Atentamente,'), { after: 1200 }));
   p.push(wP(wRun('______________________________'), { after: 0 }));
@@ -4329,37 +4769,40 @@ function regAsistencia(aulaId, bim) {
   const ests = estudiantes(aulaId, { incluirRetirados: true });
   if (!dias.length) return '<div class="aviso">Aún no hay asistencia tomada en el ' + romano(bim) + ' Bimestre.</div>';
   const sesDe = {}; sesionesAula(aulaId).forEach(s => { (sesDe[s.fecha] = sesDe[s.fecha] || []).push(s); });
-  const NOM = { P: 'Asistió', T: 'Tardanza', F: 'Falta injustificada', J: 'Falta justificada' };
-  let tot = { P: 0, T: 0, F: 0, J: 0 };
+  const NOM = ASIS_NOM;
+  let tot = { P: 0, T: 0, F: 0, J: 0, SN: 0, NC: 0 };
   const cab = '<tr><th class="num">N.°</th><th class="nom">Estudiante</th><th style="min-width:96px">Situación</th>' + dias.map(f => { const cl = claseDeFecha(aulaId, f); const tom = asistenciaTomada(aulaId, f);
     return '<th class="dia' + (sesDe[f] ? ' con-ficha' : '') + (tom ? '' : ' sin-asis') + '" title="' + esc(fechaLarga(f) + (sesDe[f] ? ' · ' + fichasDeFecha(aulaId, f) : ' · sin ficha ni rúbrica') + (tom ? '' : ' · asistencia NO tomada: todos figuran presentes')) + '">' + DIAS_CORTO[parseISO(f).getDay()] + '<br>' + fechaCorta(f) + (cl ? '<br><b class="ncl">Clase ' + cl + '</b>' : '') + (tom ? '' : '<br><b class="sin">sin asist.</b>') + '</th>'; }).join('') +
-    '<th>P</th><th>T</th><th>F</th><th>J</th><th title="Asistencia (P + T) sobre clases tomadas">%</th></tr>';
+    '<th>P</th><th>T</th><th>F</th><th>J</th><th title="Salió de clase y no regresó">SN</th><th title="No entró a clase">NC</th><th title="Asistencia (P + T + SN) sobre clases tomadas">%</th></tr>';
   const filas = ests.map((e, i) => {
-    const st = estadoEst(e); const c = { P: 0, T: 0, F: 0, J: 0 }; let base = 0;
+    const st = estadoEst(e); const c = { P: 0, T: 0, F: 0, J: 0, SN: 0, NC: 0 }; let base = 0;
     const celdas = dias.map(f => {
       if (e.ingreso && f < e.ingreso) return '<td class="muted" title="Aún no estaba matriculado">·</td>';
       if (e.retiro && f >= e.retiro) return '<td class="muted" title="' + esc(ESTADOS[st]) + '">—</td>';
       const a = asistencia(aulaId, f, e.id); c[a.e]++; base++;
-      const cond = a.cond === 'C' ? '<i class="cC" title="Conducta C">C</i>' : '';
-      return '<td><button class="as as-' + a.e + '" data-act="irDia" data-aula="' + aulaId + '" data-f="' + f + '" title="' + esc(fechaLarga(f) + ' · ' + NOM[a.e] + (a.cond === 'C' ? ' · conducta C' : '') + (sesDe[f] ? '' : ' · sin ficha')) + '">' + a.e + cond + '</button></td>';
+      const cond = a.cond === 'C' ? '<i class="cC" title="Conducta C">C</i>' : a.cond === 'B' ? '<i class="cC cB" title="Conducta B">B</i>' : a.cond === 'AD' ? '<i class="cC cAD" title="Conducta destacada">★</i>' : '';
+      return '<td><button class="as as-' + a.e + '" data-act="irDia" data-aula="' + aulaId + '" data-f="' + f + '" data-est="' + e.id + '" data-celda="' + idCelda(e.id, 'dia', f) + '" title="' + esc(fechaLarga(f) + ' · ' + NOM[a.e] + (a.cond ? ' · conducta ' + a.cond : '') + (sesDe[f] ? '' : ' · sin ficha')) + '">' + a.e + cond + '</button></td>';
     }).join('');
     Object.keys(tot).forEach(k => tot[k] += c[k]);
-    const pct = base ? Math.round((c.P + c.T) * 100 / base) : 0;
-    return '<tr class="' + (st !== 'activo' ? 'inactivo' : '') + '"><td class="num">' + (i + 1) + '</td><td class="nom">' + esc(nombreEst(e)) + '</td><td><span class="etiqueta est-' + st + '">' + ESTADOS[st] + '</span></td>' + celdas +
-      '<td><b>' + c.P + '</b></td><td style="color:var(--tarde)"><b>' + c.T + '</b></td><td style="color:var(--peligro)"><b>' + c.F + '</b></td><td style="color:var(--aviso-t)"><b>' + c.J + '</b></td><td><b style="color:' + (pct < 70 ? 'var(--peligro)' : 'inherit') + '">' + (base ? pct + '%' : '—') + '</b></td></tr>';
+    const pct = base ? Math.round((c.P + c.T + c.SN) * 100 / base) : 0;
+    return '<tr data-fila="' + e.id + '" class="' + (st !== 'activo' ? 'inactivo' : '') + (UI.filaSel === e.id ? ' fila-sel' : '') + '"><td class="num">' + (i + 1) + '</td><td class="nom"><button class="nom-btn" data-act="selFila" data-est="' + e.id + '">' + esc(nombreEst(e)) + '</button></td><td><span class="etiqueta est-' + st + '">' + ESTADOS[st] + '</span></td>' + celdas +
+      '<td><b>' + c.P + '</b></td><td style="color:var(--tarde)"><b>' + c.T + '</b></td><td style="color:var(--peligro)"><b>' + c.F + '</b></td><td style="color:var(--aviso-t)"><b>' + c.J + '</b></td><td style="color:#c2410c"><b>' + c.SN + '</b></td><td style="color:var(--peligro)"><b>' + c.NC + '</b></td><td><b style="color:' + (pct < 70 ? 'var(--peligro)' : 'inherit') + '">' + (base ? pct + '%' : '—') + '</b></td></tr>';
   }).join('');
-  return verificacionFechas(aulaId, bim) + '<div class="tarjeta col"><div class="fila" style="gap:18px;font-size:15px"><b>' + dias.length + ' días de clase</b><span><b>' + tot.P + '</b> asistencias</span><span style="color:var(--tarde)"><b>' + tot.T + '</b> tardanzas</span><span style="color:var(--peligro)"><b>' + tot.F + '</b> faltas injustificadas</span><span style="color:var(--aviso-t)"><b>' + tot.J + '</b> justificadas</span>' +
+  return verificacionFechas(aulaId, bim) + '<div class="tarjeta col"><div class="fila" style="gap:18px;font-size:15px"><b>' + dias.length + ' días de clase</b><span><b>' + tot.P + '</b> asistencias</span><span style="color:var(--tarde)"><b>' + tot.T + '</b> tardanzas</span><span style="color:var(--peligro)"><b>' + tot.F + '</b> faltas injustificadas</span><span style="color:var(--aviso-t)"><b>' + tot.J + '</b> justificadas</span>' + (tot.SN ? '<span style="color:#c2410c"><b>' + tot.SN + '</b> salió y no regresó</span>' : '') + (tot.NC ? '<span style="color:var(--peligro)"><b>' + tot.NC + '</b> no entró a clase</span>' : '') +
     '<span class="muted">' + ests.filter(e => estadoEst(e) !== 'activo').length + ' no activos</span></div>' +
-    '<p class="muted peq" style="margin:0">Solo para consultar: aquí no se cambia nada. Toca una casilla para abrir la ficha o rúbrica de ese día. Cada fecha muestra su número de clase, el mismo de las fichas y rúbricas; las subrayadas tienen ficha o rúbrica.</p></div>' +
-    '<div class="tabla-caja"><table class="reg asis-reg"><thead>' + cab + '</thead><tbody>' + filas + '</tbody></table></div>';
+    '<p class="muted peq" style="margin:0">Solo para consultar: aquí no se cambia nada. Toca una casilla para abrir la ficha o rúbrica de ese día. Cada fecha muestra su número de clase, el mismo de las fichas y rúbricas; las que tienen una raya verde abajo tienen ficha o rúbrica.</p></div>' +
+    tablaFija('<thead>' + cab + '</thead><tbody>' + filas + '</tbody>', 'asis-reg');
 }
 ACC.irDia = d => {
-  const ls = sesionesAula(d.aula).filter(s => s.fecha === d.f);
-  if (!ls.length) { toast('El ' + fechaMedia(d.f) + ' no tiene ficha ni rúbrica.'); return; }
-  if (ls.length === 1) { ir('#/ses/' + ls[0].id); return; }
-  abrirModal({ titulo: fechaMedia(d.f), cuerpo: '<div class="col">' + ls.map(s => '<a class="btn" href="#/ses/' + s.id + '" data-act="cerrarModalIr" data-h="#/ses/' + s.id + '">' + (s.tipo === 'cotejo' ? 'Ficha de cotejo' : 'Rúbrica') + ' · clase ' + numeroClase(s) + (s.temaId && dbGet('tema', s.temaId) ? ' · ' + esc(dbGet('tema', s.temaId).nombre) : '') + '</a>').join('') + '</div>',
+  const ls = sesionesAula(d.aula).filter(s => s.fecha === d.f); const etq = 'Registro de asistencia'; const celda = d.celda ? '[data-celda="' + d.celda + '"]' : '';
+  const asis = '#/aula/' + d.aula + '/asistencia?f=' + d.f;
+  if (!ls.length) { irConRegreso(asis, etq, { celda }); return; }   // sin ficha: a la asistencia de ese día
+  if (ls.length === 1 && d.est) { irFichaDesdeTabla(ls[0].id, d.est, etq, d.celda); return; }
+  abrirModal({ titulo: fechaMedia(d.f), cuerpo: '<div class="col">' + ls.map(s => '<button class="btn" data-act="abrirFichaNota" data-ses="' + s.id + '" data-est="' + (d.est || '') + '" data-etq="' + etq + '" data-celda="' + esc(d.celda || '') + '">' + (s.tipo === 'cotejo' ? 'Ficha de cotejo' : 'Rúbrica') + ' · clase ' + numeroClase(s) + (s.temaId && dbGet('tema', s.temaId) ? ' · ' + esc(dbGet('tema', s.temaId).nombre) : '') + '</button>').join('') +
+    '<button class="btn" data-act="irAsisDia" data-h="' + asis + '" data-celda="' + esc(d.celda || '') + '">Asistencia de ese día</button></div>',
     pie: '<span style="flex:1"></span><button class="btn" data-act="cerrarModal">Cerrar</button>' });
 };
+ACC.irAsisDia = d => { cerrarModal(); irConRegreso(d.h, 'Registro de asistencia', { celda: d.celda ? '[data-celda="' + d.celda + '"]' : '' }); };
 
 /* ---------- Verificación: fechas de asistencia, fichas y rúbricas ---------- */
 function problemasFechas(aulaId, bim) {
@@ -4402,6 +4845,107 @@ function verificacionFechas(aulaId, bim) {
   return '<details class="tarjeta" ' + (avisos.length ? 'open' : '') + ' style="padding:14px 18px"><summary style="cursor:pointer;font-weight:700">Verificación de fechas: ' + (avisos.length ? avisos.length + ' cosa' + (avisos.length > 1 ? 's' : '') + ' por revisar' : 'todo coincide') + (infos.length ? ' · ' + infos.length + ' nota' + (infos.length > 1 ? 's' : '') : '') + '</summary>' +
     (avisos.length ? '<ul class="verif" style="margin:10px 0 0;padding-left:20px;line-height:1.5">' + avisos.map(item).join('') + '</ul>' : '') +
     (infos.length ? '<ul class="verif muted" style="margin:10px 0 0;padding-left:20px;line-height:1.5">' + infos.map(item).join('') + '</ul>' : '') + '</details>';
+}
+
+/* ---------- Incidencias en clase (2.7.6): SN salió y no regresó · NC no entró a clase ----------
+   Cada incidencia genera un informe en Word que llega a tu correo al cerrar la clase.
+   1.ª del bimestre: el informe trae los pasos sugeridos (conversar a solas, derivar si hace falta). Desde la 2.ª: citación a los padres. */
+const SEGUI = { conversacion: 'Conversé con el estudiante', psicologia: 'Lo derivé a psicología', tutoria: 'Lo derivé a tutoría' };
+function incidencias(filtro) { return dbList('inc').filter(filtro || (() => true)).sort((a, b) => b.fecha.localeCompare(a.fecha)); }
+function hechoIncidencia(tipo) { return tipo === 'SN' ? 'salió de clase y no regresó' : 'no entró a clase'; }
+function incidenciaParrafos(inc, primera) {
+  const c = cfg(); const est = dbGet('est', inc.estId) || { ap: '—', no: '' }; const a = asistencia(inc.aulaId, inc.fecha, inc.estId);
+  const tipo = esIncidencia(a.e) ? a.e : inc.tipo; const area = c.area || 'Inglés';
+  const todas = incidenciasBim(inc.aulaId, inc.estId, bimestreDe(inc.fecha));
+  const n = Math.max(1, todas.findIndex(x => x.fecha === inc.fecha) + 1);
+  const cit = dbGet('cit', asisClave(inc.aulaId, inc.fecha, inc.estId));
+  const grado = aulaNombre(inc.aulaId).replace('.° ', '.° grado, sección '); const nombre = est.ap.toUpperCase() + ', ' + est.no;
+  const p = [];
+  p.push(wP([wRun(c.colegio || 'I.E. [NOMBRE DEL COLEGIO]', { b: true, sz: 24 })], { lineaAbajo: true, after: 240, salto: !primera }));
+  p.push(wP(wRun('INFORME DE INCIDENCIA EN CLASE', { b: true, sz: 30 }), { jc: 'center', after: 300 }));
+  p.push(wP([wRun('A: ', { b: true }), wRun('Coordinación de Tutoría / Auxiliar de educación')], { after: 0 }));
+  p.push(wP([wRun('De: ', { b: true }), wRun((c.docente || '[NOMBRE DEL DOCENTE]') + ', docente de ' + area)], { after: 0 }));
+  p.push(wP([wRun('Asunto: ', { b: true }), wRun('Incidencia de ' + nombre + ' · ' + aulaNombre(inc.aulaId))], { after: 0 }));
+  p.push(wP([wRun('Fecha: ', { b: true }), wRun(fechaLarga(hoy()))], { lineaAbajo: true, after: 300 }));
+  p.push(wP([wRun('Pongo en su conocimiento que el/la estudiante '), wRun(nombre, { b: true }), wRun(', de ' + grado + ', el ' + fechaLarga(inc.fecha) + (a.hora ? ' (' + horaBonita(a.hora) + ')' : '') + ', '),
+    wRun(tipo === 'SN' ? 'salió del aula durante la clase de ' + area + ' y no regresó' : 'no ingresó a la clase de ' + area + ' estando en la institución educativa', { b: true }), wRun('.')], { after: 200 }));
+  p.push(wP([wRun('Descripción: ', { b: true }), wRun(a.desc || 'Sin descripción registrada.')], { borde: true, after: 0 }));
+  p.push(wP([wRun('Efecto en la evaluación: ', { b: true }), wRun(tipo === 'SN' ? 'lo que no realizó en la clase se califica C (en inicio).' : 'cuenta como falta injustificada: la clase se califica C (en inicio).')], { borde: true, after: 0 }));
+  p.push(wP([wRun('Incidencias en el ' + romano(bimestreDe(inc.fecha)) + ' bimestre: ', { b: true }), wRun(todas.map((x, i) => (i + 1) + '.ª el ' + fechaCorta(x.fecha) + ': ' + hechoIncidencia(x.e)).join('; ') + '.')], { borde: true, after: 0 }));
+  p.push(wP([wRun('Seguimiento del docente: ', { b: true }), wRun(SEGUI[a.segui] ? SEGUI[a.segui] + '.' : 'por registrar.')], { borde: true, after: 240 }));
+  if (n === 1) {
+    p.push(wP(wRun('Primera incidencia del bimestre · pasos sugeridos', { b: true }), { after: 80 }));
+    ['Conversar a solas con el estudiante ese mismo día o en la clase siguiente, con calma y sin público: ¿qué pasó?, ¿qué necesitabas?, ¿qué harás la próxima vez? Cerrar con un compromiso concreto.',
+      'Derivar a Psicología si se observan tristeza, ansiedad o aislamiento, problemas en casa, alguna situación de riesgo, o si el estudiante no se abre al diálogo.',
+      'Informar a Tutoría si la conducta también ocurre en otras áreas.',
+      'Si vuelve a ocurrir en el bimestre, se citará a sus padres o apoderado.'].forEach(t => p.push(wP(wRun('•  ' + t), { after: 60 })));
+    p.push(wP('', { after: 160 }));
+  } else if (cit && !cit.anulada) {
+    p.push(wP([wRun('Citación a los padres: ', { b: true }), wRun('por ser la ' + n + '.ª incidencia del bimestre se emitió la citación N.° ' + cit.numero + ' para el ' + fechaLarga(cit.cita) + (c.hora ? ', ' + c.hora : '') + '.')], { after: 240 }));
+  }
+  p.push(wP(wRun('Lo informo para las acciones que correspondan (tutoría, auxiliar de educación y familia).'), { after: 200 }));
+  p.push(wP(wRun('Atentamente,'), { after: 1200 }));
+  p.push(wP(wRun('______________________________'), { after: 0 }));
+  p.push(wP(wRun(c.docente || '[NOMBRE DEL DOCENTE]'), { after: 0 }));
+  p.push(wP(wRun('Docente de ' + area), { after: 0 }));
+  return p.join('');
+}
+function nombreIncidencia(inc) { const e = dbGet('est', inc.estId) || { ap: 'estudiante', no: '' }; return 'Informe-incidencia-' + aulaCodigo(inc.aulaId) + '-' + nombreArchivo(e.ap + ' ' + e.no) + '-' + inc.fecha + '.docx'; }
+function derivacionParrafos(aulaId, estId, fecha) {
+  const c = cfg(); const est = dbGet('est', estId) || { ap: '—', no: '' }; const bim = bimestreDe(fecha); const a = asistencia(aulaId, fecha, estId);
+  const incs = incidenciasBim(aulaId, estId, bim); const b = conductasBim(aulaId, estId, bim, 'B'), cc = conductasBim(aulaId, estId, bim, 'C');
+  const linea = t => wP(wRun(t), { after: 0 });
+  const p = [];
+  p.push(wP([wRun(c.colegio || 'I.E. [NOMBRE DEL COLEGIO]', { b: true, sz: 24 })], { lineaAbajo: true, after: 240 }));
+  p.push(wP(wRun('FICHA DE DERIVACIÓN A PSICOLOGÍA', { b: true, sz: 30 }), { jc: 'center', after: 300 }));
+  p.push(wP([wRun('Estudiante: ', { b: true }), wRun(est.ap.toUpperCase() + ', ' + est.no)], { borde: true, after: 0 }));
+  p.push(wP([wRun('Grado y sección: ', { b: true }), wRun(aulaNombre(aulaId).replace('.° ', '.° grado, sección '))], { borde: true, after: 0 }));
+  p.push(wP([wRun('Docente que deriva: ', { b: true }), wRun((c.docente || '[NOMBRE DEL DOCENTE]') + ', área de ' + (c.area || 'Inglés'))], { borde: true, after: 0 }));
+  p.push(wP([wRun('Fecha: ', { b: true }), wRun(fechaLarga(hoy()))], { borde: true, after: 240 }));
+  p.push(wP(wRun('Motivo de la derivación', { b: true }), { after: 80 }));
+  incs.forEach(x => p.push(linea('•  ' + fechaLarga(x.fecha) + (x.hora ? ' (' + horaBonita(x.hora) + ')' : '') + ': ' + hechoIncidencia(x.e) + (x.desc ? '. ' + x.desc : '.'))));
+  cc.forEach(x => p.push(linea('•  ' + fechaLarga(x.fecha) + ': conducta C' + (x.desc ? '. ' + x.desc : '.'))));
+  b.forEach(x => p.push(linea('•  ' + fechaLarga(x.fecha) + ': conducta B' + (x.desc ? '. ' + x.desc : '.'))));
+  if (!incs.length && !cc.length && !b.length) p.push(linea(a.desc || '________________________________________________'));
+  p.push(wP('', { after: 160 }));
+  p.push(wP(wRun('Lo que observé en el estudiante (ánimo, relación con sus compañeros, cambios recientes)', { b: true }), { after: 80 }));
+  [1, 2, 3].forEach(() => p.push(linea('__________________________________________________________________________')));
+  p.push(wP('', { after: 160 }));
+  p.push(wP(wRun('Acciones que ya realicé', { b: true }), { after: 80 }));
+  p.push(linea(a.segui === 'conversacion' ? '•  Conversé a solas con el estudiante.' : '•  __________________________________________________________'));
+  p.push(linea('•  __________________________________________________________'));
+  p.push(wP('', { after: 160 }));
+  p.push(wP([wRun('Lo que solicito: ', { b: true }), wRun('evaluación y acompañamiento psicológico del estudiante, y orientaciones para apoyarlo en el aula.')], { after: 900 }));
+  p.push(wP(wRun('______________________________          ______________________________'), { after: 0 }));
+  p.push(wP(wRun((c.docente || '[NOMBRE DEL DOCENTE]') + '                              Recibido por Psicología'), { after: 0 }));
+  p.push(wP(wRun('Docente de ' + (c.area || 'Inglés') + '                                          Fecha: ______________'), { after: 0 }));
+  return p.join('');
+}
+function nombreDerivacion(aulaId, estId, fecha) { const e = dbGet('est', estId) || { ap: 'estudiante', no: '' }; return 'Derivacion-psicologia-' + aulaCodigo(aulaId) + '-' + nombreArchivo(e.ap + ' ' + e.no) + '-' + fecha + '.docx'; }
+async function descargarDerivacion(aulaId, estId, fecha) { const b = await docxDeCuerpo(derivacionParrafos(aulaId, estId, fecha)); if (b) descargarBlob(b, nombreDerivacion(aulaId, estId, fecha)); }
+async function descargarIncidencia(inc) { const b = await docxDeCuerpo(incidenciaParrafos(inc, true)); if (b) descargarBlob(b, nombreIncidencia(inc)); }
+async function encolarIncidencias(aulaId) {
+  const lista = dbList('inc').filter(i => (!aulaId || i.aulaId === aulaId) && !i.enviada);
+  if (!lista.length) return 0;
+  const yaEnCola = new Set((DB.meta.colaCorreo || []).flatMap(m => m.id.split(',')));
+  const nuevas = lista.filter(i => !yaEnCola.has('inc:' + i.id));
+  if (!nuevas.length) return lista.length;
+  const adjuntos = [];
+  for (const i of nuevas) {
+    const b = await docxDeCuerpo(incidenciaParrafos(i, true)); if (b) adjuntos.push({ nombre: nombreIncidencia(i), b64: await blobABase64(b) });
+    if (asistencia(i.aulaId, i.fecha, i.estId).segui === 'psicologia') { const d = await docxDeCuerpo(derivacionParrafos(i.aulaId, i.estId, i.fecha)); if (d) adjuntos.push({ nombre: nombreDerivacion(i.aulaId, i.estId, i.fecha), b64: await blobABase64(d) }); }
+  }
+  if (!adjuntos.length) return 0;
+  DB.meta.colaCorreo = (DB.meta.colaCorreo || []).concat([{
+    id: nuevas.map(i => 'inc:' + i.id).join(','),
+    asunto: 'Incidencias en clase' + (aulaId ? ' ' + aulaNombre(aulaId) : '') + ' (' + nuevas.length + ')',
+    texto: 'Incidencias registradas en clase.\n\n' + nuevas.map((i, k) => { const a = asistencia(i.aulaId, i.fecha, i.estId); const n = Math.max(1, numeroIncidencia(i.aulaId, i.estId, i.fecha));
+      return (k + 1) + '. ' + nombreEst(dbGet('est', i.estId) || { ap: '—', no: '' }) + ' · ' + aulaNombre(i.aulaId) + ' · ' + fechaCorta(i.fecha) + ' · ' + hechoIncidencia(esIncidencia(a.e) ? a.e : i.tipo) + ' · ' +
+        (n === 1 ? '1.ª incidencia del bimestre: conversa a solas con el estudiante (pasos sugeridos en el Word).' : n + '.ª incidencia del bimestre: se citó a los padres.'); }).join('\n') + '\n\nRegistro Auxiliar',
+    adjuntos
+  }]);
+  guardarMeta(); avisarCambio();
+  return nuevas.length;
 }
 
 'use strict';
@@ -4787,7 +5331,7 @@ async function arrancar() {
     refrescarEstado();
   });
   window.addEventListener('hashchange', () => render());
-  window.addEventListener('resize', () => { aplicarDiseno(); requestAnimationFrame(() => ajustarEspaciosFicha()); });
+  window.addEventListener('resize', () => { aplicarDiseno(); requestAnimationFrame(() => ajustarEspaciosFicha()); clearTimeout(UI._tResize); UI._tResize = setTimeout(() => { if (document.querySelector('.reg-cab')) render({ mantener: true }); }, 300); });
   window.addEventListener('online', () => { refrescarEstado(); programarSync(500); });
   window.addEventListener('offline', () => refrescarEstado());
   document.addEventListener('visibilitychange', () => {
