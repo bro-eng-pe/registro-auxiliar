@@ -639,6 +639,8 @@ body.en-prueba header.cab .estado { background: #fff; color: #7c4a03; font-weigh
 .prueba-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
 .prueba-kpi div { background: var(--sup2); border-radius: 12px; padding: 10px 12px; display: grid; }
 .prueba-kpi b { font-size: 22px; font-variant-numeric: tabular-nums; } .prueba-kpi span { font-size: 13px; color: var(--suave); }
+.prueba-ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; align-items: end; } .prueba-ops select { width: 100%; max-width: 560px; }
+.prueba-hist th:first-child { white-space: normal !important; text-align: left !important; min-width: 130px; } .prueba-hist tr.hoy th, .prueba-hist tr.hoy td { background: var(--acento-sv, var(--sup2)); font-weight: 700; }
 .prueba-tab .bs { font-style: normal; margin: 0 4px; opacity: .6; } @media (max-width: 520px) { .prueba-tab.reg th, .prueba-tab.reg td { padding: 8px 3px; font-size: 13px; } .prueba-tab .bs { margin: 0 1px; } }
 .prueba-tab th, .prueba-tab td { text-align: center; padding: 8px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #velo-prueba { position: fixed; inset: 0; z-index: 9999; background: rgba(10, 25, 22, .55); display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -676,7 +678,7 @@ const PLANTILLA_IE = 'UEsDBBQAAAAIAAsikV1e9HYyvgQBAEQIAQAWAAAAd29yZC9tZWRpYS9pbW
    Núcleo: datos sin conexión, cálculos y sincronización con Google Drive
    ===================================================================== */
 
-const APP_VERSION = '2.7.9';
+const APP_VERSION = '2.7.10';
 
 /* ---------- Currículo: competencias y capacidades del CNEB (Inglés) ---------- */
 const COMPETENCIAS = [
@@ -1265,6 +1267,13 @@ function calcularNivelClase(ses, estId, extra) {
 }
 
 /* ---------- Consolidados ---------- */
+/* AD en el bimestre: «todo» = solo si todas sus clases son AD (la regla acordada). Dentro de la prueba se puede ver cómo quedaría con
+   promedio de 3.5 o más («prom»); en el registro real siempre vale la regla acordada. */
+function reglaAD() { const p = EN_PRUEBA && DB.meta.prueba; return p && p.op && p.op.ad === 'prom' ? 'prom' : 'todo'; }
+function nivelBimestral(lista) {
+  const lv = promedioNiveles(lista); if (lv !== 'A' || reglaAD() !== 'prom') return lv;
+  const v = lista.filter(Boolean).map(l => NIVEL_NUM[l]); return v.reduce((a, b) => a + b, 0) / v.length >= 3.5 - 1e-9 ? 'AD' : lv;
+}
 function consolidarAula(aulaId, bim) {
   const ests = estudiantes(aulaId, { incluirRetirados: false });
   const delBim = sesionesAula(aulaId, bim); const ses = delBim.filter(s => s.comp && s.cap && (s.crit || []).length);
@@ -1291,8 +1300,8 @@ function consolidarAula(aulaId, bim) {
         if (s.temaId) { const k = s.temaId + '|' + o; (acumTema[k] = acumTema[k] || []).push(pc[o]); seTema[k] = seTema[k] !== false && !!pse[o]; }
       });
     });
-    Object.keys(acumCap).forEach(k => r.cap[k] = promedioNiveles(acumCap[k]));
-    Object.keys(acumComp).forEach(k => r.comp[k] = promedioNiveles(acumComp[k]));
+    Object.keys(acumCap).forEach(k => r.cap[k] = nivelBimestral(acumCap[k]));
+    Object.keys(acumComp).forEach(k => r.comp[k] = nivelBimestral(acumComp[k]));
     Object.keys(acumTema).forEach(k => r.tema[k] = promedioNiveles(acumTema[k]));
     // Solo «sin evidencia» (vacíos o justificadas sin recuperar): cuenta C, pero se ve «—»
     Object.keys(seCap).forEach(k => { if (seCap[k]) r.capSE[k] = true; });
@@ -4369,7 +4378,7 @@ AJ.citacion = () => { const c = cfg(); return '<h1 style="font-size:26px">Datos 
 ACC.guardarCit = () => { setCfg({ colegio: document.getElementById('cc1').value.trim(), docente: document.getElementById('cc2').value.trim(), correo: document.getElementById('cc3').value.trim(), diaCita: Number(document.getElementById('cc4').value), hora: document.getElementById('cc5').value.trim(), lugar: document.getElementById('cc6').value.trim(), directora: document.getElementById('cc7').value.trim(), cargoDir: document.getElementById('cc8').value.trim(), subdirector: document.getElementById('cc9').value.trim(), cargoSub: document.getElementById('cc10').value.trim(), nombreAnio: document.getElementById('cc11').value.trim(), nombreAnioDe: Number(hoy().slice(0, 4)) }); programarSync(); toast('Datos guardados.'); render(); };
 
 /* ---------- Reglas ---------- */
-AJ.reglas = () => { const c = cfg(); return '<h1 style="font-size:26px">Reglas de calificación</h1><form class="tarjeta col" data-envio="guardarReglas">' +
+AJ.reglas = () => { const c = cfg(); return '<h1 style="font-size:26px">Reglas de calificación</h1>' + (reglaAD() === 'prom' ? '<div class="aviso">En esta prueba, el AD del bimestre se da con promedio de 3.5 o más. En tu registro real sigue la regla de abajo.</div>' : '') + '<form class="tarjeta col" data-envio="guardarReglas">' +
   '<div class="aviso verde" style="line-height:1.6">Lista de cotejo: Sí = A, No = C. Rúbrica: AD, A, B o C por criterio. Se promedian los criterios (AD=4, A=3, B=2, C=1).<br>Cuentan los criterios que tienen nota en al menos un estudiante de la ficha; ahí, cada vacío vale C (en cotejo, «No»).<br>AD solo si todo es AD (en la clase y en el bimestre). La mitad exacta baja: A y B dan B; B y C dan C; en cotejo de 4 criterios, 3 Sí y 1 No dan B.<br>Falta injustificada o NC = C. Falta justificada: cuenta C hasta recuperar la nota. Antes de su fecha de matrícula, no cuenta.<br>En los registros, «—» es una nota que falta: si es un vacío o una justificada, cuenta como C.</div>' +
   '<div class="campo"><label for="rg1">«Participó bastante» desde (participaciones en la clase)</label><input id="rg1" type="number" min="1" class="inp" style="max-width:160px" value="' + c.bastante + '"></div><p class="muted peq" style="margin:0">Si está en C pero participó bastante y la mayoría de sus participaciones fue AD, A o B, pasa a B (en proceso).</p><label class="fila" style="gap:10px"><input type="checkbox" id="rg4" style="width:22px;height:22px"' + (c.subeBA !== false ? ' checked' : '') + '> Si está en B, participó bastante y la mayoría fue AD o A, pasa a A</label><p class="muted peq" style="margin:0"></p>' +
   '<div class="campo"><label for="rg2">Para subir a AD: mínimo de participaciones</label><input id="rg2" type="number" min="1" class="inp" style="max-width:160px" value="' + c.minAD + '"></div><p class="muted peq" style="margin:0">Si logró (A), tiene al menos ese número de participaciones y la mayoría fue AD, pasa a AD.</p>' +
@@ -6419,23 +6428,38 @@ function usarPase() {
   } catch (e) { return false; }
 }
 function bdEliminar(nombre) { return new Promise(res => { try { const r = indexedDB.deleteDatabase(nombre); r.onsuccess = () => res(true); r.onerror = () => res(false); r.onblocked = () => res(false); } catch (e) { res(false); } }); }
-/* Copia el registro a la base de la prueba y pasa a ella. No escribe nada en la base real. */
-async function empezarPrueba(paquete, op) {
-  if (EN_PRUEBA) return;
-  if (!DB.idb) throw new Error('este navegador no permite guardar la copia. Usa Chrome, Edge o Brave');
-  await idbVaciar(); await bdEliminar(BD_PRUEBA);
+/* Escribe la copia (registro sin los borrados + opciones de la prueba) y vuelve a cargar la app en ella */
+async function abrirCopia(filas, metaReal, paquete, prueba) {
   const db = await idbAbrir(BD_PRUEBA); if (!db) throw new Error('no se pudo crear la copia');
-  const filas = []; DB.recs.forEach((r, k) => { if (!r.d) filas.push(Object.assign({ k }, r)); });
-  const meta = {}; Object.keys(DB.meta).forEach(k => { if (!META_NO_COPIAR.includes(k)) meta[k] = DB.meta[k]; });
-  Object.assign(meta, { dev: 'prueba-' + uid(), demo: true, since: 0, colaCorreo: [], prueba: { inicio: Date.now(), estado: 'pendiente', op } });
+  const meta = {}; Object.keys(metaReal).forEach(k => { if (!META_NO_COPIAR.includes(k)) meta[k] = metaReal[k]; });
+  Object.assign(meta, { dev: 'prueba-' + uid(), demo: true, since: 0, colaCorreo: [], prueba: Object.assign({ inicio: Date.now(), estado: 'pendiente' }, prueba) });
   const ok = await new Promise(res => {
     const tx = db.transaction(['recs', 'meta'], 'readwrite'); const st = tx.objectStore('recs'), mt = tx.objectStore('meta'); st.clear(); mt.clear();
     filas.forEach(f => st.put(f)); mt.put({ k: 'meta', v: meta }); mt.put({ k: 'sucios', v: [] }); mt.put({ k: 'paquete', v: paquete || null });
     tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false);
   });
-  db.close(); if (!ok) { await bdEliminar(BD_PRUEBA); throw new Error('no se pudo escribir la copia (¿falta espacio en el equipo?)'); }
+  db.close(); if (!ok) throw new Error('no se pudo escribir la copia (¿falta espacio en el equipo?)');
   localStorage.setItem('ra-prueba', '1'); darPase();
   location.hash = '#/ajustes/prueba'; location.reload();
+}
+/* Copia el registro a la base de la prueba y pasa a ella. No escribe nada en la base real. */
+async function empezarPrueba(paquete, op) {
+  if (EN_PRUEBA) return;
+  if (!DB.idb) throw new Error('este navegador no permite guardar la copia. Usa Chrome, Edge o Brave');
+  await idbVaciar(); await bdEliminar(BD_PRUEBA);
+  const filas = []; DB.recs.forEach((r, k) => { if (!r.d) filas.push(Object.assign({ k }, r)); });
+  try { await abrirCopia(filas, DB.meta, paquete, { op }); } catch (e) { await bdEliminar(BD_PRUEBA); throw e; }
+}
+/* Dentro de la prueba: vuelve a copiar el registro real (solo lo lee) y lo llena con otras opciones */
+async function rehacerPrueba(paquete, op) {
+  if (!EN_PRUEBA) return;
+  const real = await idbAbrir(BD_REAL); if (!real) throw new Error('no se pudo leer tu registro real');
+  const todo = st => new Promise((ok, mal) => { const r = real.transaction(st, 'readonly').objectStore(st).getAll(); r.onsuccess = () => ok(r.result || []); r.onerror = () => mal(new Error('no se pudo leer tu registro real')); });
+  let filas, metas; try { filas = await todo('recs'); metas = await todo('meta'); } finally { real.close(); }
+  filas = filas.filter(f => !f.d); if (!filas.some(f => String(f.k).startsWith('aula:'))) throw new Error('tu registro real no tiene secciones');
+  const m = metas.find(x => x.k === 'meta'); const guardado = (await idbTodo('meta')).find(x => x.k === 'paquete');
+  DB.pausa = true;   // lo que quede por escribir de la prueba anterior ya no hace falta
+  try { await abrirCopia(filas, (m && m.v) || {}, paquete || (guardado && guardado.v), { op, inicio: (DB.meta.prueba || {}).inicio || Date.now(), hist: (DB.meta.prueba || {}).hist || [] }); } catch (e) { DB.pausa = false; throw e; }
 }
 /* Vuelve al registro real; la copia se borra al abrirlo */
 function terminarPrueba() {
@@ -6451,23 +6475,25 @@ function limpiarRestosPrueba() {
 /* ---------- Paquete y Excel del SIAGIE ---------- */
 function validarPaquete(j) {
   if (!j || j.tipo !== 'registro-auxiliar-prueba' || !Array.isArray(j.sesiones)) return null;
-  const s = j.sesiones.filter(x => x && x.tema && x.comp && Array.isArray(x.crit) && x.crit.length && Array.isArray(x.critCap) && x.critCap.every(k => CAP[k]) && [1, 2, 3].includes(Number(x.bim)));
+  const s = j.sesiones.filter(x => x && x.tema && x.comp && Array.isArray(x.crit) && x.crit.length && Array.isArray(x.critCap) && x.critCap.every(k => CAP[k]) && [1, 2, 3, 4].includes(Number(x.bim)));
   return s.length ? { titulo: String(j.titulo || 'Paquete'), sesiones: s } : null;
 }
-/* Niveles del IV bimestre desde los Excel del SIAGIE: { idEstudiante: { O, L, E } } */
+/* Niveles y conclusiones del IV bimestre desde los Excel del SIAGIE: { idEstudiante: { O, L, E } } */
 async function nivelesDeSiagie(file) {
   const doc = await siagieAbrir(await file.arrayBuffer()); const info = await siagieAnalizar(doc);
   if (info.error) throw new Error(info.error);
   const a = aulas().find(x => String(x.grado) === String(info.grado) && String(x.seccion).toUpperCase() === String(info.seccion).toUpperCase());
   if (!a) throw new Error('la sección ' + info.grado + '.° ' + info.seccion + ' no está en tu registro');
   if (info.bim !== 4) throw new Error('es del ' + romano(info.bim) + ' bimestre; se necesita el del IV');
-  const em = siagieEmparejar(a.id, info.filas); const niveles = {};
-  info.filas.forEach(f => { const e = em.res.get(f.r); if (!e) return; const n = {}; COMPETENCIAS.forEach(c => { const lv = f.previo[c.id] && f.previo[c.id].lv; if (NIVEL_NUM[lv]) n[c.id] = lv; }); if (Object.keys(n).length) niveles[e.id] = n; });
-  return { aula: a, niveles, n: Object.keys(niveles).length };
+  const em = siagieEmparejar(a.id, info.filas); const niveles = {}, concl = {};
+  info.filas.forEach(f => { const e = em.res.get(f.r); if (!e) return; const n = {}; COMPETENCIAS.forEach(c => { const lv = f.previo[c.id] && f.previo[c.id].lv; if (NIVEL_NUM[lv]) n[c.id] = lv; const t = String((f.previo[c.id] || {}).conc || '').trim(); if (t) (concl[e.id] = concl[e.id] || {})[c.id] = t; }); if (Object.keys(n).length) niveles[e.id] = n; });
+  return { aula: a, niveles, concl, n: Object.keys(niveles).length };
 }
 
 /* ---------- Azar repetible (la misma semilla da la misma simulación) ---------- */
 function azarCon(semilla) { let s = semilla >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+/* Una secuencia propia para cada cosa (estudiante, día, ficha): al cambiar una opción de la prueba, lo demás sale igual y se puede comparar */
+function azarDe(semilla, clave) { let h = (2166136261 ^ semilla) >>> 0; for (let i = 0; i < clave.length; i++) h = Math.imul(h ^ clave.charCodeAt(i), 16777619) >>> 0; return azarCon(h); }
 function sortear(az, l) { let r = az(); for (const [v, p] of l) { r -= p; if (r < 0) return v; } return l[l.length - 1][0]; }
 const NIV_DE = ['', 'C', 'B', 'A', 'AD'];
 /* Probabilidad de cada marca según el nivel que trae el estudiante */
@@ -6551,12 +6577,111 @@ function participacionesSimuladas(prom, nivel, az) {
 }
 
 /* ---------- Generador ---------- */
+/* Un día de clase: asistencia, tardanzas, conducta y, a veces, grupos. «fijos» = estudiantes que ese día no faltan */
+function simularDia(x, a, fecha, ests, perf, fijos) {
+  const az = azarDe(x.sem, 'dia|' + a.id + '|' + fecha); dbPut('asisdia', a.id + '|' + fecha, { aulaId: a.id, fecha, tomada: true });
+  ests.forEach(e => {
+    const r1 = az(), r2 = az(), r3 = az(), r4 = az(); if (!estMatriculado(e, fecha)) return; const p = perf[e.id]; const fijo = fijos && fijos.has(e.id);
+    const ev = fijo ? 'P' : sortear(() => r1, [['F', p.F], ['J', p.J], ['T', p.T], ['SN', p.SN], ['NC', p.NC], ['P', 1]]); const pres = ev === 'P' || ev === 'T';
+    const cond = pres && !fijo ? sortear(() => r2, [['C', p.C], ['B', p.B], ['A', .25], [null, 1]]) : null; const desc = cond === 'B' || cond === 'C' ? SIM_CONDUCTA[cond][Math.floor(r3 * SIM_CONDUCTA[cond].length)] : '';
+    const r = { aulaId: a.id, fecha, estId: e.id, e: ev, cond, desc }; if (esIncidencia(ev)) { r.hora = '10:' + pad2(Math.floor(r4 * 60)); r.segui = ''; }
+    dbPut('asis', asisClave(a.id, fecha, e.id), r); x.cta.asis++;
+    if (esIncidencia(ev) || cond === 'B' || cond === 'C') x.revisar.push(r);
+  });
+  if (az() < .15) dbPut('grp', grupoClaveDe(a.id, fecha), { aulaId: a.id, fecha, grupos: armarGruposAzar(ests.map(e => e.id), 5) });
+}
+function crearFicha(x, a, s, fecha) {
+  const n = 1 + sesiones(q => q.aulaId === a.id && q.fecha === fecha && q.tipo === s.tipo).length; const id = x.nid('s');
+  const ses = { aulaId: a.id, tipo: s.tipo, fecha, bim: bimestreDe(fecha), n, temaId: s.temaId, proposito: s.prop || '', producto: s.prod || '', comp: s.comp, cap: s.cap, crit: s.crit, critCap: s.critCap, creada: Date.now() };
+  dbPut('ses', id, ses); x.cta.ses++; return Object.assign({ id }, ses);
+}
+/* Temas del bimestre en el Temario de la copia (los que ya existen se reutilizan) y qué evalúa cada sesión */
+function sesionesConTema(x, g, b, l) {
+  l = l.slice().sort((p, q) => unidadNum(p.unidad) - unidadNum(q.unidad) || p.n - q.n);
+  return l.map(s => {
+    const cu = {}; s.critCap.forEach(k => cu[k] = (cu[k] || 0) + 1); const cap = Object.keys(cu).sort((p, q) => cu[q] - cu[p])[0];
+    const ya = temas(t => String(t.grado) === g && Number(t.bim) === b && norm(t.nombre) === norm(s.tema))[0]; const id = ya ? ya.id : x.nid('t');
+    if (!ya) { x.cta.tema++; dbPut('tema', id, { grado: g, bim: b, unidad: String(unidadNum(s.unidad)), nombre: s.tema, proposito: s.prop || '', producto: s.prod || '', orden: s.n, num: String(s.n), crit: s.crit, critCap: s.critCap, cap, comp: s.comp }); }
+    return Object.assign({}, s, { temaId: id, cap, tipo: x.op.lee === 'rubrica' && s.comp === 'L' ? 'rubrica' : s.tipo });
+  });
+}
+/* Sesiones del IV: las del paquete; si no trae, las del Temario del registro; y de relleno si a una competencia no le toca ninguna */
+function sesionesIV(g, paq) {
+  let l = ((paq && paq.sesiones) || []).filter(s => String(s.grado) === g && Number(s.bim) === 4);
+  if (!l.length) l = temas(t => String(t.grado) === g && Number(t.bim) === 4 && (t.crit || []).length && (t.critCap || []).length === t.crit.length && t.critCap.every(k => CAP[k]))
+    .map((t, i) => { const comp = CAP[t.critCap[0]].comp; return { grado: g, bim: 4, unidad: 'Unidad ' + (unidadNum(t.unidad) || 7), n: Number(t.num) || i + 1, tema: t.nombre, comp, tipo: comp === 'L' || i % 2 === 0 ? 'cotejo' : 'rubrica', crit: t.crit, critCap: t.critCap, prop: t.proposito || '', prod: t.producto || '' }; });
+  COMPETENCIAS.forEach(c => { if (!l.some(s => s.comp === c.id)) l = l.concat([7, 8].flatMap(u => sesionesRelleno(g, 4, u)).filter(s => s.comp === c.id)); });
+  return l;
+}
+/* IV bimestre con los niveles de los Excel. «completar»: deja las fichas del docente y agrega las que faltan para tener las Unidades 7 y 8
+   en las tres competencias. «todo»: cambia el IV de la copia por clases simuladas. Las notas se inventan hasta que el nivel calculado sea el del Excel. */
+function llenarIV(x, a, ests, perf, lista, dias) {
+  const b4 = bimestres()[3]; const fin = b4.fin < hoy() ? b4.fin : hoy(); const cons = consolidarAula(a.id, 4); const excel = x.op.siagie || {};
+  const meta = {}; ests.forEach(e => { const m = meta[e.id] = {}; COMPETENCIAS.forEach(c => { m[c.id] = (excel[e.id] || {})[c.id] || nivelSiagie(a.id, 4, e.id, c.id, cons).lv || null; }); });
+  let comps = COMPETENCIAS.map(c => c.id), fichas = []; const simulados = new Set(); let plan = [];
+  if (x.op.iv === 'todo') {
+    sesionesAula(a.id, 4).forEach(s => eliminarSesion(s.id));
+    ['asis', 'asisdia', 'grp', 'cit', 'inc'].forEach(t => dbList(t).filter(r => r.aulaId === a.id && bimestreDe(r.fecha) === 4).forEach(r => dbDel(t, r.id))); dbList('inf').filter(r => r.aulaId === a.id && bimestreDe(r.hasta || r.desde || r.fecha || hoy()) === 4).forEach(r => dbDel('inf', r.id));
+    plan = planClases(String(a.grado), 4, lista, dias, new Set(diasDeClase(a.id)), x.op.carga).filter(p => p.fecha <= fin);
+  } else {
+    const evaluada = (s, c) => (s.crit || []).some((_, i) => cons.activos[s.id][i] && compDe(s, i) === c);
+    const vacias = cons.ses.filter(s => !cons.activos[s.id].some(Boolean)); fichas = vacias.slice();   // abiertas pero sin ninguna nota: se usan
+    const usados = new Set(sesionesAula(a.id, 4).map(s => s.temaId).filter(Boolean)); const pend = [];
+    comps.forEach(c => { const l = lista.filter(s => s.comp === c); const hay = cons.ses.filter(s => evaluada(s, c) || (vacias.includes(s) && compsDe(s).includes(c))).length; const n = Math.max(0, l.length - hay); if (n) pend.push(...l.filter(s => !usados.has(s.temaId)).slice(-n)); });
+    comps = comps.filter(c => fichas.some(s => compsDe(s).includes(c)) || pend.some(s => s.comp === c));
+    pend.sort((p, q) => unidadNum(p.unidad) - unidadNum(q.unidad) || p.n - q.n);
+    // Fechas: los días en que tomó asistencia sin abrir ninguna ficha; luego, después de su última clase; al final, cualquier día libre
+    const conFicha = new Set(sesionesAula(a.id, 4).map(s => s.fecha)); const deClase = diasDeClase(a.id).filter(f => bimestreDe(f) === 4).sort(); let fechas = deClase.filter(f => !conFicha.has(f));
+    if (fechas.length > pend.length) fechas = repartir(fechas, pend.length);
+    const oc = new Set(deClase); const ult = deClase[deClase.length - 1]; const faltan = () => pend.length - fechas.length;
+    [[ult ? sumarDias(ult, 1) : b4.inicio, dias], [b4.inicio, dias], [b4.inicio, [1, 2, 3, 4, 5]]].forEach(([ini, ds]) => { if (faltan() > 0) repartir(diasEntre(ini, fin, ds, oc), faltan()).forEach(f => { oc.add(f); fechas.push(f); }); });
+    if (faltan() > 0) fechas = fechas.concat(repartir(deClase, faltan()));
+    fechas.sort(); plan = pend.map((s, i) => ({ s, fecha: fechas[i] })).filter(p => p.fecha);
+  }
+  const conAsis = new Set(diasDeClase(a.id)); const porDia = new Map(); plan.forEach(p => { if (!porDia.has(p.fecha)) porDia.set(p.fecha, new Set()); porDia.get(p.fecha).add(p.s.comp); });
+  porDia.forEach((cs, f) => { if (conAsis.has(f)) return; simulados.add(f); simularDia(x, a, f, ests, perf, new Set(ests.filter(e => Array.from(cs).some(c => meta[e.id][c] === 'AD')).map(e => e.id))); });
+  plan.forEach(p => fichas.push(crearFicha(x, a, p.s, p.fecha)));
+  const poner = (s, e, vuelta, extra) => {
+    const as = dbGet('asis', asisClave(a.id, s.fecha, e.id)); const k = s.id + '|' + e.id; if (!as || !estMatriculado(e, s.fecha) || esFaltaInj(as.e)) { dbDel('nota', k); return; }
+    const az = azarDe(x.sem, 'iv|' + vuelta + '|' + a.id + '|' + s.temaId + '|' + e.id); const m = meta[e.id]; const nv = c => NIVEL_NUM[m[c]] || perf[e.id].ref[c]; const AD = compsDe(s).every(c => m[c] === 'AD'); let c, p;
+    if (AD) { c = s.crit.map(() => s.tipo === 'cotejo' ? 'S' : 'AD'); p = s.tipo === 'cotejo' ? Array.from({ length: Math.max(12, Number(cfg().minAD) || 12) }, (_, i, t) => i % 3 === 2 ? 'A' : 'AD') : participacionesSimuladas(Math.min(perf[e.id].part, 5), 4, az); }
+    else { const mov = o => Math.min(4, Math.max(1, nv(o) + (extra || 0))); c = marcasSimuladas(s.tipo, s.crit, s.critCap, { O: mov('O'), L: mov('L'), E: mov('E') }, az); p = participacionesSimuladas(Math.min(perf[e.id].part, 5), nv('O'), az); if (p.length >= 12) p.length = 11; }
+    dbPut('nota', k, { c, p, obs: '', rec: as.e === 'J', sesId: s.id, estId: e.id });
+  };
+  fichas.forEach(s => ests.forEach(e => poner(s, e, 0, 0)));
+  let menos = Infinity, quieto = 0;
+  for (let v = 1; v <= 24 && fichas.length; v++) {
+    const c4 = consolidarAula(a.id, 4); const mal = []; ests.forEach(e => comps.forEach(c => { const q = (excel[e.id] || {})[c]; if (!q) return; const lv = c4.porEst[e.id].comp[c]; if (lv !== q) mal.push([e, c, Math.sign(NIVEL_NUM[q] - (NIVEL_NUM[lv] || 1))]); }));
+    if (!mal.length) break; if (mal.length < menos) { menos = mal.length; quieto = 0; } else if (++quieto >= 6 && v > 15) break;   // los que faltan no se pueden alcanzar: se ponen a mano
+    mal.forEach(([e, c, d]) => { const l = fichas.filter(s => compsDe(s).includes(c));
+      if (d > 0 && v > 4) { const f = l.find(s => simulados.has(s.fecha) && !['P', 'T'].includes((dbGet('asis', asisClave(a.id, s.fecha, e.id)) || {}).e)); if (f) { const id = asisClave(a.id, f.fecha, e.id); dbPut('asis', id, Object.assign({}, dbGet('asis', id), { e: 'P' })); } }
+      l.forEach((s, i) => poner(s, e, v, v > 8 ? d * (v > 14 ? 2 : 1) : v > 2 && (i + v) % 3 === 0 ? d : 0)); });
+  }
+  fichas.forEach(s => { x.cta.iv[s.comp] = (x.cta.iv[s.comp] || 0) + 1; }); x.simIV[a.id] = comps; x.cta.nota += fichas.reduce((t, s) => t + notasDeSesion(s.id).length, 0);
+}
+/* NOTAS PARA SIAGIE del IV igual a los Excel: donde el nivel calculado es otro, se pone a mano (como lo haría el docente) */
+function igualarIV() {
+  const i = DB.meta.prueba || {}; const op = i.op || {}; if (op.iv === 'real' || !op.siagie) return 0; let n = 0;
+  aulas().forEach(a => { const cons = consolidarAula(a.id, 4); const sim = (i.simIV || {})[a.id] || [];
+    cons.ests.forEach(e => COMPETENCIAS.forEach(c => { const q = (op.siagie[e.id] || {})[c.id]; if (!q) return; const k = a.id + '|4|' + e.id + '|' + c.id; const o = dbGet('ajuste', k); const calc = cons.porEst[e.id].comp[c.id];
+      if (calc === q) { if (o && (o.sim || sim.includes(c.id) || o.lv !== q)) dbDel('ajuste', k); } else { n++; if (!o || o.lv !== q) dbPut('ajuste', k, { lv: q, motivo: 'Nivel del Excel del SIAGIE', fecha: Date.now(), sim: 1 }); }
+      const t = ((op.concl || {})[e.id] || {})[c.id]; if (t) { const r = dbGet('concl', k); if (!r || r.texto !== t) dbPut('concl', k, { texto: t }); } })); });
+  return n;
+}
+/* Con las fichas que el docente llenó de verdad en el IV: en cuántos niveles coincide cada regla del AD con sus Excel */
+function compararReglas(op) {
+  const o = { n: 0, todo: 0, prom: 0 }; const antes = op.ad; const ex = op.siagie || {};
+  ['todo', 'prom'].forEach(r => { op.ad = r; aulas().forEach(a => { const cons = consolidarAula(a.id, 4); COMPETENCIAS.forEach(c => {
+    if (!cons.ses.some(s => (s.crit || []).some((_, i) => cons.activos[s.id][i] && compDe(s, i) === c.id))) return;
+    cons.ests.forEach(e => { const q = (ex[e.id] || {})[c.id], lv = cons.porEst[e.id].comp[c.id]; if (!q || !lv) return; if (r === 'todo') o.n++; if (lv === q) o[r]++; }); }); }); });
+  op.ad = antes; return o;
+}
 async function generarPrueba(avance) {
-  const info = DB.meta.prueba; const op = info.op || {}; const fila = (await idbTodo('meta')).find(m => m.k === 'paquete'); const paq = fila && fila.v;
-  const az = azarCon(op.semilla || 20261223); const carga = op.carga === 'max' ? 'max' : 'normal';
+  const info = DB.meta.prueba; const op = info.op || (info.op = {}); const fila = (await idbTodo('meta')).find(m => m.k === 'paquete'); const paq = fila && fila.v;
+  op.semilla = op.semilla || 20261223; op.carga = op.carga === 'max' ? 'max' : 'normal'; op.iv = ['completar', 'todo', 'real'].includes(op.iv) ? op.iv : 'real';
   const paso = async (p, t) => { UI.ultimaActividad = Date.now(); if (avance) avance(p, t); await new Promise(ok => setTimeout(ok, 0)); };
   DB.pausa = true;   // se escribe todo junto al final: si se cierra a medias, la copia queda como al inicio
-  const cta = { ses: 0, nota: 0, asis: 0, tema: 0, saltadas: 0 }; let sig = 1; const nid = p => 'px' + p + (sig++).toString(36);
+  let sig = 1; const x = { op, sem: op.semilla, nid: p => 'px' + p + (sig++).toString(36), cta: { ses: 0, nota: 0, asis: 0, tema: 0, saltadas: 0, iv: {} }, revisar: [], simIV: {} }; const cta = x.cta;
   const y = (paq && paq.sesiones[0].desde || hoy()).slice(0, 4);
   // Fechas de los bimestres: solo si no están puestas
   [['1', '-03-09', '-05-15'], ['2', '-05-18', '-07-24'], ['3', '-08-10', '-10-09'], ['4', '-10-12', '-12-18']].forEach(([n, i, f]) => { const b = dbGet('bim', n); if (!b || !b.inicio || !b.fin) dbPut('bim', n, Object.assign({}, b || {}, { inicio: y + i, fin: y + f })); });
@@ -6565,59 +6690,53 @@ async function generarPrueba(avance) {
     [1, 2, 3].forEach(b => {
       let l = ((paq && paq.sesiones) || []).filter(s => String(s.grado) === g && Number(s.bim) === b);
       const us = [[1, 2], [3, 4], [5, 6]][b - 1]; us.forEach(u => { if (!l.some(s => unidadNum(s.unidad) === u)) l = l.concat(sesionesRelleno(g, b, u)); });
-      l.sort((p, q) => unidadNum(p.unidad) - unidadNum(q.unidad) || p.n - q.n);
-      porGrado[g + '|' + b] = l.map(s => {
-        const cu = {}; s.critCap.forEach(k => cu[k] = (cu[k] || 0) + 1); const cap = Object.keys(cu).sort((p, q) => cu[q] - cu[p])[0];
-        const ya = temas(t => String(t.grado) === g && Number(t.bim) === b && norm(t.nombre) === norm(s.tema))[0]; const id = ya ? ya.id : nid('t');
-        if (!ya) { cta.tema++; dbPut('tema', id, { grado: g, bim: b, unidad: String(unidadNum(s.unidad)), nombre: s.tema, proposito: s.prop || '', producto: s.prod || '', orden: s.n, num: String(s.n), crit: s.crit, critCap: s.critCap, cap, comp: s.comp }); }
-        return Object.assign({}, s, { temaId: id, cap });
-      });
+      porGrado[g + '|' + b] = sesionesConTema(x, g, b, l);
     });
+    if (op.iv !== 'real') porGrado[g + '|4'] = sesionesConTema(x, g, 4, sesionesIV(g, paq));
   });
-  const siagie = op.siagie || {}; const total = ls.length * 3; let hecho = 0; const medidos = { n: 0, comp: 0 }; const revisar = [];
+  info.reglas = compararReglas(op);
+  const siagie = op.siagie || {}; const nb = op.iv === 'real' ? 3 : 4; const total = ls.length * nb; let hecho = 0; const medidos = { n: 0, comp: 0 };
   for (let ia = 0; ia < ls.length; ia++) {
     const a = ls[ia]; const g = String(a.grado); const ests = estudiantes(a.id); const cons4 = consolidarAula(a.id, 4);
     const dias = diasSemanaDe(a.id, ia); const ocupados = new Set(diasDeClase(a.id)); const perf = {};
-    ests.forEach(e => { const p = perf[e.id] = perfilEstudiante(a.id, e, cons4, siagie, az); medidos.n++; medidos.comp += p.medido; });
+    ests.forEach(e => { const p = perf[e.id] = perfilEstudiante(a.id, e, cons4, siagie, azarDe(x.sem, 'perfil|' + e.id)); medidos.n++; medidos.comp += p.medido; });
     for (const b of [1, 2, 3]) {
       await paso(hecho / total, aulaNombre(a.id) + ', ' + romano(b) + ' bimestre');
-      const plan = planClases(g, b, porGrado[g + '|' + b], dias, ocupados, carga); cta.saltadas += Math.max(0, porGrado[g + '|' + b].length - plan.length);
-      const niv = {}; ests.forEach(e => { const o = niv[e.id] = {}; COMPETENCIAS.forEach(c => { o[c.id] = nivelBimestre(perf[e.id].ref[c.id], b, az); }); });
-      const est = {}; const vistos = {};
+      const plan = planClases(g, b, porGrado[g + '|' + b], dias, ocupados, op.carga); cta.saltadas += Math.max(0, porGrado[g + '|' + b].length - plan.length);
+      const niv = {}; ests.forEach(e => { const o = niv[e.id] = {}; COMPETENCIAS.forEach(c => { o[c.id] = nivelBimestre(perf[e.id].ref[c.id], b, azarDe(x.sem, 'niv|' + b + '|' + e.id + '|' + c.id)); }); });
+      const dado = new Set();
       plan.forEach(({ fecha, s }) => {
-        if (!est[fecha]) {
-          const dia = est[fecha] = {}; dbPut('asisdia', a.id + '|' + fecha, { aulaId: a.id, fecha, tomada: true });
-          ests.forEach(e => {
-            if (!estMatriculado(e, fecha)) return; const p = perf[e.id];
-            const ev = sortear(az, [['F', p.F], ['J', p.J], ['T', p.T], ['SN', p.SN], ['NC', p.NC], ['P', 1]]); const pres = ev === 'P' || ev === 'T';
-            const cond = pres ? sortear(az, [['C', p.C], ['B', p.B], ['A', .25], [null, 1]]) : null; const desc = cond === 'B' || cond === 'C' ? SIM_CONDUCTA[cond][Math.floor(az() * SIM_CONDUCTA[cond].length)] : '';
-            const r = { aulaId: a.id, fecha, estId: e.id, e: ev, cond, desc }; if (esIncidencia(ev)) { r.hora = '10:' + pad2(Math.floor(az() * 60)); r.segui = ''; }
-            dbPut('asis', asisClave(a.id, fecha, e.id), r); cta.asis++; dia[e.id] = ev;
-            if (esIncidencia(ev) || cond === 'B' || cond === 'C') revisar.push(r);
-          });
-          if (az() < .15) dbPut('grp', grupoClaveDe(a.id, fecha), { aulaId: a.id, fecha, grupos: armarGruposAzar(ests.map(e => e.id), 5) });
-        }
-        const n = (vistos[fecha + s.tipo] = (vistos[fecha + s.tipo] || 0) + 1); const id = nid('s');
-        dbPut('ses', id, { aulaId: a.id, tipo: s.tipo, fecha, bim: bimestreDe(fecha), n, temaId: s.temaId, proposito: s.prop || '', producto: s.prod || '', comp: s.comp, cap: s.cap, crit: s.crit, critCap: s.critCap, creada: Date.now() }); cta.ses++;
+        if (!dado.has(fecha)) { dado.add(fecha); simularDia(x, a, fecha, ests, perf); }
+        const ses = crearFicha(x, a, s, fecha);
         ests.forEach(e => {
-          const ev = est[fecha][e.id]; if (!ev || esFaltaInj(ev)) return; const rec = ev === 'J' && az() < .6; if (ev === 'J' && !rec) return;
+          const as = dbGet('asis', asisClave(a.id, fecha, e.id)); const ev = as && as.e; if (!ev || esFaltaInj(ev)) return; const az = azarDe(x.sem, 'nota|' + a.id + '|' + s.unidad + '|' + s.n + '|' + fecha + '|' + e.id);
+          const rec = ev === 'J' && az() < .6; if (ev === 'J' && !rec) return;
+          const p = participacionesSimuladas(perf[e.id].part, niv[e.id].O, az); const obs = az() < .015 ? SIM_OBS[Math.floor(az() * SIM_OBS.length)] : '';
           const c = marcasSimuladas(s.tipo, s.crit, s.critCap, niv[e.id], az); if (ev === 'SN') c.forEach((_, i) => { if (i >= c.length / 2) c[i] = null; });
-          dbPut('nota', id + '|' + e.id, { c, p: participacionesSimuladas(perf[e.id].part, niv[e.id].O, az), obs: az() < .015 ? SIM_OBS[Math.floor(az() * SIM_OBS.length)] : '', rec, sesId: id, estId: e.id }); cta.nota++;
+          dbPut('nota', ses.id + '|' + e.id, { c, p, obs, rec, sesId: ses.id, estId: e.id }); cta.nota++;
         });
       });
       hecho++;
     }
+    if (op.iv !== 'real') { await paso(hecho / total, aulaNombre(a.id) + ', IV bimestre'); llenarIV(x, a, ests, perf, porGrado[g + '|4'], dias); hecho++; }
   }
   // Citaciones, incidencias e informes de faltas: con las mismas reglas de siempre
   await paso(.97, 'Citaciones e informes');
-  const bimEst = new Set(); revisar.forEach(r => { if (esIncidencia(r.e)) sincronizarIncidencia(r); bimEst.add(r.aulaId + '|' + r.estId + '|' + bimestreDe(r.fecha)); });
+  const bimEst = new Set(); x.revisar.forEach(r => { if (esIncidencia((dbGet('asis', asisClave(r.aulaId, r.fecha, r.estId)) || {}).e)) sincronizarIncidencia(r); bimEst.add(r.aulaId + '|' + r.estId + '|' + bimestreDe(r.fecha)); });
   bimEst.forEach(k => { const [au, es, b] = k.split('|'); recalcularCitaciones(au, es, Number(b)); });
   ls.forEach(a => estudiantes(a.id).forEach(e => revisarFaltas(a.id, e.id)));
   await paso(.99, 'Guardando');
-  DB.sucios.clear(); DB.meta.colaCorreo = [];
-  Object.assign(info, { estado: 'lista', cta, carga, medidos: medidos.n ? medidos.comp / medidos.n : 0, titulo: paq ? paq.titulo : '', resumen: resumenPrueba() });
+  Object.assign(info, { estado: 'lista', cta, simIV: x.simIV, carga: op.carga, medidos: medidos.n ? medidos.comp / medidos.n : 0, titulo: paq ? paq.titulo : '' });
+  actualizarPrueba(); DB.sucios.clear(); DB.meta.colaCorreo = [];
   DB.pausa = false; await idbVaciar();
   return info;
+}
+/* Niveles del IV, resumen y lista de formas probadas (también al cambiar la regla del AD) */
+function actualizarPrueba() {
+  const i = DB.meta.prueba; const op = i.op || {}; i.aMano = igualarIV(); i.resumen = resumenPrueba();
+  const suma = l => COMPETENCIAS.map(c => [1, 2, 3].reduce((t, b) => t + ((i.resumen[b] || {})[c.id] || {})[l], 0)); const k = [op.carga, op.lee || 'unidades', op.ad || 'todo'].join('|');
+  i.hist = (i.hist || []).filter(h => h.k !== k).concat({ k, carga: op.carga, lee: op.lee || 'unidades', ad: op.ad || 'todo', AD: suma('AD'), C: suma('C') }).slice(-8);
+  guardarMeta();
 }
 /* Cuántos estudiantes quedaron en cada nivel, por bimestre y competencia, y cuántos coinciden con el IV */
 function resumenPrueba() {
@@ -6665,35 +6784,65 @@ function bytesRespaldo() { let b = 0; DB.recs.forEach((r, k) => { b += k.length 
 /* ---------- Pantalla ---------- */
 function msTxt(ms) { return ms < 1000 ? Math.max(1, Math.round(ms)) + ' ms' : (ms / 1000).toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' s'; }
 AJ.prueba = () => EN_PRUEBA ? pantallaEnPrueba() : pantallaPreparar();
+const OPS_PRUEBA = {
+  carga: ['Cantidad de clases', [['normal', 'Normal: unas 18 por bimestre'], ['max', 'Muy cargado: 25, con dos fichas']]],
+  iv: ['IV bimestre', [['completar', 'Tus fichas y lo que falta'], ['todo', 'Todo nuevo, con tus Excel'], ['real', 'Tal como está']]],
+  lee: ['«Lee» se evalúa', [['unidades', 'Con cotejo, como en tus unidades'], ['rubrica', 'Con rúbrica']]],
+  ad: ['AD en el bimestre', [['todo', 'Si todas sus clases son AD (ahora)'], ['prom', 'Con promedio de 3.5 o más']]]
+};
+function selPrueba(k, valor, cambio) { const [et, l] = OPS_PRUEBA[k]; return '<div class="campo"><label for="po-' + k + '">' + et + '</label><select id="po-' + k + '" class="inp" data-cambio="' + (cambio || 'pruebaOp') + '" data-k="' + k + '">' + l.map(([v, t]) => '<option value="' + v + '"' + (v === valor ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div>'; }
+/* Lo que se va eligiendo en pantalla. Dentro de la prueba parte de lo que ya se usó */
+function prepPrueba() {
+  if (UI._prep) return UI._prep; const op = EN_PRUEBA && DB.meta.prueba && DB.meta.prueba.op || {};
+  return UI._prep = { paquete: null, siagie: Object.assign({}, op.siagie), concl: Object.assign({}, op.concl), archivos: [], carga: op.carga || 'normal', iv: op.iv || 'completar', lee: op.lee || 'unidades' };
+}
+function listaArchivosPrueba(p) { return p.archivos.length ? '<ul class="prueba-arch">' + p.archivos.map(x => '<li class="' + (x.ok ? 'ok' : 'mal') + '"><b>' + esc(x.nombre) + '</b><span>' + esc(x.txt) + '</span></li>').join('') + '</ul>' : ''; }
+const AYUDA_OPS = '<p><b>IV bimestre.</b> «Tus fichas y lo que falta»: deja tus fichas como están y agrega las que faltan de tus Unidades 7 y 8, por ejemplo las de «Lee». Usa primero los días en que tomaste asistencia y no abriste ninguna ficha. «Todo nuevo, con tus Excel»: cambia el IV de la copia por clases simuladas en las tres competencias. En los dos casos, NOTAS PARA SIAGIE del IV sale con los niveles y las conclusiones de tus Excel. «Tal como está»: no agrega nada.</p><p><b>«Lee» se evalúa.</b> Con cotejo lo máximo es A, salvo con 12 participaciones. Con rúbrica se puede llegar a AD.</p><p><b>Cantidad de clases.</b> «Muy cargado» llena 25 fechas por bimestre, con una lista de cotejo y una rúbrica en cada una.</p>';
 function pantallaPreparar() {
-  const p = UI._prep || (UI._prep = { paquete: null, siagie: {}, archivos: [], carga: 'normal' }); const hay = aulas().length && dbList('est').length;
+  const p = prepPrueba(); const hay = aulas().length && dbList('est').length;
   return '<h1 style="font-size:26px">Prueba con un año completo</h1>' +
     '<section class="tarjeta col itp-tarjeta"><h2 style="font-size:20px">Llenar el año con notas simuladas</h2>' +
-    ayudaBtn('<p>Sirve para ver si la app aguanta un año lleno de fichas. Inventa notas al azar del I al III bimestre en fichas de cotejo y rúbricas, con asistencia, participaciones y conducta, según cómo le fue a cada estudiante en el IV.</p><p><b>Tu registro real no cambia.</b> Todo se hace en una copia aparte de este equipo. La copia no se sube a Drive ni envía correos, y se borra cuando tocas «Terminar la prueba».</p><p><b>Qué archivos elegir:</b> el paquete de la prueba, que trae las sesiones de tus unidades, y los Excel del SIAGIE del IV bimestre. Puedes elegirlos todos juntos. Sin el paquete usa temas de relleno; sin los Excel usa los niveles de tu registro.</p>') +
+    ayudaBtn('<p>Sirve para ver cómo queda la app con un año lleno de fichas. Inventa notas al azar en fichas de cotejo y rúbricas, con asistencia, participaciones y conducta, según cómo le fue a cada estudiante en el IV.</p><p><b>Tu registro real no cambia.</b> Todo se hace en una copia aparte de este equipo. La copia no se sube a Drive ni envía correos, y se borra cuando tocas «Terminar la prueba».</p><p><b>Qué archivos elegir:</b> el paquete de la prueba, que trae las sesiones de tus unidades, y los Excel del SIAGIE del IV bimestre. Puedes elegirlos todos juntos. Sin el paquete usa temas de relleno; sin los Excel usa los niveles de tu registro.</p>' + AYUDA_OPS) +
     (hay ? '' : '<div class="aviso">Primero agrega tus secciones y estudiantes, o conecta tu respaldo.</div>') +
-    '<div class="fila" style="gap:10px;flex-wrap:wrap"><button class="btn" data-act="pruebaArchivos"' + (hay ? '' : ' disabled') + '>' + ICO.doc + ' Elegir los archivos…</button></div>' +
-    (p.archivos.length ? '<ul class="prueba-arch">' + p.archivos.map(x => '<li class="' + (x.ok ? 'ok' : 'mal') + '"><b>' + esc(x.nombre) + '</b><span>' + esc(x.txt) + '</span></li>').join('') + '</ul>' : '') +
-    '<div class="campo" style="max-width:460px"><label for="pcarga">Cantidad de clases</label><select id="pcarga" class="inp" data-cambio="pruebaCarga"><option value="normal"' + (p.carga === 'normal' ? ' selected' : '') + '>Como en tus unidades: unas 18 por bimestre</option><option value="max"' + (p.carga === 'max' ? ' selected' : '') + '>Año muy cargado: 25 clases por bimestre, con cotejo y rúbrica en cada una</option></select></div>' +
+    '<div class="fila" style="gap:10px;flex-wrap:wrap"><button class="btn" data-act="pruebaArchivos"' + (hay ? '' : ' disabled') + '>' + ICO.doc + ' Elegir los archivos…</button></div>' + listaArchivosPrueba(p) +
+    '<div class="prueba-ops">' + selPrueba('iv', p.iv) + selPrueba('lee', p.lee) + selPrueba('carga', p.carga) + '</div>' +
     '<button class="btn prim" data-act="pruebaEmpezar" style="align-self:flex-start"' + (hay ? '' : ' disabled') + '>Empezar la prueba</button></section>';
 }
+/* Qué se hizo en el IV bimestre, en una frase */
+function textoIV(i) {
+  const op = i.op || {}; const m = i.cta && i.cta.iv || {}; const con = COMPETENCIAS.filter(c => m[c.id]); let t;
+  if (op.iv === 'todo') t = 'IV bimestre: ' + con.reduce((s, c) => s + m[c.id], 0) + ' fichas simuladas en las tres competencias.';
+  else if (op.iv === 'completar') t = con.length ? 'IV bimestre: tus fichas y otras simuladas: ' + con.map(c => m[c.id] + ' de «' + c.corto + '»').join(', ') + '.' : 'IV bimestre: tus fichas. No faltaba ninguna en las tres competencias.';
+  else return 'IV bimestre: una copia de tu registro.';
+  if (op.siagie && Object.keys(op.siagie).length) t += ' NOTAS PARA SIAGIE sale como en tus Excel' + (i.aMano ? ' (' + i.aMano + (i.aMano === 1 ? ' nivel puesto' : ' niveles puestos') + ' a mano, porque el cálculo daba otro)' : '') + '.';
+  return t;
+}
 function pantallaEnPrueba() {
-  const i = DB.meta.prueba || {}; const c = i.cta || {}; const num = n => Number(n || 0).toLocaleString('es-PE'); const h = new Date(i.inicio || Date.now());
+  const i = DB.meta.prueba || {}; const c = i.cta || {}; const op = i.op || {}; const p = prepPrueba(); const num = n => Number(n || 0).toLocaleString('es-PE'); const h = new Date(i.inicio || Date.now());
   if (i.estado !== 'lista') return '<h1 style="font-size:26px">Prueba con un año completo</h1><section class="tarjeta col"><p style="margin:0">Preparando la simulación…</p></section>';
-  const barras = l => l.join('<i class="bs">/</i>'); const r = i.resumen || {}; const tot = t => ['C', 'B', 'A', 'AD'].reduce((s, l) => s + t[l], 0);
+  const barras = l => l.join('<i class="bs">/</i>'); const r = i.resumen || {}; const tot = t => ['C', 'B', 'A', 'AD'].reduce((s, l) => s + t[l], 0); const nEx = Object.keys(op.siagie || {}).length;
   const tabla = '<div class="tabla-caja"><table class="reg prueba-tab"><thead><tr><th>Bimestre</th>' + COMPETENCIAS.map(k => '<th>' + esc(k.corto) + '<br><span class="peq">' + barras(['C', 'B', 'A', 'AD']) + '</span></th>').join('') + '<th>Igual al IV</th></tr></thead><tbody>' +
-    [1, 2, 3, 4].filter(b => r[b]).map(b => '<tr><th>' + romano(b) + (b === 4 ? ' (real)' : '') + '</th>' + COMPETENCIAS.map(k => '<td>' + (tot(r[b][k.id]) ? barras(['C', 'B', 'A', 'AD'].map(l => r[b][k.id][l])) : '-') + '</td>').join('') + '<td>' + (r[b].n ? Math.round(r[b].igual * 100 / r[b].n) + '%' : '') + '</td></tr>').join('') + '</tbody></table></div>';
+    [1, 2, 3, 4].filter(b => r[b]).map(b => '<tr><th>' + romano(b) + (b === 4 ? (nEx ? ' (Excel)' : ' (tuyo)') : '') + '</th>' + COMPETENCIAS.map(k => '<td>' + (tot(r[b][k.id]) ? barras(['C', 'B', 'A', 'AD'].map(l => r[b][k.id][l])) : '-') + '</td>').join('') + '<td>' + (r[b].n ? Math.round(r[b].igual * 100 / r[b].n) + '%' : '') + '</td></tr>').join('') + '</tbody></table></div>';
+  const hist = i.hist || []; const act = [op.carga, op.lee || 'unidades', op.ad || 'todo'].join('|');
+  const formas = hist.length > 1 ? '<h3 style="font-size:17px;margin:4px 0 0">Formas que ya probaste</h3><div class="tabla-caja"><table class="reg prueba-tab prueba-hist"><thead><tr><th>Forma</th><th>AD del I al III<br><span class="peq">' + barras(['Oral', 'Lee', 'Escribe']) + '</span></th><th>C del I al III<br><span class="peq">' + barras(['Oral', 'Lee', 'Escribe']) + '</span></th></tr></thead><tbody>' +
+    hist.slice().sort((x, y) => (x.carga === 'max') - (y.carga === 'max') || (x.lee === 'rubrica') - (y.lee === 'rubrica') || (x.ad === 'prom') - (y.ad === 'prom')).map(x => '<tr' + (x.k === act ? ' class="hoy"' : '') + '><th>' + (x.lee === 'rubrica' ? 'Lee con rúbrica' : 'Lee con cotejo') + ', ' + (x.ad === 'prom' ? 'AD desde 3.5' : 'AD solo si todo es AD') + (x.carga === 'max' ? ', año cargado' : '') + (x.k === act ? ' (ahora)' : '') + '</th><td>' + barras(x.AD) + '</td><td>' + barras(x.C) + '</td></tr>').join('') + '</tbody></table></div>' : '';
   const b = bytesRespaldo(); const pct = Math.round(b / 1e7 * 100); const m = UI._medidas;
   const fila = (est, n, v) => '<div class="diag-fila"><span class="diag-ico d-' + est + '">' + DIAG_ICO[est] + '</span><span class="diag-et">' + esc(n) + '</span><span class="diag-v">' + esc(v) + '</span></div>';
   return '<h1 style="font-size:26px">Prueba con un año completo</h1>' +
     '<section class="tarjeta col itp-tarjeta"><h2 style="font-size:20px">Estás en el modo de prueba</h2>' +
-    ayudaBtn('<p>Usa la app como siempre: abre fichas, marca notas, pasa lista, mira los registros y descarga archivos. Las notas del I, II y III bimestre son inventadas; el IV es una copia del tuyo.</p><p>Nada de lo que hagas aquí llega a tu registro real ni a Drive. Lo que anotes aquí se borra al terminar. Los archivos que descargues llevan «PRUEBA» en el nombre.</p><p>Cuando acabes, toca «Terminar la prueba»: se borra la copia y vuelves a tu registro tal como lo dejaste.</p>') +
-    '<p class="muted" style="margin:0">Desde el ' + fechaCorta(fechaISO(h)) + ' a las ' + pad2(h.getHours()) + ':' + pad2(h.getMinutes()) + (i.titulo ? '. ' + esc(i.titulo) + '.' : '.') + '</p>' +
+    ayudaBtn('<p>Usa la app como siempre: abre fichas, marca notas, pasa lista, mira los registros y descarga archivos. Las notas del I, II y III bimestre son inventadas. En el IV están tus fichas y, según lo que elegiste, otras simuladas.</p><p>Nada de lo que hagas aquí llega a tu registro real ni a Drive. Lo que anotes aquí se borra al terminar o al volver a llenar. Los archivos que descargues llevan «PRUEBA» en el nombre.</p><p><b>AD en el bimestre:</b> cambia la regla solo dentro de la prueba y mira cómo se mueve la tabla. Las notas de las fichas son las mismas.</p><p>Cuando acabes, toca «Terminar la prueba»: se borra la copia y vuelves a tu registro tal como lo dejaste.</p>') +
+    '<p class="muted" style="margin:0">Desde el ' + fechaCorta(fechaISO(h)) + ' a las ' + pad2(h.getHours()) + ':' + pad2(h.getMinutes()) + (i.titulo ? '. ' + esc(i.titulo) + '.' : '.') + ' ' + esc(textoIV(i)) + '</p>' +
     '<div class="prueba-kpi">' + [[c.ses, 'fichas simuladas'], [c.nota, 'notas de estudiantes'], [c.asis, 'asistencias'], [sesiones().length, 'fichas en total']].map(([n, t]) => '<div><b>' + num(n) + '</b><span>' + t + '</span></div>').join('') + '</div>' +
-    '<h3 style="font-size:17px;margin:4px 0 0">Estudiantes en cada nivel</h3>' + tabla + '</section>' +
+    '<h3 style="font-size:17px;margin:4px 0 0">Estudiantes en cada nivel</h3><div class="prueba-ops">' + selPrueba('ad', op.ad || 'todo', 'pruebaAD') + '</div>' + (i.reglas && i.reglas.n ? '<p class="muted" style="margin:0">Con las fichas que tú llenaste en el IV, la regla de ahora da el mismo nivel que tus Excel en ' + i.reglas.todo + ' de ' + i.reglas.n + ' casos; con promedio de 3.5 o más, en ' + i.reglas.prom + '.</p>' : '') + tabla + formas + '</section>' +
+    '<section class="tarjeta col itp-tarjeta"><h2 style="font-size:20px">Probar de otra forma</h2>' +
+    ayudaBtn('<p>Elige otras opciones y toca «Volver a llenar». La app copia otra vez tu registro real, sin cambiarlo, y lo llena de nuevo. No hace falta terminar la prueba.</p>' + AYUDA_OPS + '<p>Si cambias una opción, lo demás se queda con las mismas notas para que puedas comparar. Si no cambias ninguna, inventa otras notas.</p>') +
+    '<p class="muted" style="margin:0">' + (i.titulo ? 'Paquete: ' + esc(i.titulo) : 'Sin paquete: temas de relleno') + '. ' + (nEx ? 'Excel del IV: ' + nEx + ' estudiantes.' : 'Sin los Excel del IV: usa los niveles de tu registro.') + '</p>' +
+    '<div class="prueba-ops">' + selPrueba('iv', p.iv) + selPrueba('lee', p.lee) + selPrueba('carga', p.carga) + '</div>' + listaArchivosPrueba(p) +
+    '<div class="fila" style="gap:10px;flex-wrap:wrap"><button class="btn prim" data-act="pruebaRehacer">Volver a llenar</button><button class="btn" data-act="pruebaArchivos">' + ICO.doc + ' Elegir otros archivos…</button></div></section>' +
     '<section class="tarjeta col itp-tarjeta"><h2 style="font-size:20px">Velocidad en este equipo</h2>' +
     ayudaBtn('<p>Mide cuánto tarda este equipo en hacer lo de todos los días con el año lleno. Hazlo en la tableta y también en la laptop.</p><p>✓ va bien, ! se siente lento, ✗ demora demasiado. Si sale algún ✗, copia el resultado y pégalo en el chat donde trabajamos la app.</p>') +
     (m ? '<div class="col" style="gap:2px">' + m.map(x => fila(x.ms <= x.max ? 'ok' : x.ms <= x.max * 3 ? 'aviso' : 'mal', x.n, msTxt(x.ms))).join('') + fila(pct >= 85 ? 'mal' : pct >= 60 ? 'aviso' : 'ok', 'Tamaño del respaldo en Drive', (b / 1048576).toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' MB de 10 MB (' + pct + '%)') + '</div>' : '') +
-    '<div class="fila" style="gap:10px;flex-wrap:wrap"><button class="btn prim" data-act="pruebaMedir">' + (m ? 'Medir otra vez' : 'Medir la velocidad') + '</button>' + (m ? '<button class="btn" data-act="pruebaCopiar">Copiar el resultado</button>' : '') + '</div></section>' +
+    '<div class="fila" style="gap:10px;flex-wrap:wrap"><button class="btn' + (m ? '' : ' prim') + '" data-act="pruebaMedir">' + (m ? 'Medir otra vez' : 'Medir la velocidad') + '</button>' + (m ? '<button class="btn" data-act="pruebaCopiar">Copiar el resultado</button>' : '') + '</div></section>' +
     '<section class="tarjeta col"><h2 style="font-size:20px;margin:0">Terminar</h2><p class="muted" style="margin:0">Borra la copia con las notas inventadas y vuelve a tu registro real.</p><button class="btn peligro" data-act="pruebaTerminar" style="align-self:flex-start">Terminar la prueba</button></section>';
 }
 function velo(titulo) {
@@ -6710,22 +6859,29 @@ async function arrancarPrueba() {
   catch (e) { console.error(e); v.quitar(); abrirModal({ titulo: 'No se pudo llenar la prueba', cuerpo: '<p style="margin:0;line-height:1.5">' + esc(e && e.message || e) + '. Tu registro real está intacto.</p>', pie: '<button class="btn prim" data-act="pruebaSalirYa">Volver a mi registro</button>' }); }
   UI._generando = false; render();
 }
-CAMBIO.pruebaCarga = v => { if (UI._prep) UI._prep.carga = v; };
+CAMBIO.pruebaOp = (v, d) => { prepPrueba()[d.k] = v; };
+CAMBIO.pruebaAD = v => { const i = DB.meta.prueba; if (!i) return; i.op.ad = v; actualizarPrueba(); render({ mantener: true, forzar: true }); toast(v === 'prom' ? 'AD con promedio de 3.5 o más, solo en esta prueba.' : 'AD solo si todas sus clases son AD, como en tu registro.'); };
 ACC.pruebaArchivos = () => elegirArchivos('.json,.xlsx,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', true, async files => {
-  const p = UI._prep || (UI._prep = { paquete: null, siagie: {}, archivos: [], carga: 'normal' });
+  const p = prepPrueba();
   for (const f of files) {
     p.archivos = p.archivos.filter(x => x.nombre !== f.name);
     try {
       if (/\.json$/i.test(f.name)) { const q = validarPaquete(JSON.parse(await f.text())); if (!q) throw new Error('no es el paquete de la prueba'); p.paquete = q; p.archivos.push({ nombre: f.name, ok: true, txt: q.titulo + ': ' + q.sesiones.length + ' sesiones' }); }
-      else { const s = await nivelesDeSiagie(f); Object.assign(p.siagie, s.niveles); p.archivos.push({ nombre: f.name, ok: true, txt: aulaNombre(s.aula.id) + ', IV bimestre: niveles de ' + s.n + ' estudiantes' }); }
+      else { const s = await nivelesDeSiagie(f); Object.assign(p.siagie, s.niveles); Object.assign(p.concl, s.concl); p.archivos.push({ nombre: f.name, ok: true, txt: aulaNombre(s.aula.id) + ', IV bimestre: niveles de ' + s.n + ' estudiantes' }); }
     } catch (e) { p.archivos.push({ nombre: f.name, ok: false, txt: 'No se usará: ' + (e && e.message || e) + '.' }); }
   }
   render({ mantener: true, forzar: true });
 });
 ACC.pruebaEmpezar = async () => {
-  const p = UI._prep || {}; const c = document.getElementById('pcarga'); const carga = c ? c.value : 'normal'; toast('Preparando la copia…');
-  try { await empezarPrueba(p.paquete, { carga, siagie: p.siagie, semilla: Math.floor(Math.random() * 1e9) }); }
+  const p = prepPrueba(); toast('Preparando la copia…');
+  try { await empezarPrueba(p.paquete, { carga: p.carga, iv: p.iv, lee: p.lee, ad: 'todo', siagie: p.siagie, concl: p.concl, semilla: Math.floor(Math.random() * 1e9) }); }
   catch (e) { toast('No se pudo empezar: ' + (e && e.message || e) + '.', 'error'); }
+};
+ACC.pruebaRehacer = async () => {
+  const p = prepPrueba(); const op = (DB.meta.prueba || {}).op || {}; const cambio = p.archivos.some(x => x.ok) || p.carga !== op.carga || p.iv !== op.iv || p.lee !== (op.lee || 'unidades');
+  const v = velo('Volviendo a llenar…'); v.poner(.05, 'Copiando tu registro');
+  try { await rehacerPrueba(p.paquete, { carga: p.carga, iv: p.iv, lee: p.lee, ad: op.ad || 'todo', siagie: p.siagie, concl: p.concl, semilla: cambio && op.semilla ? op.semilla : Math.floor(Math.random() * 1e9) }); }
+  catch (e) { v.quitar(); toast('No se pudo volver a llenar: ' + (e && e.message || e) + '.', 'error'); }
 };
 ACC.pruebaMedir = async () => {
   if (UI._midiendo) return; UI._midiendo = true; const v = velo('Midiendo la velocidad…'); let k = 0; const y = window.scrollY;
@@ -6734,7 +6890,7 @@ ACC.pruebaMedir = async () => {
 };
 ACC.pruebaCopiar = async () => {
   const m = UI._medidas || []; const i = DB.meta.prueba || {}; const c = i.cta || {};
-  const t = 'Registro Auxiliar ' + APP_VERSION + ' · Prueba con un año completo\nEquipo: ' + navegadorTexto() + ', ' + innerWidth + ' × ' + innerHeight + '\nCarga: ' + (i.carga === 'max' ? 'año muy cargado' : 'como las unidades') + ' · ' + c.ses + ' fichas simuladas, ' + c.nota + ' notas, ' + c.asis + ' asistencias\n' + m.map(x => (x.ms <= x.max ? '✓ ' : x.ms <= x.max * 3 ? '! ' : '✗ ') + x.n + ': ' + msTxt(x.ms)).join('\n') + '\nTamaño del respaldo: ' + (bytesRespaldo() / 1048576).toFixed(1) + ' MB de 10 MB';
+  const t = 'Registro Auxiliar ' + APP_VERSION + ' · Prueba con un año completo\nEquipo: ' + navegadorTexto() + ', ' + innerWidth + ' × ' + innerHeight + '\nCarga: ' + (i.carga === 'max' ? 'año muy cargado' : 'como las unidades') + ', Lee con ' + ((i.op || {}).lee === 'rubrica' ? 'rúbrica' : 'cotejo') + ', IV ' + ((i.op || {}).iv || 'real') + ' · ' + c.ses + ' fichas simuladas, ' + c.nota + ' notas, ' + c.asis + ' asistencias\n' + m.map(x => (x.ms <= x.max ? '✓ ' : x.ms <= x.max * 3 ? '! ' : '✗ ') + x.n + ': ' + msTxt(x.ms)).join('\n') + '\nTamaño del respaldo: ' + (bytesRespaldo() / 1048576).toFixed(1) + ' MB de 10 MB';
   try { await navigator.clipboard.writeText(t); toast('Resultado copiado. Pégalo en el chat.'); } catch (e) { abrirModal({ titulo: 'Resultado', cuerpo: '<textarea class="inp" style="min-height:260px;font-size:13px" readonly>' + esc(t) + '</textarea>', pie: '<button class="btn prim" data-act="cerrarModal">Listo</button>' }); }
 };
 ACC.pruebaTerminar = () => confirmar('Terminar la prueba', 'Se borra la copia con las notas inventadas. Tu registro real vuelve tal como lo dejaste.', 'Terminar la prueba', () => terminarPrueba(), true);
