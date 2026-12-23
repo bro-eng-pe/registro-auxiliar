@@ -219,7 +219,7 @@ html.modo-tarjetas .frow.cond { background: var(--peligro-sv); }
 
 /* ---------- Botones de fecha ---------- */
 .grid-fechas { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
-.fecha-btn { min-height: 96px; border-radius: 16px; border: 2px solid var(--acento); background: var(--sup); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 0 16px; text-align: left; }
+.fecha-btn { min-height: 96px; border-radius: 16px; border: 2px solid var(--acento); background: var(--sup); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 12px 16px; text-align: left; overflow-wrap: anywhere; }
 .fecha-btn b { font-family: var(--titulo); font-size: 22px; }
 .fecha-btn span { font-size: 14px; opacity: .9; }
 .fecha-btn.hoy { background: var(--acento); color: #fff; }
@@ -628,6 +628,24 @@ html:not(.modo-tarjetas) .ficha-lista .frow > .fn b { max-width: calc(var(--anch
 .ayuda[open] > summary { background: var(--sup2); color: var(--acento-osc); box-shadow: 0 0 0 2px var(--acento); }
 .ayuda-tx { padding: 12px 14px; border-radius: 12px; background: var(--acento-sv); color: var(--tinta); font-size: 15px; line-height: 1.5; }
 .ayuda-tx p { margin: 0 0 8px; } .ayuda-tx p:last-child { margin: 0; }
+/* 2.7.9 · Modo de prueba: la cabecera a rayas avisa en todas las pantallas que las notas son simuladas */
+body.en-prueba header.cab { background: repeating-linear-gradient(-45deg, #7c4a03, #7c4a03 16px, #925a0a 16px, #925a0a 32px) !important; }
+body.en-prueba header.cab .estado { background: #fff; color: #7c4a03; font-weight: 700; }
+.prueba-arch { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.prueba-arch li { display: grid; gap: 2px; padding: 8px 12px 8px 34px; border-radius: 10px; background: var(--sup2); position: relative; overflow-wrap: anywhere; }
+.prueba-arch li::before { content: '✓'; position: absolute; left: 12px; top: 8px; font-weight: 800; color: var(--acento-osc); }
+.prueba-arch li.mal::before { content: '✗'; color: var(--peligro); }
+.prueba-arch li span { font-size: 14px; color: var(--suave); }
+.prueba-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.prueba-kpi div { background: var(--sup2); border-radius: 12px; padding: 10px 12px; display: grid; }
+.prueba-kpi b { font-size: 22px; font-variant-numeric: tabular-nums; } .prueba-kpi span { font-size: 13px; color: var(--suave); }
+.prueba-tab .bs { font-style: normal; margin: 0 4px; opacity: .6; } @media (max-width: 520px) { .prueba-tab.reg th, .prueba-tab.reg td { padding: 8px 3px; font-size: 13px; } .prueba-tab .bs { margin: 0 1px; } }
+.prueba-tab th, .prueba-tab td { text-align: center; padding: 8px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#velo-prueba { position: fixed; inset: 0; z-index: 9999; background: rgba(10, 25, 22, .55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+#velo-prueba .caja { background: var(--sup); color: var(--tinta); border-radius: 18px; padding: 22px 24px; width: min(420px, 100%); display: grid; gap: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+#velo-prueba .barra { height: 12px; border-radius: 99px; background: var(--sup2); overflow: hidden; } #velo-prueba .barra i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .15s; }
+#velo-prueba .caja > span { min-height: 20px; color: var(--suave); font-size: 14px; }
+
 
 </style>
 </head>
@@ -658,7 +676,7 @@ const PLANTILLA_IE = 'UEsDBBQAAAAIAAsikV1e9HYyvgQBAEQIAQAWAAAAd29yZC9tZWRpYS9pbW
    Núcleo: datos sin conexión, cálculos y sincronización con Google Drive
    ===================================================================== */
 
-const APP_VERSION = '2.7.8';
+const APP_VERSION = '2.7.9';
 
 /* ---------- Currículo: competencias y capacidades del CNEB (Inglés) ---------- */
 const COMPETENCIAS = [
@@ -727,16 +745,23 @@ function unb64(str) { const s = atob(str); const a = new Uint8Array(s.length); f
 const DB = {
   recs: new Map(),          // clave -> {t, dev, v, d}
   porTipo: new Map(),       // tipo -> Map(id -> registro)
+  notasSes: new Map(),      // índice (2.7.9): ficha -> Map(id de la nota -> registro)
+  asisEst: new Map(),       // índice (2.7.9): estudiante -> Map(id de la asistencia -> registro)
+  diasAsis: new Map(),      // índice (2.7.9): sección -> Map(fecha -> cuántos registros de asistencia)
+  verBim: 0,                // cambia cuando cambian las fechas de los bimestres
   sucios: new Set(),        // claves pendientes de subir
   meta: {},                 // datos de este dispositivo (no se sincronizan)
   idb: null,
   oyentes: []
 };
 
-function idbAbrir() {
+/* Modo de prueba (2.7.9): otra base, separada de la real. Mientras está activo, la real no se abre (ver prueba.js) */
+const BD_REAL = 'registro-auxiliar', BD_PRUEBA = 'registro-auxiliar-prueba';
+const EN_PRUEBA = (() => { try { return localStorage.getItem('ra-prueba') === '1'; } catch (e) { return false; } })();
+function idbAbrir(nombre) {
   return new Promise((res, rej) => {
     if (!('indexedDB' in window)) { res(null); return; }
-    const r = indexedDB.open('registro-auxiliar', 2);
+    const r = indexedDB.open(nombre || (EN_PRUEBA ? BD_PRUEBA : BD_REAL), 2);
     r.onupgradeneeded = () => {
       const db = r.result;
       if (!db.objectStoreNames.contains('recs')) db.createObjectStore('recs', { keyPath: 'k' });
@@ -763,7 +788,9 @@ function idbProgramar() {
   _timerEscritura = setTimeout(idbVaciar, 150);
 }
 function idbVaciar() {
+  if (DB.pausa) return Promise.resolve();   // modo de prueba: mientras se llena el año no se escribe a medias
   return new Promise(res => {
+    if (!DB.idb && EN_PRUEBA) { res(); return; }
     if (!DB.idb) {
       // Sin IndexedDB: respaldo de emergencia en localStorage
       try { localStorage.setItem('ra-respaldo', JSON.stringify({ recs: Array.from(DB.recs.entries()), meta: DB.meta, sucios: Array.from(DB.sucios) })); } catch (e) { }
@@ -782,12 +809,23 @@ function idbVaciar() {
 function indexar(k, r) {
   const i = k.indexOf(':'); const tipo = k.slice(0, i); const id = k.slice(i + 1);
   if (!DB.porTipo.has(tipo)) DB.porTipo.set(tipo, new Map());
-  const m = DB.porTipo.get(tipo);
-  if (r && !r.d) m.set(id, r); else m.delete(id);
+  const m = DB.porTipo.get(tipo); const habia = m.has(id); const vivo = r && !r.d ? r : null;
+  if (vivo) m.set(id, vivo); else m.delete(id);
+  if (tipo === 'nota' || tipo === 'asis') indexarUso(tipo, id, vivo, habia); else if (tipo === 'bim') DB.verBim++;
   DB.ver = (DB.ver || 0) + 1;   // cambia con cada dato: sirve para saber cuándo recalcular
 }
+/* Índices (2.7.9): cada toque revisa solo la ficha o el estudiante que corresponde y no las notas de todo el año */
+function indexarUso(tipo, id, r, habia) {
+  const i = id.indexOf('|'), j = id.lastIndexOf('|'); const mapa = tipo === 'nota' ? DB.notasSes : DB.asisEst; const k = tipo === 'nota' ? id.slice(0, i) : id.slice(j + 1);
+  let x = mapa.get(k); if (r) { if (!x) mapa.set(k, x = new Map()); x.set(id, r); } else if (x) x.delete(id);
+  if (tipo !== 'asis' || !!r === habia) return;
+  const au = id.slice(0, i), f = id.slice(i + 1, j); let d = DB.diasAsis.get(au); if (!d) DB.diasAsis.set(au, d = new Map());
+  const n = (d.get(f) || 0) + (r ? 1 : -1); if (n > 0) d.set(f, n); else d.delete(f);
+}
 async function dbIniciar() {
+  const t0 = performance.now();
   DB.idb = await idbAbrir();
+  if (!DB.idb && EN_PRUEBA) return;   // sin base no hay modo de prueba: arrancar() vuelve al registro real
   let filas = await idbTodo('recs');
   const metas = await idbTodo('meta');
   if (!DB.idb) {
@@ -801,6 +839,7 @@ async function dbIniciar() {
   if (!DB.meta.dev) { DB.meta.dev = uid(); }
   if (!DB.meta.since) DB.meta.since = 0;
   if (!DB.meta.colaCorreo) DB.meta.colaCorreo = [];
+  DB.tCarga = performance.now() - t0;
   idbProgramar();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
 }
@@ -854,7 +893,7 @@ function dbFusionar(lista, marcarSucio) {
 async function dbBorrarTodo(conservarTipos) {
   const guardar = [];
   (conservarTipos || []).forEach(t => { const m = DB.porTipo.get(t); if (m) m.forEach((r, id) => guardar.push({ k: t + ':' + id, t: r.t, dev: r.dev, v: r.v, d: false })); });
-  DB.recs.clear(); DB.porTipo.clear(); DB.sucios.clear();
+  DB.recs.clear(); DB.porTipo.clear(); DB.sucios.clear(); DB.notasSes.clear(); DB.asisEst.clear(); DB.diasAsis.clear(); DB.verBim++;
   if (DB.idb) await new Promise(res => { const tx = DB.idb.transaction('recs', 'readwrite'); tx.objectStore('recs').clear(); tx.oncomplete = res; tx.onerror = res; });
   _colaEscritura = new Map();
   dbFusionar(guardar, false);
@@ -902,8 +941,10 @@ function bimestres() {
   for (let n = 1; n <= 4; n++) { const b = dbGet('bim', String(n)); out.push({ n, inicio: b && b.inicio || '', fin: b && b.fin || '', sugerido: !!(b && b.sugerido), botones: Number(b && b.botones) || MAX_BOTONES }); }
   return out;
 }
+let _BIMC = { ver: -1, l: [] };
 function bimestreDe(fecha) {
-  const bs = bimestres();
+  if (_BIMC.ver !== DB.verBim) _BIMC = { ver: DB.verBim, l: bimestres() };
+  const bs = _BIMC.l;
   for (const b of bs) if (b.inicio && b.fin && fecha >= b.inicio && fecha <= b.fin) return b.n;
   let ult = 0; for (const b of bs) if (b.inicio && fecha >= b.inicio) ult = b.n;
   return ult || 1;
@@ -916,12 +957,13 @@ function aulas() {
 function aulaNombre(a) { if (typeof a === 'string') a = dbGet('aula', a) && Object.assign({ id: a }, dbGet('aula', a)); return a ? a.grado + '.° ' + a.seccion : '—'; }
 function aulaCodigo(a) { if (typeof a === 'string') a = dbGet('aula', a); return a ? a.grado + a.seccion : ''; }
 function nombreEst(e) { return (e.ap || '') + ', ' + (e.no || ''); }
-function ordenAlfa(a, b) { return norm(a.ap + ' ' + a.no).localeCompare(norm(b.ap + ' ' + b.no)); }
+const _ORD = new Intl.Collator();
+function ordenarAlfa(l) { return l.map(e => ({ e, k: norm(e.ap + ' ' + e.no) })).sort((a, b) => _ORD.compare(a.k, b.k)).map(x => x.e); }
 function estudiantes(aulaId, opts) {
   opts = opts || {};
   let l = dbList('est').filter(e => e.aulaId === aulaId);
   if (!opts.incluirRetirados) l = l.filter(estActivoHoy);
-  return l.sort(ordenAlfa);
+  return ordenarAlfa(l);
 }
 function estMatriculado(e, fecha) { return (!e.ingreso || e.ingreso <= fecha) && (!e.retiro || e.retiro > fecha); }
 /* Un traslado o retiro con fecha futura sigue en las listas hasta esa fecha */
@@ -961,6 +1003,8 @@ function setAsistencia(aulaId, fecha, estId, cambios) {
 }
 function asistenciaTomada(aulaId, fecha) { return !!dbGet('asisdia', aulaId + '|' + fecha); }
 function registrosAsistencia(filtro) { return dbList('asis').filter(filtro); }
+/* Asistencia de un estudiante (aulaId null = en cualquier sección) */
+function asistenciasDe(aulaId, estId) { const m = DB.asisEst.get(estId); if (!m) return []; const o = []; m.forEach((r, id) => { if (aulaId == null || (r.v || {}).aulaId === aulaId) o.push(Object.assign({ id }, r.v)); }); return o; }
 
 /* ---------- Citaciones ---------- */
 function proximaCita(fecha) {
@@ -971,7 +1015,7 @@ function proximaCita(fecha) {
 /* Motivos de citación (2.7.6): conducta C · cada 2.ª conducta B del bimestre (B2) · desde la 2.ª incidencia del bimestre, SN o NC (INC).
    Se recalculan para todo el bimestre del estudiante cada vez que cambia su asistencia o su conducta. */
 function motivosCitacionBim(aulaId, estId, bim) {
-  const regs = registrosAsistencia(a => a.aulaId === aulaId && a.estId === estId && bimestreDe(a.fecha) === bim).sort((x, y) => x.fecha.localeCompare(y.fecha));
+  const regs = asistenciasDe(aulaId, estId).filter(a => bimestreDe(a.fecha) === bim).sort((x, y) => x.fecha.localeCompare(y.fecha));
   let nB = 0, nI = 0; const m = new Map();
   regs.forEach(a => {
     const l = [];
@@ -1002,9 +1046,9 @@ function sincronizarIncidencia(a) {
   if (esIncidencia(a.e)) { if (!inc || (!inc.enviada && inc.tipo !== a.e)) dbPut('inc', id, Object.assign({}, inc || { creada: Date.now() }, { aulaId: a.aulaId, estId: a.estId, fecha: a.fecha, tipo: a.e })); }
   else if (inc && !inc.enviada) dbDel('inc', id);
 }
-function incidenciasBim(aulaId, estId, bim) { return registrosAsistencia(a => a.aulaId === aulaId && a.estId === estId && esIncidencia(a.e) && bimestreDe(a.fecha) === bim).sort((x, y) => x.fecha.localeCompare(y.fecha)); }
+function incidenciasBim(aulaId, estId, bim) { return asistenciasDe(aulaId, estId).filter(a => esIncidencia(a.e) && bimestreDe(a.fecha) === bim).sort((x, y) => x.fecha.localeCompare(y.fecha)); }
 function numeroIncidencia(aulaId, estId, fecha) { return incidenciasBim(aulaId, estId, bimestreDe(fecha)).findIndex(a => a.fecha === fecha) + 1; }
-function conductasBim(aulaId, estId, bim, nivel) { return registrosAsistencia(a => a.aulaId === aulaId && a.estId === estId && a.cond === nivel && bimestreDe(a.fecha) === bim).sort((x, y) => x.fecha.localeCompare(y.fecha)); }
+function conductasBim(aulaId, estId, bim, nivel) { return asistenciasDe(aulaId, estId).filter(a => a.cond === nivel && bimestreDe(a.fecha) === bim).sort((x, y) => x.fecha.localeCompare(y.fecha)); }
 function siguienteNumeroCitacion(aulaId, fecha) {
   // El que sigue al número más alto del año (contar las citaciones repetía números cuando se quitaba una)
   const anio = fecha.slice(0, 4);
@@ -1053,7 +1097,7 @@ function agregarCriterioBanco(capId, texto, grado) {
 /* ---------- Sesiones (fichas de cotejo y rúbricas) ---------- */
 const MAX_BOTONES = 25;
 function maxBotones(bim) { const b = dbGet('bim', String(bim)); return Math.max(1, Number(b && b.botones) || MAX_BOTONES); }
-function sesiones(filtro) { return dbList('ses').filter(filtro || (() => true)).sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.n - b.n) || a.tipo.localeCompare(b.tipo)); }
+function sesiones(filtro) { return dbList('ses').filter(filtro || (() => true)).sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0) || (a.n - b.n) || (a.tipo < b.tipo ? -1 : a.tipo > b.tipo ? 1 : 0)); }
 /* El bimestre de una ficha sale siempre de su fecha (si cambias las fechas de los bimestres, las fichas se reubican solas) */
 function bimSes(s) { return bimestreDe(s.fecha); }
 /* Corrige el bimestre guardado en cada ficha según su fecha; devuelve cuántas cambió */
@@ -1079,7 +1123,7 @@ function crearSesion(aulaId, tipo, fecha) {
 /* Día en que realmente se calificó una ficha (el más frecuente entre sus notas) */
 function fechaCalificada(sesId) {
   const cuenta = {};
-  DB.recs.forEach((r, k) => { if (k.startsWith('nota:' + sesId + '|') && !r.d && r.v && ((r.v.c || []).some(Boolean) || (r.v.p || []).length)) { const f = fechaISO(new Date(r.t)); cuenta[f] = (cuenta[f] || 0) + 1; } });
+  (DB.notasSes.get(sesId) || new Map()).forEach(r => { if (r.v && ((r.v.c || []).some(Boolean) || (r.v.p || []).length)) { const f = fechaISO(new Date(r.t)); cuenta[f] = (cuenta[f] || 0) + 1; } });
   return Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b))[0] || null;
 }
 /* Cambiar la fecha de una ficha (solo cuando el docente lo pide): toma la asistencia de la nueva fecha */
@@ -1123,7 +1167,7 @@ function eliminarSesion(sesId) {
   notasDeSesion(sesId).forEach(n => dbDel('nota', sesId + '|' + n.estId));
   dbDel('ses', sesId);
 }
-function notasDeSesion(sesId) { return dbList('nota').filter(n => n.sesId === sesId); }
+function notasDeSesion(sesId) { const m = DB.notasSes.get(sesId); return m ? Array.from(m.entries()).map(([id, r]) => Object.assign({ id }, r.v)) : []; }
 
 /* =====================================================================
    REGLAS DE CALIFICACIÓN (2.7.7)
@@ -1146,8 +1190,8 @@ function criteriosActivos(ses) {
   const k = ses.id + '|' + ses.tipo + '|' + nC; let act = _ACT.m.get(k);
   if (act) return act;
   act = new Array(nC).fill(false);
-  const m = DB.porTipo.get('nota'); const pre = ses.id + '|';
-  if (m) for (const [id, r] of m) { if (!id.startsWith(pre)) continue; const c = (r.v && r.v.c) || []; for (let i = 0; i < nC; i++) if (!act[i] && marcaCriterio(ses, c[i])) act[i] = true; }
+  const m = DB.notasSes.get(ses.id);
+  if (m) for (const r of m.values()) { const c = (r.v && r.v.c) || []; for (let i = 0; i < nC; i++) if (!act[i] && marcaCriterio(ses, c[i])) act[i] = true; }
   _ACT.m.set(k, act); return act;
 }
 function calcularNivelClase(ses, estId, extra) {
@@ -1223,8 +1267,8 @@ function calcularNivelClase(ses, estId, extra) {
 /* ---------- Consolidados ---------- */
 function consolidarAula(aulaId, bim) {
   const ests = estudiantes(aulaId, { incluirRetirados: false });
-  const ses = sesionesAula(aulaId, bim).filter(s => s.comp && s.cap && (s.crit || []).length);
-  const notas = new Map(); dbList('nota').forEach(n => notas.set(n.sesId + '|' + n.estId, n));
+  const delBim = sesionesAula(aulaId, bim); const ses = delBim.filter(s => s.comp && s.cap && (s.crit || []).length);
+  const notas = new Map(); delBim.forEach(s => { const m = DB.notasSes.get(s.id); if (m) m.forEach((r, id) => notas.set(id, Object.assign({ id }, r.v))); });
   // Criterios que cuentan en cada ficha (2.7.7): los que tienen nota en al menos un estudiante
   const activos = {}; const sesPorId = new Map(ses.map(s => [s.id, s]));
   ses.forEach(s => { activos[s.id] = new Array((s.crit || []).length).fill(false); });
@@ -1263,6 +1307,12 @@ function nivelSiagie(aulaId, bim, estId, compId, cons) {
   const o = dbGet('ajuste', aulaId + '|' + bim + '|' + estId + '|' + compId);
   if (o && o.lv) return { lv: o.lv, ajustado: true, calc: cons.porEst[estId] && cons.porEst[estId].comp[compId] };
   return { lv: cons.porEst[estId] ? cons.porEst[estId].comp[compId] || null : null, ajustado: false };
+}
+/* Consolidado para los informes (2.7.9): si el docente cambió un nivel a mano en NOTAS PARA SIAGIE, vale ese */
+function consolidarOficial(aulaId, bim) {
+  const cons = consolidarAula(aulaId, bim);
+  cons.ests.forEach(e => { const r = cons.porEst[e.id]; COMPETENCIAS.forEach(c => { const o = dbGet('ajuste', aulaId + '|' + bim + '|' + e.id + '|' + c.id); if (o && o.lv) { r.comp[c.id] = o.lv; delete r.compSE[c.id]; } }); });
+  return cons;
 }
 function estadisticaCriterios(cons) {
   const m = new Map();
@@ -1304,13 +1354,13 @@ function alertasIntervencion(cons) {
       if (max >= 3) out.push({ est: e, tipo: 'capacidad', texto: max + ' clases seguidas en C en «' + CAP[cap].nombre + '»' });
     });
     COMPETENCIAS.forEach(c => { if (r.comp[c.id] === 'C') out.push({ est: e, tipo: 'competencia', texto: 'En inicio (C) en ' + c.corto }); });
-    const conds = registrosAsistencia(a => a.aulaId === cons.aulaId && a.estId === e.id && a.cond === 'C' && bimestreDe(a.fecha) === cons.bim).length;
+    const conds = asistenciasDe(cons.aulaId, e.id).filter(a => a.cond === 'C' && bimestreDe(a.fecha) === cons.bim).length;
     if (conds >= 2) out.push({ est: e, tipo: 'conducta', texto: conds + ' conductas C en el bimestre' });
-    const faltas = registrosAsistencia(a => a.aulaId === cons.aulaId && a.estId === e.id && esFaltaInj(a.e) && bimestreDe(a.fecha) === cons.bim).length;
+    const faltas = asistenciasDe(cons.aulaId, e.id).filter(a => esFaltaInj(a.e) && bimestreDe(a.fecha) === cons.bim).length;
     if (faltas >= 3) out.push({ est: e, tipo: 'faltas', texto: faltas + ' faltas sin justificar' });
-    const condB = registrosAsistencia(a => a.aulaId === cons.aulaId && a.estId === e.id && a.cond === 'B' && bimestreDe(a.fecha) === cons.bim).length;
+    const condB = asistenciasDe(cons.aulaId, e.id).filter(a => a.cond === 'B' && bimestreDe(a.fecha) === cons.bim).length;
     if (condB >= 2) out.push({ est: e, tipo: 'conducta', texto: condB + ' conductas B en el bimestre' });
-    const incs = registrosAsistencia(a => a.aulaId === cons.aulaId && a.estId === e.id && esIncidencia(a.e) && bimestreDe(a.fecha) === cons.bim).length;
+    const incs = asistenciasDe(cons.aulaId, e.id).filter(a => esIncidencia(a.e) && bimestreDe(a.fecha) === cons.bim).length;
     if (incs) out.push({ est: e, tipo: 'incidencias', texto: incs + (incs === 1 ? ' incidencia' : ' incidencias') + ' en clase (salió o no entró) en el bimestre' });
   });
   return out;
@@ -1485,6 +1535,7 @@ function limpiarEnlace(t) {
   return m ? m[0] : t.split(/\s+/).find(x => /^https:\/\//.test(x)) || t;
 }
 function syncEstado() {
+  if (EN_PRUEBA) return { tipo: 'local', texto: 'Modo de prueba · no se guarda en Drive', corto: 'Prueba' };
   if (DB.meta.demo) return { tipo: 'local', texto: 'Datos de ejemplo · no se guardan en Drive', corto: 'Ejemplo' };
   const c = syncConfig();
   const pend = DB.sucios.size + (DB.meta.colaCorreo || []).length + (typeof subidasPendientes === 'function' ? subidasPendientes() : 0);
@@ -1503,6 +1554,7 @@ function programarSync(ms) {
 async function sincronizar(opts) {
   opts = opts || {};
   const c = syncConfig();
+  if (EN_PRUEBA) return { ok: false, motivo: 'estás en el modo de prueba' };   // las notas simuladas nunca llegan a Drive
   if (!c || !c.url || SYNC.enCurso) return { ok: false, motivo: 'sin-config' };
   if (DB.meta.demo) return { ok: false, motivo: 'este equipo tiene los datos de ejemplo' };   // nunca se suben a un respaldo real
   if (!navigator.onLine) { avisarCambio(); return { ok: false, motivo: 'offline' }; }
@@ -1532,7 +1584,7 @@ async function sincronizar(opts) {
       DB.meta.epoca = j.epoca; DB.meta.since = 0; DB.meta.colaCorreo = [];
       SYNC.enCurso = false; return sincronizar(opts);
     }
-    claves.forEach(k => { const r2 = DB.recs.get(k); const env = cambios.find(x => x.k === k); if (r2 && env && r2.t === env.t) DB.sucios.delete(k); });
+    cambios.forEach(x => { const r2 = DB.recs.get(x.k); if (r2 && r2.t === x.t) DB.sucios.delete(x.k); });
     dbFusionar(j.recs || [], false);
     DB.meta.since = j.ahora; DB.meta.epoca = j.epoca; DB.meta.ultimaSync = Date.now();
     DB.meta.gsVersion = j.version || '';
@@ -1562,6 +1614,7 @@ async function sincronizar(opts) {
    ===================================================================== */
 
 function descargarBlob(blob, nombre) {
+  if (EN_PRUEBA) nombre = 'PRUEBA - ' + nombre;   // para no confundirlo nunca con un documento de verdad
   if (window.__PRUEBA__) {
     const cl = window.claude && window.claude.use ? window.claude.use('downloads') : Promise.resolve(null);
     cl.then(d => {
@@ -1644,6 +1697,7 @@ function citacionParrafos(cit, primera) {
 }
 async function docxDeCitaciones(lista) { return docxDeCuerpo(lista.map((c, i) => citacionParrafos(c, i === 0)).join('')); }
 async function docxDeCuerpo(cuerpo) {
+  if (EN_PRUEBA) cuerpo = wP([wRun(TXT_PRUEBA, { b: true })], { jc: 'center' }) + cuerpo;
   if (!window.JSZip) { libNoDisponible('JSZip'); return null; }
   const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + cuerpo +
     '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1300" w:right="1300" w:bottom="1300" w:left="1500" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
@@ -2165,7 +2219,7 @@ function exportarProgresoExcel(aulaId) {
   return XL.descargar(hojas, 'Progreso-' + aulaCodigo(aulaId) + '-' + hoy() + '.xlsx');
 }
 function exportarRespaldo() {
-  const j = exportarTodo();
+  const j = exportarTodo(); if (EN_PRUEBA) j.prueba = true;   // con esta marca no se puede restaurar en el registro real
   descargarBlob(new Blob([JSON.stringify(j)], { type: 'application/json' }), 'Respaldo-Registro-Auxiliar-' + hoy() + '.json');
 }
 
@@ -2254,6 +2308,7 @@ function cabecera(o) {
 }
 function refrescarEstado() { const e = document.getElementById('estado'); if (e) e.outerHTML = htmlEstado(); }
 ACC.estadoSync = () => {
+  if (EN_PRUEBA) { location.hash = '#/ajustes/prueba'; return; }
   if (!syncConfig()) { location.hash = '#/ajustes/respaldo'; return; }
   if (!navigator.onLine) { toast('Sin internet. Todo queda guardado en este equipo y subirá solo cuando vuelva la conexión.'); return; }
   sincronizar().then(r => { if (r.ok) { toast('Guardado en Drive.'); render(); } else if (r.motivo !== 'sin-config') toast('No se pudo guardar en Drive: ' + r.motivo, 'error'); });
@@ -2313,6 +2368,8 @@ function render(opts) {
     window.scrollTo(0, 0);
     const f = app.querySelector('[data-foco]');
     if (f) setTimeout(() => f.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+    // Ajustes en pantallas angostas: el contenido queda debajo del menú, así que se baja hasta él (2.7.9)
+    const ar = app.querySelector('[data-arriba]'); if (ar) { const y = ar.getBoundingClientRect().top; const cab = app.querySelector('header.cab'); if (y > 260) window.scrollTo(0, y - (cab ? cab.offsetHeight : 0) - 14); }
   } else window.scrollTo(0, scroll);
   if (volver) { restaurarPosicion(volver.pos); if (volver.celda) marcarCelda(volver.celda); }
   if (UI.resaltarEst && clave.startsWith('#/ses/')) { const est = UI.resaltarEst; UI.resaltarEst = null; resaltarFila(est); }
@@ -2395,7 +2452,7 @@ function vistaIngreso() {
       '<p class="muted peq" style="margin:0">Tras 10 intentos fallidos el ingreso se bloquea por 1 hora.</p>' +
       (syncConfig() ? '<button type="button" class="btn chico" style="align-self:flex-start" data-act="olvide">Olvidé mi contraseña</button>' : '') + '</form>';
   }
-  return '<div class="ingreso">' + lado + '<div class="form">' + form + '</div></div>';
+  return '<div class="ingreso">' + lado + '<div class="form">' + (EN_PRUEBA ? '<div class="aviso" style="margin-bottom:14px"><b>Modo de prueba</b>: verás notas simuladas. Tu registro real está aparte.</div>' : '') + form + '</div></div>';
 }
 ACC.ingModo = d => { ING.modo = d.m || null; ING.error = ''; render(); };
 ACC.ingVolver = () => { ING.paso = 'clave'; ING.error = ''; render(); };
@@ -2510,7 +2567,7 @@ VISTAS.inicio = () => {
   const bims = bimestres();
   const aviso = (!lista.length ? '<div class="aviso">Aún no tienes secciones. Agrégalas en <a href="#/ajustes/secciones">Ajustes › Grados y secciones</a>.</div>' : '') +
     (bims.some(b => b.sugerido) ? '<div class="aviso">Revisa las <a href="#/ajustes/bimestres">fechas de los bimestres</a>: están puestas de forma aproximada.</div>' : '') +
-    (DB.meta.demo ? '<div class="aviso">Estás viendo los <b>datos de ejemplo</b>: no se guardan en Drive. Para usar tu registro real, conecta tu <a href="#/ajustes/respaldo">respaldo en Google Drive</a> (los ejemplos se quitan antes) o <a href="#" data-act="quitarDemo">quita los datos de ejemplo</a> y crea tu registro.</div>' :
+    (EN_PRUEBA ? '<div class="aviso">Estás en el <b>modo de prueba</b> con notas simuladas: nada de esto llega a tu registro real ni a Drive, y lo que anotes aquí se borra al terminar. <a href="#/ajustes/prueba">Ver la prueba o terminarla</a>.</div>' : DB.meta.demo ? '<div class="aviso">Estás viendo los <b>datos de ejemplo</b>: no se guardan en Drive. Para usar tu registro real, conecta tu <a href="#/ajustes/respaldo">respaldo en Google Drive</a> (los ejemplos se quitan antes) o <a href="#" data-act="quitarDemo">quita los datos de ejemplo</a> y crea tu registro.</div>' :
     !syncConfig() ? '<div class="aviso">Tus datos se guardan solo en este equipo. Configura el <a href="#/ajustes/respaldo">respaldo en Google Drive</a> para no perder nada y verlo en la laptop.</div>' : '');
   return cabecera({ der: '<button class="btn-borde" data-act="salir">Salir</button>' }) +
     '<main class="pag"><div><div class="muted" style="font-size:17px">' + esc(fechaLarga(f).replace(/^./, m => m.toUpperCase())) + ' · ' + romano(bim) + ' Bimestre</div><h1 class="titulo-pag" style="margin-top:6px">¿Con qué sección trabajas hoy?</h1></div>' +
@@ -3846,10 +3903,10 @@ function resultadosBusqueda(v) {
   const m = v.replace(/\s|\.|°/g, '').match(/^(\d)([a-zA-Z])$/);
   let lista;
   if (m) { const a = aulas().find(x => String(x.grado) === m[1] && norm(x.seccion) === norm(m[2])); lista = a ? estudiantes(a.id) : []; }
-  else lista = dbList('est').filter(e => estActivoHoy(e) && norm(nombreEst(e)).includes(norm(v))).sort(ordenAlfa);
+  else lista = ordenarAlfa(dbList('est').filter(e => estActivoHoy(e) && norm(nombreEst(e)).includes(norm(v))));
   if (!lista.length) return '<div class="aviso">Sin resultados para «' + esc(v) + '».</div>';
   return '<div class="muted peq">' + lista.length + ' estudiante' + (lista.length > 1 ? 's' : '') + '</div>' + lista.map(e => {
-    const cC = registrosAsistencia(a => a.estId === e.id && a.cond === 'C' && bimestreDe(a.fecha) === bimestreDe(hoy())).length;
+    const cC = asistenciasDe(null, e.id).filter(a => a.cond === 'C' && bimestreDe(a.fecha) === bimestreDe(hoy())).length;
     return '<a class="item" href="#/est/' + e.id + '/registro" style="text-decoration:none;color:inherit"><span class="ini">' + iniciales(e) + '</span><span class="tx"><b>' + esc(nombreEst(e)) + '</b><span>' + esc(aulaNombre(e.aulaId)) + ' de secundaria</span></span>' + (cC ? '<span class="etiqueta roja">' + cC + ' conducta C</span>' : '') + '</a>';
   }).join('');
 }
@@ -3872,7 +3929,7 @@ VISTAS.est = (p, q) => {
     '<main class="pag" style="max-width:1100px">' + opciones + cuerpo + '</main>';
 };
 function estConducta(e, bim) {
-  const regs = registrosAsistencia(a => a.estId === e.id && a.cond && bimestreDe(a.fecha) === bim).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const regs = asistenciasDe(null, e.id).filter(a => a.cond && bimestreDe(a.fecha) === bim).sort((a, b) => b.fecha.localeCompare(a.fecha));
   const n = l => regs.filter(a => a.cond === l).length;
   return '<div class="kpis"><div class="kpi"><b>' + n('A') + '</b><span>Conducta A</span></div><div class="kpi"><b>' + n('B') + '</b><span>Conducta B</span></div><div class="kpi"><b style="color:var(--peligro)">' + n('C') + '</b><span>Conducta C</span></div></div>' +
     '<div class="tarjeta col"><h2 style="font-size:19px">Historial de conducta</h2>' + (regs.filter(a => a.cond !== 'A' || a.desc).length ? regs.filter(a => a.cond !== 'A' || a.desc).map(a => { const cit = dbGet('cit', asisClave(a.aulaId, a.fecha, a.estId));
@@ -4010,12 +4067,13 @@ ACC.excelProgreso = d => exportarProgresoExcel(d.aula);
 /* =====================================================================
    INTERFAZ: AJUSTES
    ===================================================================== */
-const SEC_AJ = [['inicio', 'Primeros pasos'], ['contrasena', 'Cambiar contraseña'], ['secciones', 'Grados y secciones a cargo'], ['nomina', 'Nómina oficial'], ['temario', 'Temario'], ['materiales', 'Materiales'], ['bimestres', 'Fechas de bimestres'], ['citacion', 'Datos para la citación'], ['reglas', 'Reglas de calificación'], ['respaldo', 'Respaldo en Google Drive'], ['patron', 'Seguridad: bloqueo y segundo paso'], ['apariencia', 'Apariencia'], ['diagnostico', 'Diagnóstico del equipo'], ['reinicio', 'Borrar y reiniciar (con respaldo)']];
+const SEC_AJ = [['inicio', 'Primeros pasos'], ['contrasena', 'Cambiar contraseña'], ['secciones', 'Grados y secciones a cargo'], ['nomina', 'Nómina oficial'], ['temario', 'Temario'], ['materiales', 'Materiales'], ['bimestres', 'Fechas de bimestres'], ['citacion', 'Datos para la citación'], ['reglas', 'Reglas de calificación'], ['respaldo', 'Respaldo en Google Drive'], ['patron', 'Seguridad: bloqueo y segundo paso'], ['apariencia', 'Apariencia'], ['diagnostico', 'Diagnóstico del equipo'], ['prueba', 'Prueba con un año completo'], ['reinicio', 'Borrar y reiniciar (con respaldo)']];
 VISTAS.ajustes = (p, q) => {
   const sec = p[1] || 'secciones';
   const menu = '<nav class="col" style="gap:6px;flex:1 1 240px;max-width:320px">' + SEC_AJ.map(s => '<a href="#/ajustes/' + s[0] + '" class="item" style="min-height:52px;text-decoration:none;font-weight:700;' + (s[0] === sec ? 'background:var(--acento);color:#fff' : 'color:' + (s[0] === 'reinicio' ? 'var(--peligro)' : 'inherit')) + '">' + s[1] + '</a>').join('') + '<div class="muted peq" style="padding:8px">Versión ' + APP_VERSION + '</div></nav>';
-  const f = AJ[sec] || AJ.secciones;
-  return cabecera({ atras: '#/', titulo: 'AJUSTES' }) + '<main class="pag"><div class="fila" style="align-items:flex-start;gap:22px">' + menu + '<section class="col" style="flex:999 1 560px;min-width:0;gap:16px">' + f(q) + '</section></div></main>';
+  const f = EN_PRUEBA && sec === 'respaldo' ? () => '<h1 style="font-size:26px">Respaldo en Google Drive</h1><div class="aviso">Estás en el <b>modo de prueba</b>: nada de esto se guarda en Drive. Tu respaldo sigue igual y vuelve a funcionar cuando <a href="#/ajustes/prueba">termines la prueba</a>.</div>' : AJ[sec] || AJ.secciones;
+  const avisoBorrar = EN_PRUEBA && sec === 'reinicio' ? '<div class="aviso">Estás en el <b>modo de prueba</b>: aquí solo se borra la copia, no tu registro real. Para quitar las notas simuladas basta con <a href="#/ajustes/prueba">terminar la prueba</a>.</div>' : '';
+  return cabecera({ atras: '#/', titulo: 'AJUSTES' }) + '<main class="pag"><div class="fila" style="align-items:flex-start;gap:22px">' + menu + '<section class="col"' + (p[1] ? ' data-arriba' : '') + ' style="flex:999 1 560px;min-width:0;gap:16px">' + avisoBorrar + f(q) + '</section></div></main>';
 };
 const AJ = {};
 
@@ -4352,7 +4410,7 @@ ACC.quitarSync = () => confirmar('Desconectar respaldo', 'Los datos se seguirán
 ACC.bajarRespaldo = () => exportarRespaldo();
 CAMBIO.restaurar = async (v, d, el) => {
   const f = el.files[0]; if (!f) return;
-  try { const j = JSON.parse(await f.text()); if (!j.recs) throw new Error('Archivo no válido'); const lista = Array.isArray(j.recs) ? j.recs : Object.keys(j.recs).map(k => Object.assign({ k }, j.recs[k])); const n = restaurarRegistros(lista); toast(n + ' registros restaurados.'); programarSync(); render(); } catch (e) { toast('No se pudo leer el respaldo: ' + e.message, 'error'); }
+  try { const j = JSON.parse(await f.text()); if (!j.recs) throw new Error('Archivo no válido'); if (j.prueba && !EN_PRUEBA) { toast('Ese archivo es de la prueba, con notas simuladas: no se restaura en tu registro real.', 'error'); el.value = ''; return; } const lista = Array.isArray(j.recs) ? j.recs : Object.keys(j.recs).map(k => Object.assign({ k }, j.recs[k])); const n = restaurarRegistros(lista); toast(n + ' registros restaurados.'); programarSync(); render(); } catch (e) { toast('No se pudo leer el respaldo: ' + e.message, 'error'); }
 };
 
 /* ---------- Patrón ---------- */
@@ -4626,7 +4684,7 @@ function diagnosticoDatos() {
     [ult && Date.now() - ult.getTime() < 86400000 ? 'ok' : 'aviso', 'Última sincronización', ult ? pad2(ult.getDate()) + '/' + pad2(ult.getMonth() + 1) + ' ' + pad2(ult.getHours()) + ':' + pad2(ult.getMinutes()) : 'nunca'],
     [SYNC.error ? 'mal' : 'ok', 'Último error', SYNC.error || 'ninguno'],
     [pr ? (pr.ok ? (pr.ms > 20000 ? 'aviso' : 'ok') : 'mal') : '', 'Prueba de conexión', pr ? (pr.ok ? 'respondió en ' + Math.max(0.1, pr.ms / 1000).toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' s · ' + Math.max(1, Math.round(pr.bytes / 1024)) + ' KB' + (pr.recibidos ? ' · ' + num(pr.recibidos) + ' cambios recibidos' : '') : 'falló: ' + pr.motivo) : 'toca «Probar conexión con Drive»']]
-    : [['aviso', 'Conectado', DB.meta.demo ? 'no (datos de ejemplo)' : 'no: los datos solo están en este equipo']]]);
+    : [['aviso', 'Conectado', EN_PRUEBA ? 'no (modo de prueba)' : DB.meta.demo ? 'no (datos de ejemplo)' : 'no: los datos solo están en este equipo']]]);
   L.push(['Seguridad', [
     ['', 'Bloqueo por inactividad', segundosBloqueo() + ' s'],
     [DB.meta.patron ? 'ok' : '', 'Segundo paso (huella, patrón o Windows Hello)', DB.meta.patron ? 'activado' : 'no activado'],
@@ -4693,7 +4751,7 @@ function cambiarEstado(estId, estado, desde, nota) {
 /* Días de clase de una sección: los días con asistencia tomada y los días con ficha o rúbrica */
 function diasDeClase(aulaId) {
   const s = new Set(dbList('asisdia').filter(a => a.aulaId === aulaId).map(a => a.fecha));
-  dbList('asis').forEach(a => { if (a.aulaId === aulaId) s.add(a.fecha); });
+  (DB.diasAsis.get(aulaId) || new Map()).forEach((n, f) => s.add(f));
   dbList('ses').forEach(x => { if (x.aulaId === aulaId) s.add(x.fecha); });
   return Array.from(s).sort();
 }
@@ -4735,7 +4793,7 @@ function informeParrafos(inf, primera) {
   const c = cfg();
   const est = dbGet('est', inf.estId) || { ap: '—', no: '' };
   const bim = bimestreDe(inf.hasta || inf.desde || hoy());
-  const regs = dbList('asis').filter(a => a.aulaId === inf.aulaId && a.estId === inf.estId && bimestreDe(a.fecha) === bim);
+  const regs = asistenciasDe(inf.aulaId, inf.estId).filter(a => bimestreDe(a.fecha) === bim);
   const dias = diasDeClase(inf.aulaId).filter(f => bimestreDe(f) === bim && (!est.ingreso || f >= est.ingreso) && (inf.tipo === 'faltas' || f < inf.desde));
   const cuenta = k => regs.filter(a => a.e === k && dias.includes(a.fecha)).length;
   const P = dias.length - cuenta('T') - cuenta('F') - cuenta('J') - cuenta('NC');
@@ -5556,7 +5614,7 @@ async function docxIE(cuerpo, imagenes, anio) {
   if (!window.JSZip) { libNoDisponible('JSZip'); return null; }
   const z = await JSZip.loadAsync(PLANTILLA_IE, { base64: true });
   const nom = xmlEsc(nombreDelAnio(anio || Number(hoy().slice(0, 4))));
-  for (const h of ['word/header1.xml', 'word/header2.xml']) { const s = await z.file(h).async('string'); z.file(h, s.replace('{{NOMBRE_ANIO}}', nom)); }
+  for (const h of ['word/header1.xml', 'word/header2.xml']) { const s = await z.file(h).async('string'); z.file(h, s.replace('{{NOMBRE_ANIO}}', EN_PRUEBA ? TXT_PRUEBA : nom)); }
   const core = await z.file('docProps/core.xml').async('string');
   z.file('docProps/core.xml', core.replace(/\{\{AUTOR\}\}/g, xmlEsc(nombreSinTitulo())).replace(/\{\{FECHA\}\}/g, new Date().toISOString().slice(0, 19) + 'Z'));
   const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
@@ -5599,7 +5657,7 @@ function bimConDatos() {
 }
 function seccionConFichas(aulaId, bim) { return sesionesAula(aulaId, bim).some(s => (s.crit || []).length); }
 function datosSeccionITP(a, bim) {
-  const cons = consolidarAula(a.id, bim); const comps = {}; const sinFichas = !cons.ses.some(s => (s.crit || []).length);
+  const cons = consolidarOficial(a.id, bim); const comps = {}; const sinFichas = !cons.ses.some(s => (s.crit || []).length);
   COMPETENCIAS.forEach(c => { const r = resumenComp([cons], c); const t = textosCompetencia(r, bim, true); comps[c.id] = { cnt: r.cnt, pct: r.pct, dif: t.dif, acc: t.acc, n: r.n }; });
   return { a, cons, comps, sinFichas };
 }
@@ -5751,15 +5809,15 @@ async function descargarITP(o) {
    Con C en 2 o 3 competencias, el estudiante requiere recuperación pedagógica en el área. */
 function situacionArea(cons, estId) {
   const r = cons.porEst[estId]; if (!r) return { enC: 0, desaprueba: false, conNota: 0 };
-  const lvs = COMPETENCIAS.map(c => r.comp[c.id] || null); const enC = lvs.filter(l => l === 'C').length;
+  const lvs = COMPETENCIAS.map(c => nivelSiagie(cons.aulaId, cons.bim, estId, c.id, cons).lv || null); const enC = lvs.filter(l => l === 'C').length;
   return { enC, desaprueba: enC >= 2, conNota: lvs.filter(Boolean).length, lvs };
 }
 function desaprobados(aulaId, bim) {
-  const cons = consolidarAula(aulaId, bim);
+  const cons = consolidarOficial(aulaId, bim);
   return cons.ests.filter(e => situacionArea(cons, e.id).desaprueba).map(e => ({ e, cons, sit: situacionArea(cons, e.id) }));
 }
 function datosInformeEst(aulaId, estId, bim) {
-  const cons = consolidarAula(aulaId, bim); const r = cons.porEst[estId]; const e = Object.assign({ id: estId }, dbGet('est', estId)); const aula = dbGet('aula', aulaId) || {};
+  const cons = consolidarOficial(aulaId, bim); const r = cons.porEst[estId]; const e = Object.assign({ id: estId }, dbGet('est', estId)); const aula = dbGet('aula', aulaId) || {};
   const prom = l => l.length ? l.reduce((x, y) => x + y, 0) / l.length : 0;
   const comps = COMPETENCIAS.map(c => {
     const clases = cons.ses.filter(s => compsDe(s).includes(c.id)).map(s => { const x = r.clases[s.id] || {}; return { s, x, lv: nivelCompDe(x, s, c.id) }; });
@@ -5895,7 +5953,7 @@ function informeEstDocumento(d, o, imgs) {
   const aus = d.as.F + d.as.NC + d.jSinRec;
   if (aus >= 2 || d.as.pct < 85) F.push({ p: 3 + aus, t: [r20('Asistencia irregular. ', { b: true }), r20('Asistió al ' + d.as.pct + '% de las clases: ' + listaY([d.as.F ? d.as.F + (d.as.F === 1 ? ' falta' : ' faltas') + ' sin justificar' : '', d.as.NC ? d.as.NC + (d.as.NC === 1 ? ' vez que no entró a clase' : ' veces que no entró a clase') : '', d.jSinRec ? d.jSinRec + (d.jSinRec === 1 ? ' falta justificada' : ' faltas justificadas') + ' sin recuperar' : '', d.as.T ? d.as.T + ' tardanzas' : '']) + '. ' + (d.cTot ? d.cAus + ' de sus ' + d.cTot + ' calificaciones en C coinciden con clases a las que no asistió o en las que no dejó evidencias.' : ''))] });
   if (d.vacios >= 3) F.push({ p: 2 + d.vacios / 3, t: [r20('Evidencias no entregadas. ', { b: true }), r20(d.vacios + ' criterios quedaron sin evidencia' + (d.clasesVacias ? ' (en ' + d.clasesVacias + (d.clasesVacias === 1 ? ' clase no presentó ninguna)' : ' clases no presentó ninguna)') : '') + '; según las reglas del área, cuentan como C. No es solo un problema de comprensión: dejó de realizar o entregar las actividades.')] });
-  if (d.debiles.length) F.push({ p: 2.5, t: [r20('Dificultades de aprendizaje. ', { b: true }), r20('Las mayores dificultades están en ' + listaY(d.debiles.map(o => '“' + CAP[o.cap].nombre.charAt(0).toLowerCase() + CAP[o.cap].nombre.slice(1) + '” (' + Math.round(o.bajo * 100 / o.tot) + '% de sus criterios en B o C)')) + (d.debiles[0].ej.length ? '; por ejemplo, en el criterio “' + d.debiles[0].ej[0] + '”.' : '.'))] });
+  if (d.debiles.length) F.push({ p: 2.5, t: [r20('Dificultades de aprendizaje. ', { b: true }), r20('Las mayores dificultades están en ' + listaY(d.debiles.map(o => '“' + CAP[o.cap].nombre.charAt(0).toLowerCase() + CAP[o.cap].nombre.slice(1) + '” (' + Math.round(o.bajo * 100 / o.tot) + '% de sus criterios en B o C)')) + (d.debiles[0].ej.length ? '; por ejemplo, en el criterio “' + String(d.debiles[0].ej[0]).trim().replace(/[.]+$/, '') + '”.' : '.'))] });
   if (d.partProm >= 2 && d.part < d.partProm * 0.5) F.push({ p: 1.5, t: [r20('Baja participación. ', { b: true }), r20(d.part + ' participaciones en el bimestre, frente a un promedio de ' + (Math.round(d.partProm * 10) / 10) + ' en su sección: interviene poco en las actividades orales, que son la base de la práctica del idioma.')] });
   if (d.condB + d.condC + d.incs.length) F.push({ p: 1 + d.condC + d.incs.length, t: [r20('Convivencia y permanencia en el aula. ', { b: true }), r20(listaY([d.condC ? d.condC + (d.condC === 1 ? ' conducta C' : ' conductas C') : '', d.condB ? d.condB + (d.condB === 1 ? ' conducta B' : ' conductas B') : '', d.incs.length ? d.incs.length + (d.incs.length === 1 ? ' incidencia' : ' incidencias') + ' (' + listaY(d.incs.map(a => (a.e === 'SN' ? 'salió y no regresó' : 'no entró') + ' el ' + fechaCorta(a.fecha))) + ')' : '']) + '. Estas situaciones redujeron su tiempo efectivo de aprendizaje.')] });
   F.sort((a, b) => b.p - a.p).forEach((f, i) => { x += xp([xr((i + 1) + '.\t', { b: true, c: '1E5A50' })].concat(f.t), { tabs: [{ p: 340 }], ind: 'w:left="340" w:hanging="340"', jc: 'both', despues: 80, linea: 259 }); });
@@ -6047,7 +6105,7 @@ function dreTitulo(anio) {
   const r = (t, b, sz) => '<w:r><w:rPr><w:rFonts w:cstheme="minorHAnsi"/>' + (b ? '<w:b/><w:bCs/>' : '') + '<w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(t) + '</w:t></w:r>';
   const p = (cont, rpr) => '<w:p><w:pPr><w:pStyle w:val="23"/><w:jc w:val="center"/>' + (rpr ? '<w:rPr>' + rpr + '</w:rPr>' : '') + '</w:pPr>' + cont + '</w:p>';
   return p(r('ANEXO 3', false, 32)) + p('', '<w:b/><w:bCs/><w:sz w:val="10"/><w:szCs w:val="10"/>') + p(r('INFORME DE GESTIÓN PEDAGÓGICA - ' + anio, true, 32)) +
-    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:cstheme="minorHAnsi"/></w:rPr><w:t xml:space="preserve">(Del docente al director de la IE)</w:t></w:r></w:p>';
+    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:cstheme="minorHAnsi"/></w:rPr><w:t xml:space="preserve">' + (EN_PRUEBA ? '(' + TXT_PRUEBA + ')' : '(Del docente al director de la IE)') + '</w:t></w:r></w:p>';
 }
 function saltoDRE() { return '<w:p><w:pPr><w:pageBreakBefore/><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:rPr><w:sz w:val="4"/><w:szCs w:val="4"/></w:rPr></w:pPr></w:p>'; }
 /* Una tabla del formato: encabezado (nivel, grado, área, ciclo), títulos y 4 filas por competencia */
@@ -6079,7 +6137,7 @@ function dreTabla(o) {
 function dreBloques(o) {
   const bl = []; const grados = Array.from(new Set(o.aulas.map(a => Number(a.grado)))).sort((x, y) => x - y);
   grados.forEach(g => {
-    const ls = o.aulas.filter(a => Number(a.grado) === g); const consL = ls.map(a => consolidarAula(a.id, o.bim));
+    const ls = o.aulas.filter(a => Number(a.grado) === g); const consL = ls.map(a => consolidarOficial(a.id, o.bim));
     if (o.porSeccion) ls.forEach((a, i) => bl.push({ etiqueta: gradoTxt(g) + ' ' + a.seccion, ciclo: cicloDeGrado(g), consL: [consL[i]], tipo: 'seccion' }));
     if (o.porGrado && (ls.length > 1 || !o.porSeccion)) bl.push({ etiqueta: gradoTxt(g) + ' ' + listaY(ls.map(a => String(a.seccion))), ciclo: cicloDeGrado(g), consL, tipo: 'grado' });
   });
@@ -6339,10 +6397,358 @@ ACC.bajarDRE = async () => {
 
 'use strict';
 /* =====================================================================
+   2.7.9 · MODO DE PRUEBA: UN AÑO COMPLETO CON NOTAS SIMULADAS
+   - Trabaja en una COPIA aparte del registro (otra base del navegador, BD_PRUEBA). Mientras está activo, la base real ni
+     siquiera se abre: no se puede mezclar, cambiar ni borrar nada de ella.
+   - Nunca sube a Drive ni envía correos (la copia no lleva el respaldo y DB.meta.demo = true).
+   - Todo lo que se descarga lleva «PRUEBA» en el nombre y los Word lo dicen en el encabezado.
+   - El paquete (archivo aparte, sin datos de estudiantes) trae las sesiones de las unidades del docente.
+   - Las notas se inventan al azar, guiadas por el nivel de cada estudiante en el IV bimestre.
+   ===================================================================== */
+const META_NO_COPIAR = ['sync', 'since', 'epoca', 'colaCorreo', 'colaPapelera', 'colaCompartir', 'ultimaSync', 'gsVersion', 'fallos', 'bloqueoHasta', 'demo', 'prueba'];
+const TXT_PRUEBA = 'DOCUMENTO DE PRUEBA CON NOTAS SIMULADAS';
+
+/* ---------- Entrar y salir (cambia de base y vuelve a cargar la app) ---------- */
+/* Pase de un solo uso (1 minuto): al cambiar de base no se vuelve a pedir la contraseña */
+function darPase() { const t = uid() + uid(); try { sessionStorage.setItem('ra-pase', t); localStorage.setItem('ra-pase', JSON.stringify({ t, hasta: Date.now() + 60000 })); } catch (e) { } }
+function usarPase() {
+  try {
+    const s = sessionStorage.getItem('ra-pase'); const l = JSON.parse(localStorage.getItem('ra-pase') || 'null');
+    sessionStorage.removeItem('ra-pase'); localStorage.removeItem('ra-pase');
+    return !!(s && l && l.t === s && Date.now() < l.hasta);
+  } catch (e) { return false; }
+}
+function bdEliminar(nombre) { return new Promise(res => { try { const r = indexedDB.deleteDatabase(nombre); r.onsuccess = () => res(true); r.onerror = () => res(false); r.onblocked = () => res(false); } catch (e) { res(false); } }); }
+/* Copia el registro a la base de la prueba y pasa a ella. No escribe nada en la base real. */
+async function empezarPrueba(paquete, op) {
+  if (EN_PRUEBA) return;
+  if (!DB.idb) throw new Error('este navegador no permite guardar la copia. Usa Chrome, Edge o Brave');
+  await idbVaciar(); await bdEliminar(BD_PRUEBA);
+  const db = await idbAbrir(BD_PRUEBA); if (!db) throw new Error('no se pudo crear la copia');
+  const filas = []; DB.recs.forEach((r, k) => { if (!r.d) filas.push(Object.assign({ k }, r)); });
+  const meta = {}; Object.keys(DB.meta).forEach(k => { if (!META_NO_COPIAR.includes(k)) meta[k] = DB.meta[k]; });
+  Object.assign(meta, { dev: 'prueba-' + uid(), demo: true, since: 0, colaCorreo: [], prueba: { inicio: Date.now(), estado: 'pendiente', op } });
+  const ok = await new Promise(res => {
+    const tx = db.transaction(['recs', 'meta'], 'readwrite'); const st = tx.objectStore('recs'), mt = tx.objectStore('meta'); st.clear(); mt.clear();
+    filas.forEach(f => st.put(f)); mt.put({ k: 'meta', v: meta }); mt.put({ k: 'sucios', v: [] }); mt.put({ k: 'paquete', v: paquete || null });
+    tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false);
+  });
+  db.close(); if (!ok) { await bdEliminar(BD_PRUEBA); throw new Error('no se pudo escribir la copia (¿falta espacio en el equipo?)'); }
+  localStorage.setItem('ra-prueba', '1'); darPase();
+  location.hash = '#/ajustes/prueba'; location.reload();
+}
+/* Vuelve al registro real; la copia se borra al abrirlo */
+function terminarPrueba() {
+  DB.pausa = true;   // ya no se escribe nada más en la copia
+  try { localStorage.removeItem('ra-prueba'); localStorage.setItem('ra-prueba-borrar', '1'); } catch (e) { }
+  darPase(); location.hash = '#/ajustes/prueba'; location.reload();
+}
+function limpiarRestosPrueba() {
+  try { if (localStorage.getItem('ra-prueba-borrar') !== '1') return; } catch (e) { return; }
+  bdEliminar(BD_PRUEBA).then(ok => { if (ok) { try { localStorage.removeItem('ra-prueba-borrar'); } catch (e) { } } });
+}
+
+/* ---------- Paquete y Excel del SIAGIE ---------- */
+function validarPaquete(j) {
+  if (!j || j.tipo !== 'registro-auxiliar-prueba' || !Array.isArray(j.sesiones)) return null;
+  const s = j.sesiones.filter(x => x && x.tema && x.comp && Array.isArray(x.crit) && x.crit.length && Array.isArray(x.critCap) && x.critCap.every(k => CAP[k]) && [1, 2, 3].includes(Number(x.bim)));
+  return s.length ? { titulo: String(j.titulo || 'Paquete'), sesiones: s } : null;
+}
+/* Niveles del IV bimestre desde los Excel del SIAGIE: { idEstudiante: { O, L, E } } */
+async function nivelesDeSiagie(file) {
+  const doc = await siagieAbrir(await file.arrayBuffer()); const info = await siagieAnalizar(doc);
+  if (info.error) throw new Error(info.error);
+  const a = aulas().find(x => String(x.grado) === String(info.grado) && String(x.seccion).toUpperCase() === String(info.seccion).toUpperCase());
+  if (!a) throw new Error('la sección ' + info.grado + '.° ' + info.seccion + ' no está en tu registro');
+  if (info.bim !== 4) throw new Error('es del ' + romano(info.bim) + ' bimestre; se necesita el del IV');
+  const em = siagieEmparejar(a.id, info.filas); const niveles = {};
+  info.filas.forEach(f => { const e = em.res.get(f.r); if (!e) return; const n = {}; COMPETENCIAS.forEach(c => { const lv = f.previo[c.id] && f.previo[c.id].lv; if (NIVEL_NUM[lv]) n[c.id] = lv; }); if (Object.keys(n).length) niveles[e.id] = n; });
+  return { aula: a, niveles, n: Object.keys(niveles).length };
+}
+
+/* ---------- Azar repetible (la misma semilla da la misma simulación) ---------- */
+function azarCon(semilla) { let s = semilla >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function sortear(az, l) { let r = az(); for (const [v, p] of l) { r -= p; if (r < 0) return v; } return l[l.length - 1][0]; }
+const NIV_DE = ['', 'C', 'B', 'A', 'AD'];
+/* Probabilidad de cada marca según el nivel que trae el estudiante */
+const SIM_RUB = { AD: [['AD', .87], ['A', .13]], A: [['AD', .13], ['A', .69], ['B', .17], ['C', .01]], B: [['A', .27], ['B', .5], ['C', .23]], C: [['A', .04], ['B', .26], ['C', .7]] };
+const SIM_SI = { AD: .985, A: .93, B: .58, C: .2 };
+/* Avance durante el año: probabilidad de estar un nivel por debajo o por encima del que logró en el IV bimestre */
+const SIM_AVANCE = { 1: [.42, .03], 2: [.28, .04], 3: [.14, .05] };
+const SIM_OBS = ['Trabajó en pareja y terminó a tiempo.', 'Necesitó ayuda con las instrucciones.', 'Trajo la tarea incompleta.', 'Explicó la respuesta a su compañero.', 'Perdió la ficha; se le dio otra.', 'Mejoró su pronunciación respecto a la clase anterior.', 'Conversó mucho durante la actividad.', 'Salió a la pizarra por iniciativa propia.'];
+const SIM_CONDUCTA = { B: ['Conversó durante la explicación.', 'Usó el celular sin permiso.', 'No respetó los turnos.'], C: ['Faltó el respeto a un compañero.', 'Interrumpió la clase varias veces a pesar de las llamadas de atención.'] };
+
+/* Sesiones de relleno (cuando el paquete no trae una unidad): 5 de Oral, 2 de Lee y 2 de Escribe, como en las unidades del docente */
+const SIM_CRIT = {
+  O1: 'Identifica información explícita en lo que escucha.', O2: 'Infiere el tema y el propósito del texto oral.', O3: 'Organiza sus ideas y usa vocabulario del tema.', O4: 'Pronuncia y entona con claridad.', O5: 'Formula y responde preguntas en un diálogo.', O6: 'Opina sobre lo que escucha y da una razón.',
+  L1: 'Ubica información explícita en el texto.', L2: 'Infiere el significado de palabras por el contexto.', L3: 'Opina sobre el contenido del texto.', E1: 'Adecúa el texto al destinatario y al propósito.', E2: 'Organiza sus ideas en oraciones y párrafos.', E3: 'Usa la ortografía y la gramática trabajadas.', E4: 'Revisa y corrige su texto.' };
+const SIM_PLAN = [['O', 'cotejo', ['O1', 'O3', 'O5', 'O3']], ['L', 'cotejo', ['L1', 'L1', 'L2', 'L3']], ['O', 'rubrica', ['O3', 'O4', 'O5', 'O5']], ['E', 'rubrica', ['E1', 'E2', 'E3', 'E4']], ['O', 'rubrica', ['O2', 'O3', 'O5', 'O6']], ['O', 'cotejo', ['O1', 'O2', 'O4', 'O5']], ['L', 'cotejo', ['L1', 'L2', 'L2', 'L3']], ['E', 'rubrica', ['E2', 'E2', 'E3', 'E4']], ['O', 'rubrica', ['O3', 'O4', 'O5', 'O6']]];
+function sesionesRelleno(grado, bim, unidad) {
+  return SIM_PLAN.map(([comp, tipo, caps], i) => ({ grado, bim, unidad: 'Unidad ' + unidad, n: i + 1, tema: 'Unidad ' + unidad + ' de prueba, sesión ' + (i + 1), desde: '', hasta: '', comp, tipo, crit: caps.map((k, j) => caps.indexOf(k) === j ? SIM_CRIT[k] : SIM_CRIT[k].replace(/\.$/, ' con mayor detalle.')), critCap: caps, prop: 'Sesión de relleno para la prueba.', prod: '' }));
+}
+
+/* ---------- Fechas de clase ---------- */
+const SIM_FERIADOS = ['01-01', '05-01', '06-29', '07-23', '07-28', '07-29', '08-06', '08-30', '10-08', '11-01', '12-08', '12-09', '12-25'];
+function esFeriado(f) { return SIM_FERIADOS.includes(f.slice(5)) || ['2026-04-02', '2026-04-03', '2027-03-25', '2027-03-26'].includes(f); }
+function sumarDias(f, n) { const d = parseISO(f); d.setDate(d.getDate() + n); return fechaISO(d); }
+/* Los días de la semana en que esa sección tuvo clase en el IV bimestre (hasta 3); sin datos, un horario de 3 días */
+function diasSemanaDe(aulaId, orden) {
+  const c = [0, 0, 0, 0, 0, 0, 0]; diasDeClase(aulaId).filter(f => bimestreDe(f) === 4).forEach(f => c[parseISO(f).getDay()]++);
+  const max = Math.max(...c); const l = [1, 2, 3, 4, 5].filter(d => c[d] && c[d] >= max * .3).sort((a, b) => c[b] - c[a]).slice(0, 3);
+  return l.length >= 2 ? l : [[1, 3, 5], [2, 3, 5], [1, 3, 4], [2, 3, 4], [1, 3, 5]][orden % 5];
+}
+function diasEntre(ini, fin, dias, ocupados) { const o = []; for (let f = ini; f <= fin; f = sumarDias(f, 1)) { if (dias.includes(parseISO(f).getDay()) && !esFeriado(f) && !ocupados.has(f)) o.push(f); } return o; }
+/* Reparte n clases entre los días libres, parejo */
+function repartir(dias, n) { if (dias.length <= n) return dias.slice(); const o = []; for (let i = 0; i < n; i++) o.push(dias[Math.floor((i + .5) * dias.length / n)]); return o; }
+
+/* Qué ficha va en qué fecha: [{ fecha, s, n }] */
+function planClases(grado, bim, ses, dias, ocupados, carga) {
+  const b = bimestres()[bim - 1]; const plan = [];
+  if (carga === 'max') {
+    const fechas = diasEntre(b.inicio, b.fin, dias, ocupados).slice(0, MAX_BOTONES); const l = { cotejo: ses.filter(s => s.tipo === 'cotejo'), rubrica: ses.filter(s => s.tipo === 'rubrica') };
+    fechas.forEach((f, i) => ['cotejo', 'rubrica'].forEach(t => { const de = l[t].length ? l[t] : ses; plan.push({ fecha: f, s: Object.assign({}, de[i % de.length], { tipo: t }) }); }));
+    return plan;
+  }
+  const libres = new Set(ocupados); const semanas = new Map(); const sinFecha = [];
+  ses.forEach(s => { if (!s.desde || !s.hasta) sinFecha.push(s); else { const k = s.desde + '|' + s.hasta; if (!semanas.has(k)) semanas.set(k, []); semanas.get(k).push(s); } });
+  semanas.forEach((l, k) => {
+    const [d, h] = k.split('|'); let f = diasEntre(d, h, dias, libres);
+    if (f.length < l.length) f = Array.from(new Set(f.concat(diasEntre(d, h, [1, 2, 3, 4, 5], libres)))).slice(0, l.length).sort();
+    if (!f.length) return;   // toda la semana ya tiene clases reales
+    f = repartir(f, l.length); l.forEach((s, i) => { const x = f[Math.min(i, f.length - 1)]; libres.add(x); plan.push({ fecha: x, s }); });
+  });
+  if (sinFecha.length) {
+    const ult = plan.reduce((m, x) => x.fecha > m ? x.fecha : m, ''); const ini = ult ? sumarDias(ult, 1) : b.inicio;
+    let f = diasEntre(ini, b.fin, dias, libres); if (f.length < sinFecha.length) f = diasEntre(ini, b.fin, [1, 2, 3, 4, 5], libres);
+    f = repartir(f, sinFecha.length); sinFecha.forEach((s, i) => { if (f[i]) plan.push({ fecha: f[i], s }); });
+  }
+  return plan.sort((x, y) => x.fecha.localeCompare(y.fecha));
+}
+
+/* ---------- Cómo es cada estudiante, según el IV bimestre ---------- */
+function perfilEstudiante(aulaId, e, cons4, siagie, az) {
+  const r = cons4.porEst[e.id]; const x = siagie && siagie[e.id] || {}; const ref = {};
+  COMPETENCIAS.forEach(c => { const lv = x[c.id] || nivelSiagie(aulaId, 4, e.id, c.id, cons4).lv; if (NIVEL_NUM[lv]) ref[c.id] = NIVEL_NUM[lv]; });
+  const con = Object.values(ref); const medio = con.length ? Math.round(con.reduce((a, b) => a + b, 0) / con.length) : 2;
+  const medido = COMPETENCIAS.filter(c => ref[c.id]).length; COMPETENCIAS.forEach(c => { if (!ref[c.id]) ref[c.id] = medio; });
+  const cl = r ? Object.keys(r.clases).length : 0; const part = r && cl ? r.part.total / cl : [0, .5, 1.4, 2.6, 4.5][medio];
+  const as = asistenciasDe(aulaId, e.id).filter(a => bimestreDe(a.fecha) === 4); const T = as.length;
+  const tasa = (f, previa) => (as.filter(f).length + previa * 12) / (T + 12);
+  return { ref, medido, part: part * (.7 + az() * .6), F: tasa(a => a.e === 'F', .03), J: tasa(a => a.e === 'J', .012), T: tasa(a => a.e === 'T', .04), SN: tasa(a => a.e === 'SN', .002), NC: tasa(a => a.e === 'NC', .002), B: tasa(a => a.cond === 'B', .01), C: tasa(a => a.cond === 'C', .003) };
+}
+/* Nivel con que rinde en un bimestre: parte del que logró en el IV y suele ir subiendo durante el año */
+function nivelBimestre(ref, bim, az) { const [baja, sube] = SIM_AVANCE[bim]; const r = az(); return Math.min(4, Math.max(1, r < baja ? ref - 1 : r < baja + sube ? ref + 1 : ref)); }
+function marcasSimuladas(tipo, crit, critCap, nivComp, az) {
+  return crit.map((_, i) => {
+    const o = CAP[critCap[i]] ? CAP[critCap[i]].comp : 'O'; const d = az(); const lv = NIV_DE[Math.min(4, Math.max(1, nivComp[o] + (d < .07 ? -1 : d < .11 ? 1 : 0)))];
+    if (tipo === 'cotejo') { if (az() < SIM_SI[lv]) return 'S'; return az() < .15 ? null : 'N'; }
+    const m = sortear(az, SIM_RUB[lv]); return m === 'C' && az() < .18 ? null : m;   // a veces la C se deja en blanco
+  });
+}
+function participacionesSimuladas(prom, nivel, az) {
+  let n = Math.round(prom * (.3 + az() * 1.4)); if (prom >= 6 && az() < .35) n = Math.max(n, 12 + Math.floor(az() * 4));
+  const o = []; for (let i = 0; i < Math.min(n, 20); i++) o.push(sortear(az, SIM_RUB[NIV_DE[nivel]])); return o;
+}
+
+/* ---------- Generador ---------- */
+async function generarPrueba(avance) {
+  const info = DB.meta.prueba; const op = info.op || {}; const fila = (await idbTodo('meta')).find(m => m.k === 'paquete'); const paq = fila && fila.v;
+  const az = azarCon(op.semilla || 20261223); const carga = op.carga === 'max' ? 'max' : 'normal';
+  const paso = async (p, t) => { UI.ultimaActividad = Date.now(); if (avance) avance(p, t); await new Promise(ok => setTimeout(ok, 0)); };
+  DB.pausa = true;   // se escribe todo junto al final: si se cierra a medias, la copia queda como al inicio
+  const cta = { ses: 0, nota: 0, asis: 0, tema: 0, saltadas: 0 }; let sig = 1; const nid = p => 'px' + p + (sig++).toString(36);
+  const y = (paq && paq.sesiones[0].desde || hoy()).slice(0, 4);
+  // Fechas de los bimestres: solo si no están puestas
+  [['1', '-03-09', '-05-15'], ['2', '-05-18', '-07-24'], ['3', '-08-10', '-10-09'], ['4', '-10-12', '-12-18']].forEach(([n, i, f]) => { const b = dbGet('bim', n); if (!b || !b.inicio || !b.fin) dbPut('bim', n, Object.assign({}, b || {}, { inicio: y + i, fin: y + f })); });
+  const ls = aulas(); const porGrado = {};
+  Array.from(new Set(ls.map(a => String(a.grado)))).forEach(g => {
+    [1, 2, 3].forEach(b => {
+      let l = ((paq && paq.sesiones) || []).filter(s => String(s.grado) === g && Number(s.bim) === b);
+      const us = [[1, 2], [3, 4], [5, 6]][b - 1]; us.forEach(u => { if (!l.some(s => unidadNum(s.unidad) === u)) l = l.concat(sesionesRelleno(g, b, u)); });
+      l.sort((p, q) => unidadNum(p.unidad) - unidadNum(q.unidad) || p.n - q.n);
+      porGrado[g + '|' + b] = l.map(s => {
+        const cu = {}; s.critCap.forEach(k => cu[k] = (cu[k] || 0) + 1); const cap = Object.keys(cu).sort((p, q) => cu[q] - cu[p])[0];
+        const ya = temas(t => String(t.grado) === g && Number(t.bim) === b && norm(t.nombre) === norm(s.tema))[0]; const id = ya ? ya.id : nid('t');
+        if (!ya) { cta.tema++; dbPut('tema', id, { grado: g, bim: b, unidad: String(unidadNum(s.unidad)), nombre: s.tema, proposito: s.prop || '', producto: s.prod || '', orden: s.n, num: String(s.n), crit: s.crit, critCap: s.critCap, cap, comp: s.comp }); }
+        return Object.assign({}, s, { temaId: id, cap });
+      });
+    });
+  });
+  const siagie = op.siagie || {}; const total = ls.length * 3; let hecho = 0; const medidos = { n: 0, comp: 0 }; const revisar = [];
+  for (let ia = 0; ia < ls.length; ia++) {
+    const a = ls[ia]; const g = String(a.grado); const ests = estudiantes(a.id); const cons4 = consolidarAula(a.id, 4);
+    const dias = diasSemanaDe(a.id, ia); const ocupados = new Set(diasDeClase(a.id)); const perf = {};
+    ests.forEach(e => { const p = perf[e.id] = perfilEstudiante(a.id, e, cons4, siagie, az); medidos.n++; medidos.comp += p.medido; });
+    for (const b of [1, 2, 3]) {
+      await paso(hecho / total, aulaNombre(a.id) + ', ' + romano(b) + ' bimestre');
+      const plan = planClases(g, b, porGrado[g + '|' + b], dias, ocupados, carga); cta.saltadas += Math.max(0, porGrado[g + '|' + b].length - plan.length);
+      const niv = {}; ests.forEach(e => { const o = niv[e.id] = {}; COMPETENCIAS.forEach(c => { o[c.id] = nivelBimestre(perf[e.id].ref[c.id], b, az); }); });
+      const est = {}; const vistos = {};
+      plan.forEach(({ fecha, s }) => {
+        if (!est[fecha]) {
+          const dia = est[fecha] = {}; dbPut('asisdia', a.id + '|' + fecha, { aulaId: a.id, fecha, tomada: true });
+          ests.forEach(e => {
+            if (!estMatriculado(e, fecha)) return; const p = perf[e.id];
+            const ev = sortear(az, [['F', p.F], ['J', p.J], ['T', p.T], ['SN', p.SN], ['NC', p.NC], ['P', 1]]); const pres = ev === 'P' || ev === 'T';
+            const cond = pres ? sortear(az, [['C', p.C], ['B', p.B], ['A', .25], [null, 1]]) : null; const desc = cond === 'B' || cond === 'C' ? SIM_CONDUCTA[cond][Math.floor(az() * SIM_CONDUCTA[cond].length)] : '';
+            const r = { aulaId: a.id, fecha, estId: e.id, e: ev, cond, desc }; if (esIncidencia(ev)) { r.hora = '10:' + pad2(Math.floor(az() * 60)); r.segui = ''; }
+            dbPut('asis', asisClave(a.id, fecha, e.id), r); cta.asis++; dia[e.id] = ev;
+            if (esIncidencia(ev) || cond === 'B' || cond === 'C') revisar.push(r);
+          });
+          if (az() < .15) dbPut('grp', grupoClaveDe(a.id, fecha), { aulaId: a.id, fecha, grupos: armarGruposAzar(ests.map(e => e.id), 5) });
+        }
+        const n = (vistos[fecha + s.tipo] = (vistos[fecha + s.tipo] || 0) + 1); const id = nid('s');
+        dbPut('ses', id, { aulaId: a.id, tipo: s.tipo, fecha, bim: bimestreDe(fecha), n, temaId: s.temaId, proposito: s.prop || '', producto: s.prod || '', comp: s.comp, cap: s.cap, crit: s.crit, critCap: s.critCap, creada: Date.now() }); cta.ses++;
+        ests.forEach(e => {
+          const ev = est[fecha][e.id]; if (!ev || esFaltaInj(ev)) return; const rec = ev === 'J' && az() < .6; if (ev === 'J' && !rec) return;
+          const c = marcasSimuladas(s.tipo, s.crit, s.critCap, niv[e.id], az); if (ev === 'SN') c.forEach((_, i) => { if (i >= c.length / 2) c[i] = null; });
+          dbPut('nota', id + '|' + e.id, { c, p: participacionesSimuladas(perf[e.id].part, niv[e.id].O, az), obs: az() < .015 ? SIM_OBS[Math.floor(az() * SIM_OBS.length)] : '', rec, sesId: id, estId: e.id }); cta.nota++;
+        });
+      });
+      hecho++;
+    }
+  }
+  // Citaciones, incidencias e informes de faltas: con las mismas reglas de siempre
+  await paso(.97, 'Citaciones e informes');
+  const bimEst = new Set(); revisar.forEach(r => { if (esIncidencia(r.e)) sincronizarIncidencia(r); bimEst.add(r.aulaId + '|' + r.estId + '|' + bimestreDe(r.fecha)); });
+  bimEst.forEach(k => { const [au, es, b] = k.split('|'); recalcularCitaciones(au, es, Number(b)); });
+  ls.forEach(a => estudiantes(a.id).forEach(e => revisarFaltas(a.id, e.id)));
+  await paso(.99, 'Guardando');
+  DB.sucios.clear(); DB.meta.colaCorreo = [];
+  Object.assign(info, { estado: 'lista', cta, carga, medidos: medidos.n ? medidos.comp / medidos.n : 0, titulo: paq ? paq.titulo : '', resumen: resumenPrueba() });
+  DB.pausa = false; await idbVaciar();
+  return info;
+}
+/* Cuántos estudiantes quedaron en cada nivel, por bimestre y competencia, y cuántos coinciden con el IV */
+function resumenPrueba() {
+  const o = {}; const n4 = {}; const op = (DB.meta.prueba || {}).op || {};
+  [4, 1, 2, 3].forEach(b => {
+    const t = o[b] = { igual: 0, cerca: 0, n: 0 }; COMPETENCIAS.forEach(c => { t[c.id] = { C: 0, B: 0, A: 0, AD: 0 }; });
+    aulas().forEach(a => { const cons = consolidarAula(a.id, b); cons.ests.forEach(e => COMPETENCIAS.forEach(c => {
+      const k = e.id + '|' + c.id; const lv = b === 4 ? ((op.siagie && op.siagie[e.id] || {})[c.id] || nivelSiagie(a.id, 4, e.id, c.id, cons).lv) : cons.porEst[e.id].comp[c.id];
+      if (!NIVEL_NUM[lv]) return; t[c.id][lv]++; if (b === 4) { n4[k] = NIVEL_NUM[lv]; return; }
+      if (n4[k]) { t.n++; const d = Math.abs(n4[k] - NIVEL_NUM[lv]); if (!d) t.igual++; if (d <= 1) t.cerca++; }
+    })); });
+  });
+  return o;
+}
+
+/* ---------- Medir la velocidad en este equipo ---------- */
+async function medirEquipo(avance) {
+  const M = []; const vuelta = location.hash; const toma = () => performance.now();
+  const pintar = () => { document.body.getBoundingClientRect(); void document.getElementById('app').offsetHeight; };
+  const esperar = () => new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 0)));
+  const a = aulas().map(x => ({ x, n: sesionesAula(x.id).length })).sort((p, q) => q.n - p.n)[0]; if (!a) return M; const au = a.x.id;
+  const vista = async (nombre, hash, max) => { avance(nombre); await esperar(); history.replaceState(null, '', hash); const t = toma(); render(); pintar(); M.push([nombre, toma() - t, max]); await esperar(); };
+  const clic = async (nombre, sel, max) => { avance(nombre); await esperar(); const b = document.querySelector(sel); if (!b) return; const t = toma(); b.click(); pintar(); M.push([nombre, toma() - t, max]); await esperar(); };
+  if (DB.tCarga) M.push(['Cargar los datos al abrir la app', DB.tCarga, 4000]);
+  const ult = sesionesAula(au, 3).slice(-1)[0] || sesionesAula(au).slice(-1)[0];
+  await vista('Abrir la lista de fichas', '#/aula/' + au + '/fichas/' + ult.tipo + '?bim=' + bimSes(ult), 1000);
+  await vista('Abrir una ficha', '#/ses/' + ult.id, 1000);
+  await clic('Marcar un criterio', '[data-act=marcarCrit]', 400);
+  await vista('Abrir la asistencia de un día', '#/aula/' + au + '/asistencia?f=' + ult.fecha, 1000);
+  await clic('Marcar una falta', '[data-act=marcarAsis][data-v=F]', 600);
+  // Pasar lista en un día sin clases (se deshace al terminar)
+  avance('Pasar lista a toda la sección'); await esperar();
+  const f = '2000-01-03'; const t0 = toma(); const es = estudiantes(au); es.forEach(e => setAsistencia(au, f, e.id, { e: 'P' })); M.push(['Pasar lista a toda la sección', toma() - t0, 1000]);
+  es.forEach(e => dbDel('asis', asisClave(au, f, e.id))); dbDel('asisdia', au + '|' + f);
+  await vista('Registro general del bimestre', '#/aula/' + au + '/registros/general?bim=' + bimSes(ult), 1500);
+  await vista('NOTAS PARA SIAGIE', '#/siagie/bimestre/' + au + '?bim=' + bimSes(ult), 1500);
+  await vista('Informes para la dirección', '#/itp?bim=' + bimSes(ult), 2500);
+  avance('Guardar en el equipo'); await esperar(); const t1 = toma(); await idbVaciar(); M.push(['Guardar en el equipo', toma() - t1, 600]);
+  history.replaceState(null, '', vuelta);
+  return M.map(([n, ms, max]) => ({ n, ms: Math.round(ms), max }));
+}
+/* Tamaño aproximado del respaldo en Drive (acepta hasta 10 MB) */
+function bytesRespaldo() { let b = 0; DB.recs.forEach((r, k) => { b += k.length + 84 + (r.v == null ? 4 : JSON.stringify(r.v).length); }); return Math.round(b * 1.03); }
+
+/* ---------- Pantalla ---------- */
+function msTxt(ms) { return ms < 1000 ? Math.max(1, Math.round(ms)) + ' ms' : (ms / 1000).toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' s'; }
+AJ.prueba = () => EN_PRUEBA ? pantallaEnPrueba() : pantallaPreparar();
+function pantallaPreparar() {
+  const p = UI._prep || (UI._prep = { paquete: null, siagie: {}, archivos: [], carga: 'normal' }); const hay = aulas().length && dbList('est').length;
+  return '<h1 style="font-size:26px">Prueba con un año completo</h1>' +
+    '<section class="tarjeta col itp-tarjeta"><h2 style="font-size:20px">Llenar el año con notas simuladas</h2>' +
+    ayudaBtn('<p>Sirve para ver si la app aguanta un año lleno de fichas. Inventa notas al azar del I al III bimestre en fichas de cotejo y rúbricas, con asistencia, participaciones y conducta, según cómo le fue a cada estudiante en el IV.</p><p><b>Tu registro real no cambia.</b> Todo se hace en una copia aparte de este equipo. La copia no se sube a Drive ni envía correos, y se borra cuando tocas «Terminar la prueba».</p><p><b>Qué archivos elegir:</b> el paquete de la prueba, que trae las sesiones de tus unidades, y los Excel del SIAGIE del IV bimestre. Puedes elegirlos todos juntos. Sin el paquete usa temas de relleno; sin los Excel usa los niveles de tu registro.</p>') +
+    (hay ? '' : '<div class="aviso">Primero agrega tus secciones y estudiantes, o conecta tu respaldo.</div>') +
+    '<div class="fila" style="gap:10px;flex-wrap:wrap"><button class="btn" data-act="pruebaArchivos"' + (hay ? '' : ' disabled') + '>' + ICO.doc + ' Elegir los archivos…</button></div>' +
+    (p.archivos.length ? '<ul class="prueba-arch">' + p.archivos.map(x => '<li class="' + (x.ok ? 'ok' : 'mal') + '"><b>' + esc(x.nombre) + '</b><span>' + esc(x.txt) + '</span></li>').join('') + '</ul>' : '') +
+    '<div class="campo" style="max-width:460px"><label for="pcarga">Cantidad de clases</label><select id="pcarga" class="inp" data-cambio="pruebaCarga"><option value="normal"' + (p.carga === 'normal' ? ' selected' : '') + '>Como en tus unidades: unas 18 por bimestre</option><option value="max"' + (p.carga === 'max' ? ' selected' : '') + '>Año muy cargado: 25 clases por bimestre, con cotejo y rúbrica en cada una</option></select></div>' +
+    '<button class="btn prim" data-act="pruebaEmpezar" style="align-self:flex-start"' + (hay ? '' : ' disabled') + '>Empezar la prueba</button></section>';
+}
+function pantallaEnPrueba() {
+  const i = DB.meta.prueba || {}; const c = i.cta || {}; const num = n => Number(n || 0).toLocaleString('es-PE'); const h = new Date(i.inicio || Date.now());
+  if (i.estado !== 'lista') return '<h1 style="font-size:26px">Prueba con un año completo</h1><section class="tarjeta col"><p style="margin:0">Preparando la simulación…</p></section>';
+  const barras = l => l.join('<i class="bs">/</i>'); const r = i.resumen || {}; const tot = t => ['C', 'B', 'A', 'AD'].reduce((s, l) => s + t[l], 0);
+  const tabla = '<div class="tabla-caja"><table class="reg prueba-tab"><thead><tr><th>Bimestre</th>' + COMPETENCIAS.map(k => '<th>' + esc(k.corto) + '<br><span class="peq">' + barras(['C', 'B', 'A', 'AD']) + '</span></th>').join('') + '<th>Igual al IV</th></tr></thead><tbody>' +
+    [1, 2, 3, 4].filter(b => r[b]).map(b => '<tr><th>' + romano(b) + (b === 4 ? ' (real)' : '') + '</th>' + COMPETENCIAS.map(k => '<td>' + (tot(r[b][k.id]) ? barras(['C', 'B', 'A', 'AD'].map(l => r[b][k.id][l])) : '-') + '</td>').join('') + '<td>' + (r[b].n ? Math.round(r[b].igual * 100 / r[b].n) + '%' : '') + '</td></tr>').join('') + '</tbody></table></div>';
+  const b = bytesRespaldo(); const pct = Math.round(b / 1e7 * 100); const m = UI._medidas;
+  const fila = (est, n, v) => '<div class="diag-fila"><span class="diag-ico d-' + est + '">' + DIAG_ICO[est] + '</span><span class="diag-et">' + esc(n) + '</span><span class="diag-v">' + esc(v) + '</span></div>';
+  return '<h1 style="font-size:26px">Prueba con un año completo</h1>' +
+    '<section class="tarjeta col itp-tarjeta"><h2 style="font-size:20px">Estás en el modo de prueba</h2>' +
+    ayudaBtn('<p>Usa la app como siempre: abre fichas, marca notas, pasa lista, mira los registros y descarga archivos. Las notas del I, II y III bimestre son inventadas; el IV es una copia del tuyo.</p><p>Nada de lo que hagas aquí llega a tu registro real ni a Drive. Lo que anotes aquí se borra al terminar. Los archivos que descargues llevan «PRUEBA» en el nombre.</p><p>Cuando acabes, toca «Terminar la prueba»: se borra la copia y vuelves a tu registro tal como lo dejaste.</p>') +
+    '<p class="muted" style="margin:0">Desde el ' + fechaCorta(fechaISO(h)) + ' a las ' + pad2(h.getHours()) + ':' + pad2(h.getMinutes()) + (i.titulo ? '. ' + esc(i.titulo) + '.' : '.') + '</p>' +
+    '<div class="prueba-kpi">' + [[c.ses, 'fichas simuladas'], [c.nota, 'notas de estudiantes'], [c.asis, 'asistencias'], [sesiones().length, 'fichas en total']].map(([n, t]) => '<div><b>' + num(n) + '</b><span>' + t + '</span></div>').join('') + '</div>' +
+    '<h3 style="font-size:17px;margin:4px 0 0">Estudiantes en cada nivel</h3>' + tabla + '</section>' +
+    '<section class="tarjeta col itp-tarjeta"><h2 style="font-size:20px">Velocidad en este equipo</h2>' +
+    ayudaBtn('<p>Mide cuánto tarda este equipo en hacer lo de todos los días con el año lleno. Hazlo en la tableta y también en la laptop.</p><p>✓ va bien, ! se siente lento, ✗ demora demasiado. Si sale algún ✗, copia el resultado y pégalo en el chat donde trabajamos la app.</p>') +
+    (m ? '<div class="col" style="gap:2px">' + m.map(x => fila(x.ms <= x.max ? 'ok' : x.ms <= x.max * 3 ? 'aviso' : 'mal', x.n, msTxt(x.ms))).join('') + fila(pct >= 85 ? 'mal' : pct >= 60 ? 'aviso' : 'ok', 'Tamaño del respaldo en Drive', (b / 1048576).toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' MB de 10 MB (' + pct + '%)') + '</div>' : '') +
+    '<div class="fila" style="gap:10px;flex-wrap:wrap"><button class="btn prim" data-act="pruebaMedir">' + (m ? 'Medir otra vez' : 'Medir la velocidad') + '</button>' + (m ? '<button class="btn" data-act="pruebaCopiar">Copiar el resultado</button>' : '') + '</div></section>' +
+    '<section class="tarjeta col"><h2 style="font-size:20px;margin:0">Terminar</h2><p class="muted" style="margin:0">Borra la copia con las notas inventadas y vuelve a tu registro real.</p><button class="btn peligro" data-act="pruebaTerminar" style="align-self:flex-start">Terminar la prueba</button></section>';
+}
+function velo(titulo) {
+  let v = document.getElementById('velo-prueba'); if (!v) { v = document.createElement('div'); v.id = 'velo-prueba'; document.body.appendChild(v); }
+  v.innerHTML = '<div class="caja"><b>' + esc(titulo) + '</b><div class="barra"><i></i></div><span></span></div>';
+  return { poner: (p, t) => { v.querySelector('i').style.width = Math.round(p * 100) + '%'; v.querySelector('.caja > span').textContent = t || ''; }, quitar: () => v.remove() };
+}
+/* Al abrir la app en modo de prueba por primera vez: genera las notas y vuelve a cargar, ya con el año lleno */
+async function arrancarPrueba() {
+  if (!EN_PRUEBA || !DB.meta.prueba || UI._generando) return;
+  if (DB.meta.prueba.estado === 'lista') { try { if (sessionStorage.getItem('ra-lista')) { sessionStorage.removeItem('ra-lista'); toast('Listo: el año de prueba está lleno.'); } } catch (e) { } return; }
+  UI._generando = true; const v = velo('Llenando el año de prueba…');
+  try { await generarPrueba((p, t) => v.poner(p, t)); DB.pausa = true; try { sessionStorage.setItem('ra-lista', '1'); } catch (e) { } darPase(); location.reload(); return; }
+  catch (e) { console.error(e); v.quitar(); abrirModal({ titulo: 'No se pudo llenar la prueba', cuerpo: '<p style="margin:0;line-height:1.5">' + esc(e && e.message || e) + '. Tu registro real está intacto.</p>', pie: '<button class="btn prim" data-act="pruebaSalirYa">Volver a mi registro</button>' }); }
+  UI._generando = false; render();
+}
+CAMBIO.pruebaCarga = v => { if (UI._prep) UI._prep.carga = v; };
+ACC.pruebaArchivos = () => elegirArchivos('.json,.xlsx,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', true, async files => {
+  const p = UI._prep || (UI._prep = { paquete: null, siagie: {}, archivos: [], carga: 'normal' });
+  for (const f of files) {
+    p.archivos = p.archivos.filter(x => x.nombre !== f.name);
+    try {
+      if (/\.json$/i.test(f.name)) { const q = validarPaquete(JSON.parse(await f.text())); if (!q) throw new Error('no es el paquete de la prueba'); p.paquete = q; p.archivos.push({ nombre: f.name, ok: true, txt: q.titulo + ': ' + q.sesiones.length + ' sesiones' }); }
+      else { const s = await nivelesDeSiagie(f); Object.assign(p.siagie, s.niveles); p.archivos.push({ nombre: f.name, ok: true, txt: aulaNombre(s.aula.id) + ', IV bimestre: niveles de ' + s.n + ' estudiantes' }); }
+    } catch (e) { p.archivos.push({ nombre: f.name, ok: false, txt: 'No se usará: ' + (e && e.message || e) + '.' }); }
+  }
+  render({ mantener: true, forzar: true });
+});
+ACC.pruebaEmpezar = async () => {
+  const p = UI._prep || {}; const c = document.getElementById('pcarga'); const carga = c ? c.value : 'normal'; toast('Preparando la copia…');
+  try { await empezarPrueba(p.paquete, { carga, siagie: p.siagie, semilla: Math.floor(Math.random() * 1e9) }); }
+  catch (e) { toast('No se pudo empezar: ' + (e && e.message || e) + '.', 'error'); }
+};
+ACC.pruebaMedir = async () => {
+  if (UI._midiendo) return; UI._midiendo = true; const v = velo('Midiendo la velocidad…'); let k = 0; const y = window.scrollY;
+  try { UI._medidas = await medirEquipo(t => { UI.ultimaActividad = Date.now(); v.poner(Math.min(1, ++k / 11), t); }); } catch (e) { console.error(e); toast('No se pudo medir: ' + (e && e.message || e), 'error'); }
+  UI._midiendo = false; v.quitar(); location.hash = '#/ajustes/prueba'; render(); window.scrollTo(0, y);
+};
+ACC.pruebaCopiar = async () => {
+  const m = UI._medidas || []; const i = DB.meta.prueba || {}; const c = i.cta || {};
+  const t = 'Registro Auxiliar ' + APP_VERSION + ' · Prueba con un año completo\nEquipo: ' + navegadorTexto() + ', ' + innerWidth + ' × ' + innerHeight + '\nCarga: ' + (i.carga === 'max' ? 'año muy cargado' : 'como las unidades') + ' · ' + c.ses + ' fichas simuladas, ' + c.nota + ' notas, ' + c.asis + ' asistencias\n' + m.map(x => (x.ms <= x.max ? '✓ ' : x.ms <= x.max * 3 ? '! ' : '✗ ') + x.n + ': ' + msTxt(x.ms)).join('\n') + '\nTamaño del respaldo: ' + (bytesRespaldo() / 1048576).toFixed(1) + ' MB de 10 MB';
+  try { await navigator.clipboard.writeText(t); toast('Resultado copiado. Pégalo en el chat.'); } catch (e) { abrirModal({ titulo: 'Resultado', cuerpo: '<textarea class="inp" style="min-height:260px;font-size:13px" readonly>' + esc(t) + '</textarea>', pie: '<button class="btn prim" data-act="cerrarModal">Listo</button>' }); }
+};
+ACC.pruebaTerminar = () => confirmar('Terminar la prueba', 'Se borra la copia con las notas inventadas. Tu registro real vuelve tal como lo dejaste.', 'Terminar la prueba', () => terminarPrueba(), true);
+ACC.pruebaSalirYa = () => terminarPrueba();
+
+'use strict';
+/* =====================================================================
    ARRANQUE
    ===================================================================== */
 async function arrancar() {
   await dbIniciar();
+  if (EN_PRUEBA && !(DB.idb && DB.meta.prueba)) { try { localStorage.removeItem('ra-prueba'); } catch (e) { } location.reload(); return; }   // copia dañada o borrada: vuelve al registro real
+  if (!EN_PRUEBA) limpiarRestosPrueba();
+  document.body.classList.toggle('en-prueba', EN_PRUEBA);
   await subidasCargar();
   aplicarTemaVisual();
   // Reglas acordadas el 17/10/2026: subir a AD pide 12 participaciones (antes 1)
@@ -6373,7 +6779,8 @@ async function arrancar() {
   });
   window.addEventListener('pagehide', () => idbVaciar());
   setInterval(() => { if (UI.sesionAbierta && !document.hidden) traerCambios(); }, 60000);
-  render();
+  if (usarPase() && hayCredenciales()) abrirSesion(); else render();
+  arrancarPrueba();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.endsWith('claude.ai') && !location.hostname.endsWith('claudeusercontent.com')) {
     try { navigator.serviceWorker.register('sw.js'); } catch (e) { }
   }
