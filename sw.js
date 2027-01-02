@@ -1,5 +1,5 @@
 /* Registro Auxiliar: funciona sin internet */
-const CACHE = 'registro-auxiliar-v2.8.3';
+const CACHE = 'registro-auxiliar-v2.8.4';
 const BASE = ['./', './index.html', './manifest.json', './icono-192.png', './icono-512.png', './favicon.png', './icono-maskable-192.png', './icono-maskable-512.png'];
 const CDN = [];
 self.addEventListener('install', e => {
